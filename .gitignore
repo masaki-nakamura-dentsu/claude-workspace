@@ -57,3 +57,15 @@ node_modules/
 # 個人Macで管理する作業ログ
 /project-memory/memory/work_status/*photo_club*
 /project-memory/memory/work_status/*adobe_cli*
+
+# 音声(本人の声の録音を含む)・動画・圧縮物
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.zip
+
+# 取得データ・生成バックアップ
+/Scripts/marklines_flash/state/html/
+*_backup_*.json

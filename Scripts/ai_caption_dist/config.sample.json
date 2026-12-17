@@ -1,0 +1,17 @@
+{
+    "port": 9235,
+    "browser": "auto",
+    "browserPath": "",
+    "profileDir": "~/.chrome-profiles/ai-caption-bot",
+    "nodePath": "",
+    "chatURL": "https://chatgpt.com/",
+    "logPath": "~/Library/Logs/LiveCaption.log",
+    "logVerbose": false,
+    "speechCut": 0.4,
+    "speechMax": 1.0,
+    "speechGap": 0.6,
+    "prime": "",
+    "langA": "\u82f1\u8a9e",
+    "langB": "\u65e5\u672c\u8a9e",
+    "engine": "voice"
+}

@@ -1,0 +1,55 @@
+**実行モード：STANDARD｜APACピッチ支援 × ChatGBC連携**
+
+対象：Maruti Suzuki India「e VITARA」EV認知・購入検討促進の指名提案（架空ブリーフ）
+
+## 第0章｜要望事項
+
+| 項目 | 内容 |
+|---|---|
+| クライアント | Maruti Suzuki India（想定） |
+| 対象商品 | e VITARA |
+| 市場 | インド |
+| 目的 | EVの認知から購入検討への転換 |
+| 提案領域 | コミュニケーション・顧客体験 |
+| 実施期間 | 2027年4月〜2028年3月 |
+| 提案日 | 2026年12月中旬 |
+| 予算 | 未提示 |
+| ピッチ | 他社エージェンシーとの競合を想定 |
+
+**中心論点：** 認知不足、EVへの不安、購入体験の障壁のうち、何が検討転換を最も阻害しているか。
+
+## 分析メニュー
+
+APACピッチ支援の標準構成（第0〜9章）に沿って、以下の6領域を分析します。ChatGBCは社内情報・拠点情報を補完します。
+
+<box gap={2}>
+  {#each [
+    ["1","戦略・クリエイティブ提案","事業課題の再定義、EV購入障壁、戦略3方向、推奨案"],
+    ["2","市場・競合分析","インドEV市場、e VITARA、競合、生活者、購入ジャーニー"],
+    ["3","類似事例","GBC社内案件、EV・自動車CX事例、担当者、出典URL"],
+    ["4","海外駐在員・社内エキスパート","インド拠点、担当者、専門人材、連携候補"],
+    ["5","関連部署・ツール","実行体制、調査・CRM・CX・Mediaケイパビリティ"],
+    ["6","実行計画・CHECKLIST","チーミング、役割分担、提案日までの工程、確認事項"]
+  ] as item}
+    <pressable onClick={()=>GenUI.issueNewTurn(item[0]+"を分析してください。APACピッチ支援とChatGBCの手順に従い、根拠と未確認事項を区別してください。")} padding={3} radius="lg" border>
+      <row align="center" gap={3}>
+        <box background="surface-secondary" radius="md" size="36px" align="center" justify="center">
+          **{item[0]}**
+        </box>
+        <box flex="1" gap="1px">
+          **{item[1]}**
+          <text color="secondary" size="xs">{item[2]}</text>
+        </box>
+        <icon name="chevron-right" color="secondary"/>
+      </row>
+    </pressable>
+  {/each}
+</box>
+
+## 次に取るべきアクション
+
+<box gap={2}>
+  <button block onClick={()=>GenUI.issueNewTurn("全部。6領域をAPACピッチ支援の第0〜9章構成で分析し、ChatGBCの社内情報、複数アプローチ、チーミングまで統合してください。必要なら分割して出力してください。")}>1. 全領域をまとめて分析 <icon name="arrow-right" inline/></button>
+  <button block variant="outline" color="secondary" onClick={()=>GenUI.issueNewTurn("1と2を分析してください。市場・競合の事実に基づき、戦略3案を比較してください。")}>2. 市場分析＋戦略3案から開始</button>
+  <button block variant="outline" color="secondary" onClick={()=>GenUI.issueNewTurn("3、4、5を分析してください。ChatGBCの社内類似事例、インド駐在員、エキスパート、関連部署、ツールを出典付きで確認してください。")}>3. ChatGBC社内情報の検証から開始</button>
+</box>

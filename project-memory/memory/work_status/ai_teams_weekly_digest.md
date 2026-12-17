@@ -183,3 +183,11 @@ Status: done
 What: 10/18号の評価FB(100/75/85/90/70)を反映。プロンプトに新規性ルール追加、既出チェックを12回分に拡大、アーカイブ見出しを##に統一。
 Next: 次回配信で定番テーマの再登場が無いか確認。
 - 2026-10-26 ナレッジ・ノウハウ共有(2チーム)を ai_watch_channels.txt に追加。左レール「GBC AI活性PJ」に存在、次回daemon巡回待ち。Status: done
+
+## 2026-11-09 clipboard "Document is not focused" 対策
+Status: done
+- 最小化ウィンドウでclipboard.writeが失敗 → post_html_to_self_chat にフォーカスエミュレーション追加。11/9号は投稿成功。詳細は webhook_autofix_20261109。
+
+## 2026-11-30 自分チャット未発見の修正
+Status: done
+- 「Could not find the self-chat」はログイン切れ以外に、Teams左レールの「未読」フィルターONでも起きる。スクリプトで解除してから探すようにした。11/30分は投稿成功。詳細は webhook_autofix_20261130。teams_daemon.py の巡回対象も同フィルターで減るので注意。

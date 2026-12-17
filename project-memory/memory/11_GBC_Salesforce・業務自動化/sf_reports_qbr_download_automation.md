@@ -567,3 +567,9 @@ CDP接続方式のため、同じ`~/Downloads`蓄積が起きている可能性�
 
 ## 2026-10-27 会議待機の仕様変更(会社Mac)
 会議中は強制開始せず空くまで待つ(21時打切り)+5分以内に次会議が始まる隙間では開始しない。ユーザー方針: 個人Macフェイルオーバーは残すが、離席で機能しにくいので失敗時はTeams通知のみ。会議判定(tentative含む)は正しいとユーザー確認済み。カレンダーexportが10/11で停止中(要復旧)。
+
+## 2026-11-03: 個人Mac版の並列ダウンロード失敗の根本原因と修正
+個人Mac版`download_all_reports.js`が並列3でも`Target page ... closed`で失敗する件(10/9のSF案件リスト、11/3の補完)を検証。**原因は2つ**: (1)エクスポート後の別タブ待ちが`context.waitForEvent('page')`で、並列中の他ワーカーの`newPage()`を検証画面と誤認していた、(2)エクスポート操作(クリック〜保存)の同時実行で他のタブが閉じられる。**修正**: `page.waitForEvent('popup')`に限定、エクスポート操作のみmutexで直列化(画面読み込みは並列のまま)、固定待ちを確認ボタン出現待ちに変更、並列度5。検証: 18/18成功×3回、約67秒(逐次169秒)。9/8の「並列5は不安定」という結論は、この誤認が原因だった。会社Mac版(Python)は逐次実行のため影響を受けない。詳細は work_status/salesforce_personal_mac_failover_pipeline.md。
+
+## 2026-11-23: 個人Mac版 saveAs ENOENT全滅の根本原因(2本目CDP接続)
+`--from-failover`のTeams事前確認が同一ブラウザ(9231)へ2本目のconnectOverCDPを張り、Chromeのダウンロード保存先を上書きしていた(本体接続のsaveAsが別フォルダを探してENOENT。ファイルはChrome側で完走)。**同一ブラウザへの2本目のPlaywright接続は張らない**(既存contextを使う)。修正・回収18/18済み、`--from-failover`実機は未検証。詳細 work_status/2026-11-23_sf_dl_personal_parallel_check。

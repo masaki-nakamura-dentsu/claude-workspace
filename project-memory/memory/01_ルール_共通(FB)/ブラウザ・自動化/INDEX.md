@@ -33,3 +33,13 @@
 - notify.shはsource専用:f_teams_notify_sh_is_source_only
 - FB:Global Q Viva Engage投稿はGlobal Q名義で(投稿者名を確認):f_globalq_vivaengage_post_as_globalq
 - [OS clipboard禁止](feedback_no_os_clipboard_in_browser_automation.md) — 自動投稿は別ブラウザに貼り付く恐れ。page内pasteイベントで
+- 【最重要・再発】会社(dentsu.co.jp)=9231/個人Gmail=9227を厳守:browser_account_routing（2026-11-03にSalesforceを9227で開く誤り→追記）
+- ログイン必要時は画面を前面表示してよい(常時許可):feedback_show_login_screen_when_login_needed
+- 通常のブラウザ作業は画面外で行い前面に出さない(ログイン時のみ例外):feedback_browser_work_offscreen
+- スクショ最小化:[[feedback_minimize_screen_capture]](作業全般)
+- ChatGPT操作(英語表示・会社アカウント・送信前確認):feedback_chatgpt_ops
+- canvas MCPの認証が本人のブラウザを開く:feedback_canvas_mcp_opens_default_browser
+- サブリーダー定例会の後作業手順:feedback_knowledge_subleader_post_meeting_routine
+- Teamsの書き出しに無い投稿は本人に貼らせずブラウザ(9226)で読む:feedback_teams_read_via_browser_when_export_stale
+- [スマート勤務は削除不可→上書きで消す:feedback_smartkinmu_no_delete_overwrite](feedback_smartkinmu_no_delete_overwrite.md) — 勤務登録の訂正は上書き
+- 1アカウント1ウィンドウ・タブで作業:feedback_one_window_per_account

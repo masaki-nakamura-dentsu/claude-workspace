@@ -1,0 +1,149 @@
+diff --git a/Makefile b/Makefile
+index ea58f57..4436eca 100644
+--- a/Makefile
++++ b/Makefile
+@@ -4,11 +4,12 @@ CFLAGS ?= -O2
+ CFLAGS += -fobjc-arc -Wall -Wextra -Wno-unused-parameter -mmacosx-version-min=11.0
+ LDFLAGS += -framework Foundation
+ 
+-LIB = src/OODomain.m src/OODropbox.m src/OOResult.m src/OOJob.m src/OOService.m src/OOMCP.m
++CORE = src/OODomain.m src/OODropbox.m src/OOResult.m src/OOJob.m src/OOService.m
++LIB = $(CORE) src/OOMCP.m
+ HDR = $(wildcard src/*.h)
+ 
+-onlineonly: $(LIB) src/main.m $(HDR)
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(LIB) src/main.m
++onlineonly: $(CORE) src/main.m $(HDR)
++	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(CORE) src/main.m
+ 
+ build/tests: $(LIB) tests/tests.m $(HDR)
+ 	@mkdir -p build
+@@ -16,7 +17,6 @@ build/tests: $(LIB) tests/tests.m $(HDR)
+ 
+ test: build/tests onlineonly
+ 	./build/tests
+-	./tests/mcp_stdio.sh ./onlineonly
+ 
+ install: onlineonly
+ 	install -d $(DESTDIR)$(PREFIX)/bin
+diff --git a/src/OOService.h b/src/OOService.h
+index d1b3888..674b235 100644
+--- a/src/OOService.h
++++ b/src/OOService.h
+@@ -8,6 +8,8 @@ NS_ASSUME_NONNULL_BEGIN
+ NSString *_Nullable OOResolvePath(NSString *path, NSString *_Nullable *_Nullable error);
+ 
+ @interface OOService : NSObject
++@property(nonatomic) BOOL enforceRoots;  // CLI: refuse paths outside Dropbox roots
++@property(nonatomic) BOOL allowRoot;  // permit acting on a whole Dropbox root
+ 
+ - (instancetype)initWithBackend:(id<OOBackend>)backend;
+ - (instancetype)init NS_UNAVAILABLE;
+diff --git a/src/OOService.m b/src/OOService.m
+index 2491cfe..04b1b4c 100644
+--- a/src/OOService.m
++++ b/src/OOService.m
+@@ -115,7 +115,9 @@ - (OOListing *)childrenOf:(NSString *)dir limit:(NSUInteger)limit {
+   for (NSString *path in paths) {
+     NSString *err;
+     NSString *p = OOResolvePath(path, &err);
+-    [jobs addObject:p ? [OOJob unsent:p] : [OOJob path:path failure:[self unresolved:path error:err]]];
++    NSString *guard = (p && _enforceRoots) ? [self guardFor:p] : nil;
++    [jobs addObject:guard ? [OOJob path:path failure:guard]
++                          : p ? [OOJob unsent:p] : [OOJob path:path failure:[self unresolved:path error:err]]];
+   }
+ 
+   // Without wait, a path still syncing is held at most settleTimeout before it is pending.
+@@ -140,6 +142,20 @@ - (OOListing *)childrenOf:(NSString *)dir limit:(NSUInteger)limit {
+   return results;
+ }
+ 
++// Refusal reason for a resolved path that must not be changed: outside every Dropbox root the
++// client reports, or a root itself (unless allowRoot).
++- (NSString *)guardFor:(NSString *)resolved {
++  NSArray<NSString *> *roots = [_backend roots];
++  if (!roots.count) return @"Dropbox did not report its sync folders; refusing to change anything";
++  for (NSString *root in roots) {
++    NSString *r = OOResolvePath(root, NULL);
++    if (!r) continue;
++    if ([resolved isEqualToString:r]) return _allowRoot ? nil : @"refusing to change a whole Dropbox folder (use --allow-root)";
++    if (IsWithin(resolved, r)) return nil;
++  }
++  return @"not inside a Dropbox sync folder";
++}
++
+ // One status read, and the request it calls for.
+ - (OOJob *)poll:(OOJob *)job policy:(OOApplyPolicy)policy {
+   OOStatus status;
+@@ -149,6 +165,11 @@ - (OOJob *)poll:(OOJob *)job policy:(OOApplyPolicy)policy {
+   BOOL request = NO;
+   job = [job next:read policy:policy request:&request];
+   if (!request) return job;
++  // Never evict what Dropbox has not settled: a file in error, locked, ignored or unmanaged may hold
++  // changes that exist only on this Mac.
++  if (policy.target == OOTargetOnlineOnly &&
++      (status == OOStatusError || status == OOStatusIgnored || status == OOStatusLocked))
++    return [OOJob path:job.path failure:[NSString stringWithFormat:@"status is %@; refusing to make online-only", OOStatusName(status)]];
+   err = nil;
+   OORequestResult answer = [_backend request:policy.target for:job.path error:&err];
+   return [job next:[OOJobEvent answered:answer error:err at:[NSDate date]] policy:policy request:NULL];
+diff --git a/src/main.m b/src/main.m
+index 8ac1f7b..6779a44 100644
+--- a/src/main.m
++++ b/src/main.m
+@@ -1,6 +1,5 @@
+ #import <Foundation/Foundation.h>
+ #import "OODropbox.h"
+-#import "OOMCP.h"
+ #import "OOService.h"
+ #import "version.h"
+ #include <sysexits.h>
+@@ -12,7 +11,6 @@ static void Usage(void) {
+           "       onlineonly online  [-w] [-t secs] [--json] <path>...   make online-only\n"
+           "       onlineonly offline [-w] [-t secs] [--json] <path>...   make available offline\n"
+           "       onlineonly roots                                       list Dropbox sync roots\n"
+-          "       onlineonly mcp                                         run the MCP server on stdio\n"
+           "       onlineonly --version\n"
+           "\n"
+           "  -w       wait until Dropbox reports the new state\n"
+@@ -45,13 +43,8 @@ int main(int argc, char **argv) {
+       printf("onlineonly %s\n", ONLINEONLY_VERSION);
+       return 0;
+     }
+-    if ([cmd isEqualToString:@"mcp"]) {
+-      OOMCPServer *server = [[OOMCPServer alloc] initWithConnector:^id<OOBackend> { return [OODropbox connect]; }
+-                                                           version:@ONLINEONLY_VERSION];
+-      return [server runStdio];
+-    }
+ 
+-    BOOL wait = NO, json = NO;
++    BOOL wait = NO, json = NO, allowRoot = NO;
+     NSTimeInterval timeout = 600;
+     NSMutableArray<NSString *> *paths = [NSMutableArray new];
+     for (int i = 2; i < argc; i++) {
+@@ -60,11 +53,15 @@ int main(int argc, char **argv) {
+         for (i++; i < argc; i++) [paths addObject:@(argv[i])];
+       } else if ([a isEqualToString:@"-w"] || [a isEqualToString:@"--wait"]) {
+         wait = YES;
++      } else if ([a isEqualToString:@"--allow-root"]) {
++        allowRoot = YES;
+       } else if ([a isEqualToString:@"--json"]) {
+         json = YES;
+       } else if ([a isEqualToString:@"-t"] || [a isEqualToString:@"--timeout"]) {
+         if (++i >= argc) Usage();
+-        timeout = atof(argv[i]);
++        char *end = NULL;
++        timeout = strtod(argv[i], &end);
++        if (end == argv[i] || *end || !(timeout >= 0) || timeout > 86400) Usage();
+       } else if ([a hasPrefix:@"-"] && a.length > 1) {
+         Usage();
+       } else {
+@@ -79,6 +76,8 @@ int main(int argc, char **argv) {
+     if (!paths.count) Usage();
+     OODropbox *dropbox = ConnectOrExit();
+     OOService *service = [[OOService alloc] initWithBackend:dropbox];
++    service.allowRoot = allowRoot;
++    service.enforceRoots = YES;
+     int rc = 0;
+ 
+     if ([cmd isEqualToString:@"status"]) {

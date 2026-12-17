@@ -1,0 +1,454 @@
+# Maruti Suzuki India｜e VITARA ピッチ支援分析
+
+<text color="secondary" size="xs">分析基準日：2026年11月17日｜APAC営業戦略パートナー × ChatGBC APAC｜社内検討用・架空ブリーフ</text>
+
+## 第0章｜クライアントブリーフからの要望事項アウトライン
+
+| 項目 | 内容・記載状態 |
+|---|---|
+| クライアント | Maruti Suzuki India（想定） |
+| 対象ブランド | e VITARA（明記） |
+| 対象市場 | インド（明記） |
+| 依頼概要 | EVの認知から購入検討までを高める指名提案（明記） |
+| ソリューション領域 | コミュニケーション・顧客体験（明記）。Media・Creative・CxM・Retail Experienceが候補 |
+| 実施期間 | 2027年4月〜2028年3月（明記） |
+| 予算 | 未提示。媒体費・制作費・Feeの内訳も未確認 |
+| 提案日 | 2026年12月中旬。正確な日時は未確認 |
+| 競合条件 | 他社エージェンシー参加を想定。社名・評価基準は未確認 |
+| KPI・対象顧客 | 認知・購入検討の向上以外は未提示 |
+
+**依頼の中心は、e VITARAを知ってもらうだけでなく、EV購入候補として真剣に検討してもらうこと。**
+
+価格・商品仕様・販売網・保証制度の変更は今回の発注範囲に含めず、必要な場合は関連課題として提起する。
+
+## 第1章｜背景と依頼の捉え方
+
+本案件では、一般的な新車キャンペーンと異なり、EV固有の購入障壁を考慮する必要がある。
+
+<box border radius="lg" padding={3} gap={2}>
+  <text weight="medium" size="sm">検討すべき顧客行動の構造</text>
+  <box background="surface-secondary" radius="md" padding={3} align="center">
+    **ブランド認知**
+
+    <text color="secondary" size="xs">e VITARAを知る・興味を持つ</text>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="tertiary"/></row>
+  <box background="surface-secondary" radius="md" padding={3} align="center">
+    **EVへの不安解消**
+
+    <text color="secondary" size="xs">充電・航続距離・費用・信頼性を理解する</text>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="tertiary"/></row>
+  <box background="surface-secondary" radius="md" padding={3} align="center">
+    **比較・体験**
+
+    <text color="secondary" size="xs">競合比較・販売店訪問・試乗</text>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="tertiary"/></row>
+  <box border={{size:1,color:"default"}} radius="md" padding={3} align="center">
+    **購入検討の深化**
+
+    <text color="secondary" size="xs">見積もり・購入意向・商談</text>
+  </box>
+</box>
+
+これは検証用の仮説構造であり、実際の顧客離脱箇所を確認したものではない。
+
+提案では、ブランドコミュニケーションと購入検討体験の接続を重視する。ただし、顧客データの利用、販売店運営、充電サービスとの連携には別途承認が必要。
+
+## 第2章｜現状分析
+
+現時点での市場・競合構造を整理する。以下の競合商品は比較対象の候補であり、最新の販売台数・価格・仕様・施策実績は公開原典での確認が必要。
+
+| 領域 | 現状の捉え方 | 今回への意味 |
+|---|---|---|
+| インド乗用車市場 | Suzuki系ブランドの既存認知・販売接点は重要な資産 | EVでも既存の信頼を活用できる可能性 |
+| EV市場 | ICE車との比較に加え、EV同士の競争が存在 | EVへの移行理由とe VITARAを選ぶ理由を分ける |
+| 競合 | Tata Nexon.ev、Mahindra BE 6、Hyundai Creta Electric、MG ZS EV等 | 価格帯・航続距離・充電・デザイン・所有費用を比較 |
+| 生活者 | 充電環境、実用航続距離、初期費用、維持費が検証論点 | 認知施策だけでは解決しない障壁がある可能性 |
+| 販売接点 | 販売店・試乗・オンライン問い合わせが候補 | 広告接触後の体験品質が重要 |
+| ブランド | Maruti Suzukiの既存ブランド資産を活用可能 | ICE車の強みがEVにも通用するか検証 |
+
+<text weight="medium" size="sm">比較対象となる主要EV</text>
+<grid columns={2} gap={3}>
+  <grid-item>
+    <AsyncImage query="Maruti Suzuki e Vitara electric SUV India official exterior" aspectRatio="5:3"/>
+    <text weight="medium" size="sm">Maruti Suzuki e VITARA</text>
+  </grid-item>
+  <grid-item>
+    <AsyncImage query="Tata Nexon EV India car exterior official" aspectRatio="5:3"/>
+    <text weight="medium" size="sm">Tata Nexon.ev</text>
+  </grid-item>
+  <grid-item>
+    <AsyncImage query="Mahindra BE 6 electric SUV India official exterior" aspectRatio="5:3"/>
+    <text weight="medium" size="sm">Mahindra BE 6</text>
+  </grid-item>
+  <grid-item>
+    <AsyncImage query="Hyundai Creta Electric India exterior official" aspectRatio="5:3"/>
+    <text weight="medium" size="sm">Hyundai Creta Electric</text>
+  </grid-item>
+</grid>
+
+**不足している重要情報**
+
+- 2026年のEV市場規模・車種別販売実績・競合価格
+- e VITARAの現行訴求、広告施策、販売実績、認知・検討率
+- EV検討者の障壁別構成比、販売店・試乗への転換率
+- インドにおける都市別のEV普及・充電環境
+
+これらが未取得のため、現段階で特定の障壁を最大要因と断定しない。
+
+## 第3章｜課題と検証すべき論点
+
+| 仮説 | 反証可能性 | 検証方法 |
+|---|---|---|
+| H1：EV所有への不安が検討を妨げている | 不安が小さく、価格や商品魅力が主因かもしれない | 消費者調査・購入離脱理由 |
+| H2：e VITARA独自の選択理由が弱い | 既に強いブランド選好がある可能性 | ブランドファネル・競合イメージ |
+| H3：広告から試乗への接続が弱い | 既存導線が十分機能している可能性 | Web行動・予約・来店データ |
+
+重要なのは、**EVそのものを選ばない理由**と、**EVを選ぶ人がe VITARAを選ばない理由**を混同しないこと。
+
+## 第4章｜クライアントヒアリング事項
+
+| 優先 | 質問・必要資料 | 回答で変わる判断 |
+|---|---|---|
+| 最優先 | 認知率・検討率・試乗率の現状と目標は？ | ファネル上の重点 |
+| 最優先 | 最も多い購入断念理由は？ | 戦略仮説の選択 |
+| 最優先 | 主要競合と想定ターゲットは？ | 訴求・媒体・地域 |
+| 高 | 充電・保証・販売店で約束できる体験は？ | 施策の実現可能性 |
+| 高 | 顧客データ・販売店データを活用できるか？ | CxM施策の範囲 |
+| 高 | 予算・評価基準・既存代理店との役割分担は？ | 提案規模・競争戦略 |
+
+## 第5章｜社内確認事項と追加情報収集
+
+| 優先 | 確認事項 | 担当候補 |
+|---|---|---|
+| 1 | インド現地拠点の取引状況・既存契約・競合制約 | BP／現地アカウント |
+| 2 | e VITARAと競合EVの2026年市場・価格・販売動向 | Strategy／Research |
+| 3 | EV・自動車の類似実績と利用許諾 | GBC／現地拠点 |
+| 4 | 試乗・販売店・CRM連携の実行可能性 | CxM／Retail |
+| 5 | 媒体費、制作費、運用Fee、KPI測定原価 | Media／Producer |
+
+社内事例の存在と、当該案件に利用できる権利・担当者の稼働は別に確認する。
+
+## 第6章｜ピッチ競合の想定と準備
+
+以下は**参加が確認された競合ではなく、調査対象候補**。
+
+| 競合グループ | 確認する強み・論点 | 当社が準備する証拠 |
+|---|---|---|
+| WPP系 | 自動車領域の統合広告・データ実績 | インド実行体制とCX連携 |
+| Publicis系 | データ・メディア・CRMの統合力 | 顧客行動の可視化と計測設計 |
+| Omnicom系 | ブランド・クリエーティブ・メディア連携 | 差別化できるブランド表現 |
+| 博報堂系 | 生活者理解・ブランド体験 | インド固有の生活者インサイト |
+| インド現地代理店 | 現地市場理解・販売接点・制作力 | 現地実装力とスピード |
+
+各社の具体的な参加状況やe VITARA関連実績は未確認。競合の能力を社名だけから断定せず、公開事例と現地情報で検証する。
+
+## 第7章｜方向性と複数アプローチ
+
+現段階では、3案を比較検証する。いずれも認知から購入検討までを対象とするが、解決する主障壁が異なる。
+
+<box gap={3}>
+  <row align="start" gap={3}>
+    <AsyncImage query="Indian family charging electric SUV at modern home driveway realistic lifestyle advertising" aspectRatio="4:5" maxWidth="132px"/>
+    <box flex="1" gap={1}>
+      **案A｜EV Ownership Confidence**
+
+      <text color="secondary" size="xs">所有不安を解消する</text>
+
+      充電・維持費・日常利用を実体験で証明する。オーナーの声、試乗、EV生活シミュレーションを組み合わせる。
+
+      **成立条件：** EV固有の不安が主要障壁であり、実際に証明できる商品・サービス価値があること。
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align="start" gap={3}>
+    <AsyncImage query="Modern electric SUV dynamic city road India premium automotive advertising photography" aspectRatio="4:5" maxWidth="132px"/>
+    <box flex="1" gap={1}>
+      **案B｜A New Reason to Choose**
+
+      <text color="secondary" size="xs">選ぶ理由をつくる</text>
+
+      デザイン・走行体験・ブランドの信頼性を軸に、競合との違いを明確化。動画・OOH・クリエーター施策で選好を形成する。
+
+      **成立条件：** e VITARA固有の魅力が十分に認識されていないこと。
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align="start" gap={3}>
+    <AsyncImage query="Indian customers at modern electric vehicle dealership test drive consultation showroom" aspectRatio="4:5" maxWidth="132px"/>
+    <box flex="1" gap={1}>
+      **案C｜Experience Before Purchase**
+
+      <text color="secondary" size="xs">体験から検討へ転換する</text>
+
+      広告からオンライン診断・試乗予約・販売店体験までを接続。来店後のフォローも設計する。
+
+      **成立条件：** 興味はあるが試乗・商談に進まない層が多いこと。
+    </box>
+  </row>
+</box>
+
+| 比較軸 | 案A | 案B | 案C |
+|---|---|---|---|
+| 主障壁 | 所有不安 | 差別化不足 | 行動転換の摩擦 |
+| 主要KPI | 不安解消率・検討率 | ブランド選好・検討率 | 試乗率・有効商談率 |
+| 主な実行領域 | CX・Content | CR・Media | Retail・CxM |
+| 最大の依存条件 | 商品・サービスの証明力 | 独自価値の明確さ | 販売店・データ連携 |
+
+**現時点の判断：案の一位選定は保留。**
+
+優先するのはH1〜H3の検証。所有不安が最大ならA、競合比較で負けているならB、試乗への転換が主課題ならCを軸にする。
+
+共通基盤として、認知・検討・試乗の測定設計は必要。ただし3案すべてを実施することは前提としない。
+
+## 第8章｜チーミングと役割別の初期稼働
+
+| 役割 | 初期ミッション | 成果物 |
+|---|---|---|
+| BP／Producer | 顧客窓口・スコープ・予算・進行管理 | 提案要件表 |
+| Strategy | 市場・競合・生活者の障壁分析 | 戦略仮説と検証結果 |
+| Creative | 案A〜Cのコミュニケーション構想 | クリエーティブ方向案 |
+| Media | 都市別・媒体別の認知設計 | メディア配分シナリオ |
+| Digital／SNS | 検索・動画・KOL・SNSの役割設計 | デジタル接点設計 |
+| CxM／Retail | 試乗・CRM・販売店体験の検討 | 顧客体験フロー |
+| Research／Analytics | KPI・調査・効果測定 | 計測フレーム |
+
+初期はBP・Strategy・Creative・Media・CxMを中心とする小規模チームで開始し、方向確定後に制作・運用・Retailの専門機能を追加する。
+
+インド現地チームは市場理解と実装条件の確認、日本側はグローバルの自動車・CX知見の集約を担う想定。実際の担当者・稼働・契約関係は未確定。
+
+## 第9章｜初回統合会議と次の作業
+
+<text weight="medium" size="sm">2026年12月中旬の提案に向けた暫定工程</text>
+
+| 時期 | 作業 | 判断ゲート |
+|---|---|---|
+| 11/17〜11/20 | ブリーフ確認・社内実績・現地体制確認 | 提案範囲の確定 |
+| 11/21〜11/27 | 市場・競合・消費者・ファネル分析 | 主障壁の特定 |
+| 11/28〜12/4 | 戦略案選定・CR・CX設計 | 提案方向の決定 |
+| 12/5〜12/10 | メディア・体験・費用・KPI統合 | 実現性・収支確認 |
+| 12/11〜中旬 | 提案書完成・レビュー・リハーサル | 提出承認 |
+
+初回統合会議では、顧客の要望事項、3仮説、必要データ、現地体制、提案範囲を持ち寄る。最初に決めるべきことは**何を作るかではなく、どの障壁を検証し、誰がいつまでに証拠を集めるか**。
+
+予算未提示のため、費用は確定値を置かず、後続で複数の実施規模を設計する。
+
+---
+
+社内照合を返します。章立ては変更しません。
+
+## 社内照合ブロック
+
+### 0. 照合サマリ
+
+- **INTERNAL FACT：** インド駐在員名簿、Suzuki欧州EV関連案件、Honda Cars IndiaのEVピッチ関連案件を確認。
+- **未確認：** Maruti Suzuki India／e VITARAの直接一致案件、および実際の担当体制。
+- **最優先：** インド現地拠点への取引・競合制約確認と、EV関連案件の原資料取得。
+
+### 1. 仮説・案の判定
+
+| 仮説・案 | 判定 | 社内照合の結果 |
+|---|---|---|
+| H1／案A：所有不安 | 条件付き維持 | EV関連案件の履歴あり。ただし所有不安が主因との証拠ではない |
+| H2／案B：選択理由 | 維持 | Suzuki欧州EV案件が参考候補。訴求内容は未確認 |
+| H3／案C：試乗転換 | 保留 | インドの販売店・CRM実績は未照合 |
+
+### 2. 類似事例
+
+案件担当者索引から、以下の周辺事例を確認。原案件URLは今回取得した索引に掲載されていないため、案件内容・成果は未検証。
+
+| 案件名 | クライアント | 担当者 | 区分・出典 |
+|---|---|---|---|
+| SUZUKI 欧州EVプロジェクト | スズキ | 原案件で要確認 | 周辺事例・Salesforce由来索引 |
+| Honda Cars India_EV競合ピッチ | Honda Cars India | 紙村 隆之 | 周辺事例・Salesforce由来索引 |
+| EVブランディングコミュニケーション | 原案件で要確認 | 穴沢 秀朗 | 周辺事例・Salesforce由来索引 |
+
+各案件の出典URL：未掲載。
+
+※ Salesforce案件データは2026年11月16日時点のGBC Knowledge Pack（週次更新・全件ではなく知見集約用の書き出し）です。最新・正式な案件情報は <Link url="https://dgx.lightning.force.com/" title="Salesforce"/> で確認。
+
+アレココ・dentsudot・Love the Workの事例本文は今回未照合。該当事例がないことを意味しない。
+
+### 3. 海外駐在員・エキスパート・部署
+
+**INTERNAL FACT｜インド現駐在員（名簿上7名）**
+
+| 氏名 | 都市 | 所属 |
+|---|---|---|
+| 宮原 明史 | ニューデリー | 電通アドバタイジング＆メディアサービス・インド |
+| 登村 豪 | ニューデリー | タプルート電通インド |
+| 逆瀬川 聡 | ニューデリー | 電通アドバタイジング＆メディアサービス・インド |
+| 高田 和憲 | ニューデリー | 電通ワン |
+| 高関 成康 | ニューデリー | 電通ワン |
+| 西山 隆 | バンガロール | 電通イージス・ネットワーク・インド |
+| 村井 陽介 | ムンバイ | 電通イージス・ネットワーク・インド |
+
+過去の駐在履歴には、小林裕介、平井英之、石井憲吾、五十嵐長武、米里隆明、木村剛、松江大吾、佐藤唯長、篠原士虞馬、小柳孝、篠田学、伊豫田敏広、後藤寿彦、藤田和司、小山真実が掲載。村井陽介にはバンガロールからムンバイへの異動履歴もある。
+
+これは月次スナップショットによる配属履歴であり、現在の担当案件・専門性・稼働を保証しない。
+
+### 4. クレデン・ツール・BP局
+
+**確認できたクレデン**
+
+- *dentsu India Cred_Hisamitsu_Visit_260630*：インド拠点紹介、9枚、2026年7月8日更新。
+- *dentsu X India Landscape_JP_Jun2026*：インドのメディア事情。
+- *2025年版インド広告事情*：市場・広告環境の参考資料。
+
+クレデン共有チャネルの資料は社外秘・持出厳禁。利用時はBD部担当者への事前連絡が必要。
+
+**関連ツール候補：** MarkLines（自動車市場）、CCS（生活者調査）、COMvergence（代理店競争環境）。実データは未取得。
+
+**BP局登録：** スズキ株式会社は第18ビジネスプロデュース局。Maruti Suzuki Indiaの法人単位では該当なし。親会社の登録を現地法人へ転用しない。
+
+### 5. 確認事項
+
+- Suzuki欧州EV案件とHonda India EV案件の原資料・出典URL・利用許諾。
+- 現地駐在員の最新所属・担当案件・稼働状況。
+- e VITARAの現在の代理店契約・競合制約。
+- インドEVの販売・生活者・メディアデータの最新値。
+- クレデンの社外利用可否と匿名化範囲。
+
+### 6. プラグインへの戻し先
+
+| 項目 | 反映先 |
+|---|---|
+| 仮説A〜Cの判定 | 第3章・第7章 |
+| EV関連事例 | 第5章・第6章 |
+| 駐在員・社内体制 | 第8章 |
+| クレデン・ツール | 第5章・第9章 |
+
+戻し文（コピー用）：「上記の社内照合を、既存施策・拠点情報の照合章とチーム初動章に反映し、変更のあった箇所だけ更新してください」
+
+---
+
+<text weight="medium">次に取るべきアクション</text>
+
+<box gap={2}>
+  {#each [
+    ["1","案Aを深掘り","EV所有不安の検証・施策・KPIを具体化"],
+    ["2","競合EVを比較","インド市場の価格・商品・訴求を分析"],
+    ["3","チーミングを具体化","現地・日本の役割と初動タスクを整理"]
+  ] as a}
+    <pressable border radius="lg" padding={3} direction="row" align="center" gap={3} onClick={()=>GenUI.issueNewTurn(a[0]==="1"?"Maruti Suzuki e VITARAの案Aを深掘りし、検証方法、具体施策、KPIを設計してください。":a[0]==="2"?"Maruti Suzuki e VITARAとインドの主要競合EVを価格・仕様・ブランド訴求・購入体験で比較してください。":"Maruti Suzuki e VITARAピッチの日本・インド合同チームについて、担当役割、必要な社内確認、初動タスクを具体化してください。")}>
+      <box background="surface-secondary" radius="md" size="36px" align="center" justify="center"><text weight="medium">{a[0]}</text></box>
+      <box flex="1" gap="2px">
+        **{a[1]}**
+        <text color="secondary" size="xs">{a[2]}</text>
+      </box>
+      <icon name="chevron-right" color="tertiary"/>
+    </pressable>
+  {/each}
+</box>
+
+=====
+
+---
+
+社内照合を返します。章立ては変更しません。
+
+## 社内照合ブロック
+
+### 0. 照合サマリ
+
+- **INTERNAL FACT：** インド駐在員名簿、Suzuki欧州EV関連案件、Honda Cars IndiaのEVピッチ関連案件を確認。
+- **未確認：** Maruti Suzuki India／e VITARAの直接一致案件、および実際の担当体制。
+- **最優先：** インド現地拠点への取引・競合制約確認と、EV関連案件の原資料取得。
+
+### 1. 仮説・案の判定
+
+| 仮説・案 | 判定 | 社内照合の結果 |
+|---|---|---|
+| H1／案A：所有不安 | 条件付き維持 | EV関連案件の履歴あり。ただし所有不安が主因との証拠ではない |
+| H2／案B：選択理由 | 維持 | Suzuki欧州EV案件が参考候補。訴求内容は未確認 |
+| H3／案C：試乗転換 | 保留 | インドの販売店・CRM実績は未照合 |
+
+### 2. 類似事例
+
+案件担当者索引から、以下の周辺事例を確認。原案件URLは今回取得した索引に掲載されていないため、案件内容・成果は未検証。
+
+| 案件名 | クライアント | 担当者 | 区分・出典 |
+|---|---|---|---|
+| SUZUKI 欧州EVプロジェクト | スズキ | 原案件で要確認 | 周辺事例・Salesforce由来索引 |
+| Honda Cars India_EV競合ピッチ | Honda Cars India | 紙村 隆之 | 周辺事例・Salesforce由来索引 |
+| EVブランディングコミュニケーション | 原案件で要確認 | 穴沢 秀朗 | 周辺事例・Salesforce由来索引 |
+
+各案件の出典URL：未掲載。
+
+※ Salesforce案件データは2026年11月16日時点のGBC Knowledge Pack（週次更新・全件ではなく知見集約用の書き出し）です。最新・正式な案件情報は <Link url="https://dgx.lightning.force.com/" title="Salesforce"/> で確認。
+
+アレココ・dentsudot・Love the Workの事例本文は今回未照合。該当事例がないことを意味しない。
+
+### 3. 海外駐在員・エキスパート・部署
+
+**INTERNAL FACT｜インド現駐在員（名簿上7名）**
+
+| 氏名 | 都市 | 所属 |
+|---|---|---|
+| 宮原 明史 | ニューデリー | 電通アドバタイジング＆メディアサービス・インド |
+| 登村 豪 | ニューデリー | タプルート電通インド |
+| 逆瀬川 聡 | ニューデリー | 電通アドバタイジング＆メディアサービス・インド |
+| 高田 和憲 | ニューデリー | 電通ワン |
+| 高関 成康 | ニューデリー | 電通ワン |
+| 西山 隆 | バンガロール | 電通イージス・ネットワーク・インド |
+| 村井 陽介 | ムンバイ | 電通イージス・ネットワーク・インド |
+
+過去の駐在履歴には、小林裕介、平井英之、石井憲吾、五十嵐長武、米里隆明、木村剛、松江大吾、佐藤唯長、篠原士虞馬、小柳孝、篠田学、伊豫田敏広、後藤寿彦、藤田和司、小山真実が掲載。村井陽介にはバンガロールからムンバイへの異動履歴もある。
+
+これは月次スナップショットによる配属履歴であり、現在の担当案件・専門性・稼働を保証しない。
+
+### 4. クレデン・ツール・BP局
+
+**確認できたクレデン**
+
+- *dentsu India Cred_Hisamitsu_Visit_260630*：インド拠点紹介、9枚、2026年7月8日更新。
+- *dentsu X India Landscape_JP_Jun2026*：インドのメディア事情。
+- *2025年版インド広告事情*：市場・広告環境の参考資料。
+
+クレデン共有チャネルの資料は社外秘・持出厳禁。利用時はBD部担当者への事前連絡が必要。
+
+**関連ツール候補：** MarkLines（自動車市場）、CCS（生活者調査）、COMvergence（代理店競争環境）。実データは未取得。
+
+**BP局登録：** スズキ株式会社は第18ビジネスプロデュース局。Maruti Suzuki Indiaの法人単位では該当なし。親会社の登録を現地法人へ転用しない。
+
+### 5. 確認事項
+
+- Suzuki欧州EV案件とHonda India EV案件の原資料・出典URL・利用許諾。
+- 現地駐在員の最新所属・担当案件・稼働状況。
+- e VITARAの現在の代理店契約・競合制約。
+- インドEVの販売・生活者・メディアデータの最新値。
+- クレデンの社外利用可否と匿名化範囲。
+
+### 6. プラグインへの戻し先
+
+| 項目 | 反映先 |
+|---|---|
+| 仮説A〜Cの判定 | 第3章・第7章 |
+| EV関連事例 | 第5章・第6章 |
+| 駐在員・社内体制 | 第8章 |
+| クレデン・ツール | 第5章・第9章 |
+
+戻し文（コピー用）：「上記の社内照合を、既存施策・拠点情報の照合章とチーム初動章に反映し、変更のあった箇所だけ更新してください」
+
+---
+
+<text weight="medium">次に取るべきアクション</text>
+
+<box gap={2}>
+  {#each [
+    ["1","案Aを深掘り","EV所有不安の検証・施策・KPIを具体化"],
+    ["2","競合EVを比較","インド市場の価格・商品・訴求を分析"],
+    ["3","チーミングを具体化","現地・日本の役割と初動タスクを整理"]
+  ] as a}
+    <pressable border radius="lg" padding={3} direction="row" align="center" gap={3} onClick={()=>GenUI.issueNewTurn(a[0]==="1"?"Maruti Suzuki e VITARAの案Aを深掘りし、検証方法、具体施策、KPIを設計してください。":a[0]==="2"?"Maruti Suzuki e VITARAとインドの主要競合EVを価格・仕様・ブランド訴求・購入体験で比較してください。":"Maruti Suzuki e VITARAピッチの日本・インド合同チームについて、担当役割、必要な社内確認、初動タスクを具体化してください。")}>
+      <box background="surface-secondary" radius="md" size="36px" align="center" justify="center"><text weight="medium">{a[0]}</text></box>
+      <box flex="1" gap="2px">
+        **{a[1]}**
+        <text color="secondary" size="xs">{a[2]}</text>
+      </box>
+      <icon name="chevron-right" color="tertiary"/>
+    </pressable>
+  {/each}
+</box>

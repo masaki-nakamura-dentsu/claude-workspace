@@ -1,0 +1,231 @@
+{
+ "name": "89a7a331-bfff-4e56-b8cc-4cedc3b34ef5",
+ "id": "/providers/Microsoft.ProcessSimple/environments/Default-fccbe2bf-88de-49c4-af92-1e9500cb29a4/flows/89a7a331-bfff-4e56-b8cc-4cedc3b34ef5",
+ "type": "Microsoft.ProcessSimple/environments/flows",
+ "properties": {
+  "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+  "displayName": "世界のアドからTeamsをGlobal Qのリストへ追加",
+  "userType": "Owner",
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    },
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    }
+   },
+   "triggers": {
+    "チャネルに新しいメッセージが追加されたとき": {
+     "recurrence": {
+      "frequency": "Minute",
+      "interval": 1
+     },
+     "evaluatedRecurrence": {
+      "frequency": "Minute",
+      "interval": 1
+     },
+     "splitOn": "@triggerOutputs()?['body']",
+     "type": "OpenApiConnection",
+     "inputs": {
+      "parameters": {
+       "groupId": "f45b4707-787e-4f4b-8955-5c849b83cc06",
+       "channelId": "19:d47e2430acc24361a43e55f76c23a057@thread.tacv2"
+      },
+      "host": {
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+       "connectionName": "shared_teams",
+       "operationId": "OnNewChannelMessage"
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    }
+   },
+   "actions": {
+    "CleanHtml": {
+     "runAfter": {},
+     "type": "Compose",
+     "inputs": "@replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(triggerOutputs()?['body/body/content'],'</h1>','</p>'),'<h1>','<p>'),'<h1 ','<p '),'</h2>','</p>'),'<h2>','<p>'),'<h2 ','<p '),'</h3>','</p>'),'<h3>','<p>'),'<h3 ','<p '),'</h4>','</p>'),'<h4>','<p>'),'<h4 ','<p ')"
+    },
+    "Html_からテキスト": {
+     "runAfter": {
+      "CleanHtml": [
+       "Succeeded"
+      ]
+     },
+     "type": "OpenApiConnection",
+     "inputs": {
+      "parameters": {
+       "Content": "<p class=\"editor-paragraph\">@{outputs('CleanHtml')}</p>"
+      },
+      "host": {
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_conversionservice",
+       "connectionName": "shared_conversionservice",
+       "operationId": "HtmlToText"
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "TitleLine": {
+     "runAfter": {
+      "Html_からテキスト": [
+       "Succeeded"
+      ]
+     },
+     "type": "Compose",
+     "inputs": "@if(empty(triggerOutputs()?['body/subject']),substring(trim(first(split(trim(body('Html_からテキスト')),decodeUriComponent('%0A')))),0,min(length(trim(first(split(trim(body('Html_からテキスト')),decodeUriComponent('%0A'))))),250)),triggerOutputs()?['body/subject'])"
+    },
+    "項目の作成": {
+     "runAfter": {
+      "TitleLine": [
+       "Succeeded"
+      ]
+     },
+     "type": "OpenApiConnection",
+     "inputs": {
+      "parameters": {
+       "dataset": "https://esq365.sharepoint.com/sites/globalonedentsu",
+       "table": "00339ebd-90b7-41e7-b51b-9a18c103f42d",
+       "item/Title": "@outputs('TitleLine')",
+       "item/OData__x672c__x6587_": "@body('Html_からテキスト')"
+      },
+      "host": {
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+       "connectionName": "shared_sharepointonline",
+       "operationId": "PostItem"
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    }
+   },
+   "outputs": {}
+  },
+  "state": "Started",
+  "connectionReferences": {
+   "shared_teams": {
+    "connectionName": "shared-teams-09d2874f-86cf-4337-9c05-49b6-1405430b",
+    "source": "Embedded",
+    "id": "/providers/Microsoft.PowerApps/apis/shared_teams",
+    "displayName": "Microsoft Teams",
+    "iconUri": "https://static.powerapps.com/resource/ppcr/BV3/1.2.3975.54/teams/icon.png",
+    "brandColor": "",
+    "tier": "Standard",
+    "apiName": "teams",
+    "isProcessSimpleApiReferenceConversionAlreadyDone": false
+   },
+   "shared_sharepointonline": {
+    "connectionName": "shared-sharepointonl-1f800403-c250-4bd4-b276-06ce-a60352c9",
+    "source": "Embedded",
+    "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+    "displayName": "SharePoint",
+    "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+    "brandColor": "",
+    "tier": "Standard",
+    "apiName": "sharepointonline",
+    "isProcessSimpleApiReferenceConversionAlreadyDone": false
+   },
+   "shared_conversionservice": {
+    "connectionName": "shared-conversionser-18f8a5e2-0350-4da3-a4b5-9af3-20046d40",
+    "source": "Embedded",
+    "id": "/providers/Microsoft.PowerApps/apis/shared_conversionservice",
+    "displayName": "Content Conversion",
+    "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1819/1.0.1819.4795/conversionservice/icon.png",
+    "brandColor": "#4f6bed",
+    "tier": "Standard",
+    "apiName": "conversionservice",
+    "isProcessSimpleApiReferenceConversionAlreadyDone": false
+   }
+  },
+  "createdTime": "2026-02-13T09:10:14Z",
+  "lastModifiedTime": "2026-12-14T05:16:50.804245Z",
+  "flowSuspensionReason": "None",
+  "environment": {
+   "name": "Default-fccbe2bf-88de-49c4-af92-1e9500cb29a4",
+   "type": "Microsoft.ProcessSimple/environments",
+   "id": "/providers/Microsoft.ProcessSimple/environments/Default-fccbe2bf-88de-49c4-af92-1e9500cb29a4"
+  },
+  "definitionSummary": {
+   "triggers": [
+    {
+     "type": "OpenApiConnection",
+     "swaggerOperationId": "OnNewChannelMessage"
+    }
+   ],
+   "actions": [
+    {
+     "type": "Compose"
+    },
+    {
+     "type": "OpenApiConnection",
+     "swaggerOperationId": "HtmlToText"
+    },
+    {
+     "type": "Compose"
+    },
+    {
+     "type": "OpenApiConnection",
+     "swaggerOperationId": "PostItem"
+    }
+   ]
+  },
+  "creator": {
+   "tenantId": "fccbe2bf-88de-49c4-af92-1e9500cb29a4",
+   "objectId": "cb3ec792-e412-42dd-8db2-03a77e3ffdb5",
+   "userId": "cb3ec792-e412-42dd-8db2-03a77e3ffdb5",
+   "userType": "ActiveDirectory"
+  },
+  "installationStatus": "NotApplicable",
+  "provisioningMethod": "FromDefinition",
+  "flowFailureAlertSubscribed": true,
+  "referencedResources": [
+   {
+    "service": "sharepoint",
+    "resource": {
+     "site": "https://esq365.sharepoint.com/sites/globalonedentsu",
+     "list": "00339ebd-90b7-41e7-b51b-9a18c103f42d"
+    },
+    "referencers": [
+     {
+      "referenceSourceType": "Actions",
+      "operationId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline/apiOperations/PostItem"
+     },
+     {
+      "referenceSourceType": "Triggers",
+      "operationId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline/apiOperations/PostItem"
+     }
+    ]
+   },
+   {
+    "service": "sharepoint",
+    "resource": {
+     "site": "https://esq365.sharepoint.com/sites/globalonedentsu"
+    },
+    "referencers": [
+     {
+      "referenceSourceType": "Actions",
+      "operationId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline/apiOperations/PostItem"
+     }
+    ]
+   },
+   {
+    "service": "teams",
+    "resource": {
+     "groupId": "f45b4707-787e-4f4b-8955-5c849b83cc06",
+     "channelId": "19:d47e2430acc24361a43e55f76c23a057@thread.tacv2"
+    },
+    "referencers": [
+     {
+      "referenceSourceType": "Triggers",
+      "operationId": "/providers/Microsoft.PowerApps/apis/shared_teams/apiOperations/OnNewChannelMessage"
+     }
+    ]
+   }
+  ],
+  "isManaged": false,
+  "machineDescriptionData": {}
+ }
+}

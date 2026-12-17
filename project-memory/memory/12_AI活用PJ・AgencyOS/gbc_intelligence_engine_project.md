@@ -1249,7 +1249,7 @@ Skillが自己完結すべき参照素材(今回のテンプレートのよう�
 
 ## 2026-09-09: Claude Code側「AI Agency Team」(`~/AIAgency`)をChatGPT用に移植 + GM別仮ブリーフ(Word)作成
 このプロジェクト(ChatGPT Custom GPT「Agency OS」)とは別に、Claude Codeネイティブsubagentで
-構築した「AI Agency Team」([[ai_agency_team_build]]、`~/AIAgency`、Agency Producer+8サブエージェント)
+構築した「AI Agency Team」([[ai_agency_team_feedback_20260903]]、`~/AIAgency`、Agency Producer+8サブエージェント)
 をChatGPTでも使えるよう1本のMarkdownに統合し、`~/AIAgency/chatgpt/agency_os_for_chatgpt.md`
 (約34,000字)として作成した。Agent tool(別プロセスsubagent)が無いため「ChatGPT自身が1人格の中で
 8人を順番に演じ分け、`### 🔍 RESEARCHER`等の見出しで会話内にセクション出力する」方式に置換し、
@@ -1298,7 +1298,7 @@ GBC Business側にAgency OSの複製(=3拠点目)を作る運用になる見込�
 (2)ChatGPT Enterprise側GPT Builderの実際のInstructions/Knowledge設定(この準備メモは推測を
 含むため実物と突き合わせて修正要)、を中村さんに確認してから進めること。
 
-なお、これとは別に`~/AIAgency`(Claude Codeネイティブsubagent版、[[ai_agency_team_build]])を
+なお、これとは別に`~/AIAgency`(Claude Codeネイティブsubagent版、[[ai_agency_team_feedback_20260903]])を
 ChatGPT用に1本のMarkdownへ移植した`agency_os_for_chatgpt.md`という並行実装(2026-09-09作成)も
 存在するが、今回のPoC(項琳GM他6GM対象)で使われているのはこのプロジェクトのSKILL.md版
 「Agency OS」であり、混同しないこと。

@@ -89,3 +89,5 @@ User's main calendar ID (as of 2026-08-07): `8zN5WXt7hWeG` (hardcoded as `CALEND
 
 ## ウィンドウサイズ起因の失敗 (2026-10-18)
 botプロファイルChromeのウィンドウが小さい(目安 幅1100未満/高さ700未満)と、TimeTree Webはナローレイアウトになり 今日・マンスリー・ウィークリー ボタンがDOMにあるのに非表示になる → Playwrightのclickが「element is not visible」で失敗する。`tt_scrape_weeks.js` は起動時にサイズを判定し、CDP `Browser.setWindowBounds` で 1440x900 に戻す処理を入れた(2026-10-18)。同種の症状が他のTimeTree自動化で出たらまずウィンドウサイズを疑う。
+
+**DOM変更 2026-12-08頃(2026-12-10修正)**: 週表示の終日ピルが `div._1k5qcgp9 > div.lndlxo4` から `div._1k5qcgp9 > div._1k5qcgpa > div.lndlxo4` に1層増え、子結合セレクタが0件→12/8以降、登録済みでも毎朝「登録漏れ候補」誤通知。対策: `tt_scrape_weeks.js` を子孫結合に変更し、`button[data-test-id^="allday-event-cell-"]` 末尾の `YYYY-MM-DD` を `date` として取得(列→日付換算不要)。`timetree_check.py` は全週0ピルを `[ERROR] スクレイプ異常` とし、同日同レベル通知は1日1回(`~/TimeTreeCheck/.last_notify`)。同種の誤通知は「ピル0件」をまず疑う。

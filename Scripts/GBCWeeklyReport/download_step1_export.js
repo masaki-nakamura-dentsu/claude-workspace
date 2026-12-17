@@ -2,6 +2,7 @@
 // 会社用ブラウザ(このMacはport 9231 dentsu-work-bot、2026-10-12〜)を使う。~/Scripts/outlook_cli/lib.js と同じ接続パターン。
 // メール認証コードが必要な場合はこのスクリプトが停止し、download_step2_enter_code.js <code> を実行する。
 const { chromium } = require('playwright');
+const { newTab } = require(require("path").join(__dirname, "..", "browser_common", "newtab"));
 const fs = require('fs');
 const path = require('path');
 
@@ -22,7 +23,7 @@ async function connect() {
   if (!fs.existsSync(DOWNLOAD_DIR)) fs.mkdirSync(DOWNLOAD_DIR, { recursive: true });
 
   const { context } = await connect();
-  const page = await context.newPage();
+  const page = await newTab(context);
   await page.goto(REPORT_URL, { waitUntil: 'domcontentloaded' });
 
   let frame = null;

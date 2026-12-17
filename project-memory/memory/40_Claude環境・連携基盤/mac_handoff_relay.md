@@ -55,7 +55,7 @@ inboxファイルを1回読む」のは新たなポーリングではなく、**
    (空振り報告はノイズになるため)。
 
 ## 完了通知について
-既存のグローバルルール(teams_webhook — [[teams_webhook.md]]相当、d14461側は
+既存のグローバルルール(teams_webhook — [[teams_webhook_powerautomate]]相当、d14461側は
 このファイル未確認だが同種の仕組みがある前提)により、タスク完了時は基本的に
 その応答自体がユーザーに見える形になる。Windows版のような「Teams Webhookで
 必ず一報」は今回のMac↔Mac版には明示追加していない(会社Mac/個人Macはユーザーが
@@ -123,3 +123,6 @@ Windows側(`windows_inbox.md`/[[claude_relay_system]])にも同じ考え方を�
 (自動チェックはそのまま/実行前に許可を取る、に訂正)。CLAUDE.md自体は正しかったので
 変更不要。3台ともCLAUDE.md/memoryはDropbox symlink同期済み([[dropbox_config_sync]])
 なので、Windows機のsymlinkさえ生きていれば次回セッションから自動で機能するはず。
+
+## 2026-11-26 本人指示: 個人Macへの依頼はペト経由の承認が基本
+今後、個人Macに作業を頼むときは inbox追記に加え、approvals/pending を作り、ペト([[muse_ai_boss_channel]])経由で携帯に承認の選択肢を出す。**Why:** 携帯のタップだけで進めたい。**How to apply:** `claude_relay/approvals/README.md` に従う。無人実行できる内容は `runner: headless`、取り消せない操作は付けない。承認なしの完全自動実行は採用していない。

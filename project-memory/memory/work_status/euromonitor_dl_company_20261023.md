@@ -13,3 +13,8 @@ Status: in_progress (2026-10-23 18:40)
 
 Status: done (2026-10-23 19:25)
 - 1909/1909件を downloads/ で確認(失敗0)。inbox task-024 を done にしResult記入、Teams DONE通知済み。残りは個人Mac側のダウンロード結果.md作成のみ。
+
+## 2026-12-10 最終突合(会社Mac)
+Status: done
+- ユーザー指示「契約切れ前に未DLを取って」→ 重光氏11/16メール(大量DL禁止)を踏まえ追加DLはしない方針をユーザーが選択(追加なし・突合のみ)。
+- downloads/: PDF 1,891(Country1516/Briefing182/GCP6/Opinion187)+PPT 188(Briefing182/GCP6)、0バイトなし。LCP_テキスト html/txt 各905。カタログ2,814件のうち未取得はVideo19件のみ(対象外)。Opinion 39件は「ページ保存.pdf」で補完済み。

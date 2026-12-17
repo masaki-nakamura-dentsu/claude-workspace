@@ -38,6 +38,15 @@ FOUND_ANY=0
 
 for memdir in "$HOME"/.claude/projects/*/memory; do
     [ -f "$memdir/MEMORY.md" ] || continue
+
+    # メモリ本体がないフォルダ(索引とwork_statusだけ)は対象外。
+    # launchdから起動した無人ジョブは作業場所が / になり、projects/-/memory ができる。
+    BODY="$(find -L "$memdir" -name '*.md' ! -name MEMORY.md ! -name INDEX.md \
+        ! -path '*/work_status/*' ! -path '*/_backups/*' -print 2>/dev/null | head -n 1)"
+    if [ -z "$BODY" ]; then
+        echo "[$TODAY] skip $memdir: no memory files" >> "$RUN_LOG"
+        continue
+    fi
     FOUND_ANY=1
 
     # 複数マシンで同じジョブを入れても二重処理しないためのガード。

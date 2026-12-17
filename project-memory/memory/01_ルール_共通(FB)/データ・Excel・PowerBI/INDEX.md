@@ -21,3 +21,7 @@
 - feedback-powerbi-schedule-toggle-fallback-pa:f_powerbi_schedule_toggle_fallback_pa
 - feedback_check_slicer_syncgroup_before_field_swap:f_check_slicer_syncgroup_before_field_swap
 - pbix中身確認(pbixray):pbix_inspect_with_pbixray
+- KGIKPI更新履歴の書き方:feedback_kgikpi_update_history_style
+- [PowerBI更新の日次上限](feedback_powerbi_refresh_daily_limit.md):refreshは1日回数上限・429で自動リトライ禁止
+- FB:比較ダッシュボードのデザイン共通ルール(会社色固定・同条件・役員向け文字・出典・スライサー):feedback_comparison_dashboard_design_rules
+- openpyxlグラフは手動レイアウト:feedback_openpyxl_chart_manual_layout

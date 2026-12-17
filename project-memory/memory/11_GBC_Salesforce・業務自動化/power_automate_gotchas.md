@@ -146,3 +146,7 @@ This produces a harmless trailing separator (e.g. `a@x.com; b@x.com; `) which ma
 ## Full reference example (verified working end-to-end 2026-07-26)
 
 A pagination loop combining all four fixes above — see [[continuous_data_capture_setup]] for the complete calendar-specific flow this was built for, and `POWER_AUTOMATE_SETUP_CALENDAR.md` (in the Dropbox-synced CalendarExport folder) for the exact step-by-step build instructions with all expressions. Final verified result: 13,806 events backfilled across ~19 years with no data loss.
+
+(追記 2026-11-11) aiconの既存フロー「【追加】GBC局員異動情報(Teams)」(8e54556d…)はGBC Teams追加を検知して山田さんへメール(2022〜稼働)。新規でGBC Teams追加トリガーを作る前に既存の通知先を確認する。Graph/他サービスのbearer取得はauto modeに拒否されることがある。
+
+(追記 2026-11-11) 「【追加】GBC局員異動情報(Teams)」(8e54556d-f67e-4344-bd1a-16213bc31ba3)のメール(To=山田さん)に、中村さんの希望でCC=masaki.nakamura@dentsu.co.jp を追加済み。フロー更新はFlow API PATCH(definitionとconnectionReferencesのみ送る)で可。

@@ -103,3 +103,6 @@ d14461にも`~/.zshenv`に`send_teams()`が定義済み([[teams_webhook_poweraut
 - CLAUDE.md: 8KB超ならルールは変えずに圧縮し、経緯は [[global_claude_md_full_history]] へ移す。追記は見出しの下に1〜2行で書く(旧書式「Standing rule (added…)」は使わない)。
 - 変更したファイル: review_prompt_template.md(手順6b)、review_claude_md_template.md(末尾)、outlook_calendar_reminder_setup.md(依頼文に1行追加)。各ファイルの _bak_20261021_ 版を残してある。
 - Outlookに登録済みの予定本文は古いままだが、手順はテンプレートとこのメモリを参照するので、更新しなくても圧縮は実施される。
+
+## 2026-11-30 空フォルダの除外
+`projects/-/memory` は、作業場所が `/` の無人ジョブ(launchdでWorkingDirectory未指定)用にできるフォルダで、中身は索引とwork_statusのみ。`run_weekly_review.sh` はメモリ本体がないフォルダを飛ばすように変更(旧版: `run_weekly_review.sh.bak_20261130`)。本体のメモリは同日に正常レビュー済み。

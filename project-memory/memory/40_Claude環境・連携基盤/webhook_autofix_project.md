@@ -27,3 +27,6 @@ metadata:
 Related: [[teams_webhook_powerautomate]] [[feedback_bake_error_notifications_into_automation]] [[automation_schedule_overview]] [[mac_handoff_relay]]
 - 2026-10-13: Claude Codeのzsh(Bash tool)からteams_notify.shをsourceすると、日本語パスが化けてcdに失敗し黙って送られない。対話セッションではteams_notify.pyを直接呼ぶ。
 - 2026-10-17: 件名の長さ制限を追加(TITLE_MAX=28/JOB_MAX=10/SHORT_JOB、超えた分は本文先頭の「件名全文」へ)。バックアップ teams_notify_bak_20261017.py。NOTIFY_RULES.md更新。[[feedback_webhook_title_length]]
+
+- 2026-11-05: リトライ予定の途中経過はWARNでなくINFOで送る(ユーザー指示「状況は知りたい」)。SF QBR DL(会社Mac download_all_reports.py、bak_20261105)とNOTIFY_RULES.mdを変更。個人Mac版・他ジョブは未変更。
+- 2026-11-05: Teams取込デーモンの自動再接続もINFOに変更(teams_daemon.py約580行目、bak_20261105。稼働中プロセスは旧コードのまま=次回再起動で反映)。個人Mac分は relay task-029 で依頼。

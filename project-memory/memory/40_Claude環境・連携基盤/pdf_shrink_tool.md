@@ -11,7 +11,7 @@ metadata:
 写真を多く含むPDF(冊子・写真集など)を、画像解像度を落として軽量化する汎用スクリプト `pdf_shrink.py` を作成済み(2026-08-23、[[subway_photo_booklet_project]]の小冊子PDF軽量化がきっかけ)。
 
 **本体**: `~/ICPTokyo2022 Dropbox/中村正樹/.claude-sync/Scripts/pdf_shrink.py`(Dropbox同期、個人Mac/会社Mac共通)
-**呼び出し用シンボリックリンク**: `~/Scripts/pdf_shrink.py`([[adobe_cli]]/outlook_cliと同じ配置方式)
+**呼び出し用シンボリックリンク**: `~/Scripts/pdf_shrink.py`([[work_status/adobe_cli_d14461_verification]]/outlook_cliと同じ配置方式)
 
 **使い方**:
 ```

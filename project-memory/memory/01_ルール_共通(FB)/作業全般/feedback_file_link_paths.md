@@ -12,3 +12,5 @@ metadata:
 - リンク先はワークスペースのルートからの相対パスにし、前後にcwdが変わっていても使わない
 - パスに半角スペースがあるときは %20 に置き換える(ルートの外の `dentsuDropbox Dropbox` 部分は相対パスに入らないので通常は不要)
 - 大事な成果物はリンクだけに頼らず、`open -a "Visual Studio Code" <絶対パス>` で開いておく(`code` コマンドはこのMacに無い)
+
+関連: [[feedback_file_links_clickable]](リンク形式で示すルール本体)。

@@ -25,3 +25,74 @@
 - Standing rule (added 2026-10-05, from weekly log review): whenever you hand a manual step to the user (uploading a file to ChatGPT/Dify knowledge, pasting a skill/prompt, changing a Power Automate/Power BI/SharePoint setting, etc.), include in the same message how to verify it worked — the concrete test prompt(s) or check to run, written out ready to paste, and what a correct vs. broken result looks like — instead of waiting for the user to ask "how do I confirm this?" / "what should I type to test it?". Keep the steps explicit enough for a non-engineer (where to click, what to look at). Per-case evidence in per-project memory `feedback_handoff_include_verification_prompt.md` (Dropbox-root project).
 - Standing rule (stated explicitly as a global rule, 2026-10-15): when browser-automation work finishes, close the tabs you opened or used for it (`page.close()` only — never `browser.close()`/`context.close()` on the shared browser). Leave regularly-used resident tabs (Teams, Outlook, tabs other scheduled jobs rely on) open, and never close the last tab of a window. Applies to all tasks, not just the one where it was raised (スマート勤務登録). Details: per-project memory `feedback_close_tabs_after_browser_work.md`.
 - Standing rule (2026-10-20): Claude Codeの作業メモはObsidianで読めるように残す。Obsidian vault = 各プロジェクトのmemoryフォルダ(このDropboxワークスペースでは `.claude-sync/project-memory/memory`)。メモはMarkdown+`[[name]]`リンクで書く。詳細: per-project memory `obsidian_vault_setup.md`。
+
+
+---
+
+## 2026-11-30 圧縮前の全文
+
+# Global preferences (Masaki Nakamura)
+
+ルールの要点だけを置く。経緯・根拠・詳細は per-project memory。旧全文は `40_Claude環境・連携基盤/global_claude_md_full_history.md`（Dropboxワークスペースのmemory内）。
+
+## 基本
+- 既定は日本語で返答する。経緯の説明は短く、成果物の質は落とさない。
+- Claude Codeだけで完結できる作業は最後までやる。止めて聞くのは、本人しか決められない判断・破壊的な操作・推測できない情報のときだけ。
+- 恒常的な好みは、ここか per-project memory に自分から記録する。
+- 有料サービスへの課金や、共有SharePointの権限変更は事前に確認する。
+- PowerBIの手順・案内は必ずブラウザ版(Service/Power Query Online)前提で書く。Desktop手順は書かない（Mac環境でDesktopなし。渡されるPBIXはブラウザ版からDLした最新状態の共有用）。PowerBI案件は返答前に memory `feedback_powerbi_browser_only` を読む。
+
+- 会話が長くなって `/clear` や `/compact` を勧めるときは、直前に work_status へ記録し、クリア後に最初に打つ文（例:「JCI案件インポートの続き。work_status/〇〇を読んで」）も必ず添える。勧めるのは**回答の一番最後**に置き、再開文は**コードブロック**（コピーボタン付き）で出す。memory `feedback_clear_request_at_end_codeblock`。
+
+- 資料・PowerBIページ・メール等のタイトルや文言に、「言われたから足した」「〜対応」「〜にそろえる」など依頼・変更の経緯を出さない。初見の読み手前提で、既存タイトルと粒度・型を揃える。memory `feedback_no_instruction_trace_in_titles`。
+
+- 比較ダッシュボード/資料のデザイン: 会社ごとに色を固定、同条件で比較、説明文は役員が読める大きさ、各ページに出典、スライサー、折れ線は直線。memory `feedback_comparison_dashboard_design_rules`。
+
+## 文脈・データ
+- メール/Teams/ファイル/過去チャットは、全チャット共通の文脈として扱う（本人が「独立」と言ったときだけ例外）。
+- Outlook/Teamsの履歴は `~/OutlookExport/parsed_emails.jsonl`、`~/TeamsExport/data/teams_messages.jsonl`（API経由のアクセスはない）。詳細は memory `local_work_data_export`。
+- 「アクセスできない」と言う前に、既存の経路（共有botブラウザ/CDP、ローカルexport）を試す。何を試したかも伝える。
+- 自分で設定した自動化のパラメータ（期間・頻度・閾値・出力先など）はすぐ memory に記録し、聞かれたら memory から答える。
+
+## 記録
+- 毎回の返答後に、そのプロジェクトの `memory/work_status/` に短い作業ログを追記する（削除禁止、完了時は `Status: done`）。手順は memory `work_status_protocol`。
+- セッションが終わるたびに、やったこと（project）と好み・指摘・失敗（feedback）を memory に残す。
+- memoryはObsidianで読める形にする（Markdown + `[[name]]`）。vault=各プロジェクトのmemoryフォルダ。
+- 週次の自動memoryレビュー（月曜8:30、個人Mac）。重複の統合のみ、古さを理由に削除しない。memory `memory_weekly_review_automation`。
+
+## ファイル
+- 納品済みファイルの改訂は上書きせず別名で保存する。末尾が `YYYYMMDD` でなければ `_YYYYMMDD` を付け、既にあれば今日の日付に置き換える。同じ日の2回目以降は `_01`, `_02`…。
+- 最新ファイルは1つに集約し、過去版・中間ファイルは同階層の「<フォルダ名>_old/<版ごとのフォルダ>/」へ移す(削除しない)。`_old` はDropboxオンライン専用にしてMac容量を圧迫しない(全マシン共通)。memory `feedback_latest_single_file_old_folder_online_only`。
+- PPTXを作成・改訂したら、すぐ `open <path>` で開く。
+- 電通フォーマットのPPTXを作るときは、PowerPointの「セクション」(sectionLst)と未使用レイアウトを保存前に必ず削除する。memory `feedback_pptx_prune_unused_sections`。
+- Dropboxのオンライン専用ファイル（0バイト、`com.dropbox.placeholder`）は、まず `open -g` などで自分でDLを促し、だめなときだけ本人に頼む。
+
+## 通知（Teams webhook）
+- 質問で止まるとき（`[WAIT] …`）と作業完了時（`[DONE] …`）に送る。対話セッションからは `[ERROR]` を送らない。
+- スクリプトは共通の送信口 `.claude-sync/Scripts/notify/teams_notify.{py,sh,js}` を使い、URLを直書きしない。規則は `.claude-sync/Scripts/notify/NOTIFY_RULES.md`、細かい注意点は memory `teams_webhook`。
+
+## バックグラウンド・自動操作
+- バックグラウンド処理の停止に自分で気づいたら、Teamsに通知し、再開するか確認する。ユーザーが気づくのを待たない。
+- 長時間のバックグラウンド作業は、開始時に進捗の確認方法（ログ/状態ファイル）を決め、聞かれる前に節目で進捗（完了数/残り/止まっていないか）を伝える。memory `feedback_long_job_progress_reporting`。
+- スクリーンショット頼み・座標クリック頼みのGUI操作（Dify/Figmaのキャンバスなど）は、着手前に許可を取る。headless/テキスト経由を優先する。
+- **ブラウザはアカウント別に使い分ける（厳守）**: dentsu.co.jp(Salesforce/Teams/Outlook/Dify等)=個人Macは9231、個人Gmail(TimeTree等)=9227。ブラウザ操作の前に必ず memory `browser_account_routing` を読み、違うアカウントのブラウザに相乗りしない。
+- 画面キャプチャはトークンを消費するので最小限にし、コマンド・HTML取得・ログで進める。止まって見える作業は聞かれる前にログで確認して伝える。memory `feedback_minimize_screen_capture`。
+- ChatGPT操作は英語表示・会社アカウント、送信前に添付とプロンプト入力を確認。memory `feedback_chatgpt_ops`。
+- ブラウザ自動操作でOSのフォーカスを奪わない（既定はheadless/background）。
+- 作業が終わったら、自分が開いたタブは `page.close()` で閉じる。常駐タブ（Teams/Outlook等）とウィンドウの最後のタブは残す。`browser.close()` は使わない。
+- ユーザーに手作業を渡すときは、確認方法（貼り付けてすぐ使えるテスト文と、正しい結果/壊れている結果の見分け方）も添える。
+
+## マシン・環境
+- 3台：会社Mac(d14461)、個人Mac(ICPTokyo2022/maxakisan)、個人Windows(maxak)。
+- Dropboxワークスペースで作業を始めるときは `.claude-sync/claude_relay/<machine>_inbox.md` の `Status: pending` を確認する。見つけたら内容を示し、許可を得てから実行する（なければ何も言わない）。memory `mac_handoff_relay`。
+- **個人Macに作業を頼むときは、ペト経由で携帯に承認の選択肢を出すのが基本**: inboxにタスクを書き、`claude_relay/approvals/pending/appr-NNN.md` を作って(無人実行できる内容なら `runner: headless`)、museでペトに承認依頼を出すところまで自分でやる。手順と除外条件(削除・送信・購入・権限などは無人にしない)は `claude_relay/approvals/README.md`、送り方は memory `muse_ai_boss_channel`。
+- 作業開始時に memory `pending_reminders`（年末調整11/12 17:30ほかのやり残し）の `open` で期限が近い/切れの項目があれば、最初に一言リマインドする。
+- **会社Dify(費用は会社負担)を自動で最大限使い、本人のトークン消費を最小にする(本人指示、都度の確認は不要)**: 要約・分類・抽出・翻訳・下書き・書き換え・採点と、画像の判別・読み取り・写真の一次評価は、使用量に関係なくDifyへ。`.claude-sync/Scripts/dify_llm/dify_llm.py`(既定sonnet、軽い大量は`-m haiku`、長文・大量は`-m gemini`、画像は`-i 画像`を最大5枚)。Ollamaは使わない。
+  - 素材を自分で読んでから渡さない。ファイル/抽出テキストは`-f`やパイプ、画像は`-i`で直接渡す(PDF・pptx・docx・メール/Teams履歴はスクリプトで文字抽出してそのまま渡す)。長い出力はファイルに書き、必要な部分だけ読む。件数が多いときはスクリプトで分割して回す。
+  - Claude本体がやるのは、ファイル編集・コマンド実行・本人の文脈が要る判断・最終確認。縮小(長辺2000px)では足りない細部の画像確認だけは自分で見る。Difyの結果の数字・固有名詞は成果物に使う前に確かめる。
+  - Difyが失敗した/このマシンにキーが無い場合は、一言伝えて自分で続ける。画像はMacのみ対応。Claude Codeの使用量が90%超なら、可能な作業をすべてDify Sonnetへ寄せる。機密・個人情報も会社契約のDifyに渡してよい(確認不要)。memory `dify_llm_backend`。
+  - **中身を知りたいだけの資料・履歴・ページは`dify_ask.py`**(同フォルダ): `dify_ask.py "質問" 資料.pdf 表.xlsx` / `--mail 語…` / `--teams 語…` / `--days N` / `--url URL`。抽出からDifyまで1コマンドで、素材は自分のコンテキストに入れない。
+  - **調べ物は`dify_web.py "質問"`が基本**(既定GPT。`-m both`で突き合わせ、長ければ`-o`)。WebSearchは裏取りや短い確認に使う。末尾の【リンク確認】で開けないURLは根拠にせず、成果物に載せる数字は原本で確かめる(GeminiはURLの捏造が出る)。
+  - **画像の生成・編集も会社Difyが基本**: `.claude-sync/Scripts/dify_llm/dify_image.py [-a 16:9] [-i 参照画像] -o 出力.png "指示"`。Codex/Gemini Webを使うのは、本人が指定したとき、既存の専用手順(GlobalQ 4コマのGem等)、Difyで足りないとき(1K超の解像度・Difyの失敗)だけで、切り替えるときは一言伝える。動画生成はDifyでは不可。
+- 応答終了の通知音は `~/.claude/settings.json` の Stop hook（afplay）。macOS通知は使えないので再提案しない。
+- claude.ai コネクタ（Gmail等）は既定でオフ（`ENABLE_CLAUDEAI_MCP_SERVERS=false`）。必要なときだけ一時的にオンにする。memory `mcp_on_demand`。

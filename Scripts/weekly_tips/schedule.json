@@ -1,0 +1,15 @@
+{
+  "deck": "/Users/d14461/dentsuDropbox Dropbox/中村正樹/Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/Project_AI業務活用PJ/20261201共有会/GBC_AI業務活用PJ共有会_AITips12月_支援活動_20261201_01.pptx",
+  "demo_root": "/Users/d14461/dentsuDropbox Dropbox/中村正樹/Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/Project_AI業務活用PJ/20261201共有会/デモ素材_20261201",
+  "out_root": "/Users/d14461/dentsuDropbox Dropbox/中村正樹/Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/Project_AI業務活用PJ/GBC局内へのTips配信フォーマット/週次配信",
+  "chat": "GBC AI業務活用PJ 共有会",
+  "weeks": {
+    "2026-12-07": {"label": "12/7週", "tips": [
+      {"no": 1, "title": "思いつき音声を構造化", "slides": [4,5], "demo": "Tips1_音声を構造化"},
+      {"no": 2, "title": "途中参加の案件を一気に把握", "slides": [6,7], "demo": "Tips2_途中参加"}]},
+    "2026-12-14": {"label": "12/14週", "tips": [
+      {"no": 8, "title": "自由回答アンケートを分類", "slides": [8,9], "demo": "Tips8_自由回答分類"}]},
+    "2026-12-21": {"label": "12/21週", "tips": [
+      {"no": 10, "title": "業務ルールを言語化してから自動化", "slides": [10,11], "demo": "Tips10_業務ルール"}]}
+  }
+}

@@ -10,3 +10,11 @@
 - JCCH CC大阪リトリート相談:jcch_cc_osaka_retreat_202611
 - 日本学道舎 学童コンサル:nihon_gakudosya_client_project
 - 万博日次ウォッチ(毎日9:00・Teams通知):serbia_expo_daily_watch
+- 寄席オペラ9/13 動画納品後の請求メモ:yoseopera_0913_invoice_after_video_delivery
+- [Power Apps 自動公開OK](feedback_powerapps_auto_publish.md) — DentsuCRM_GBCは修正後に確認なしで公開
+- nidec-demo-chatgpt-links:nidec_demo_chatgpt_links_20261113
+- [FB:見積/請求を送ったと聞いたらfreeeも更新](feedback_freee_followup_without_asking.md) — 送付済み化・PDFは見積もり請求/
+- 合同会社AWITの基本情報:awit_company_basics
+- 万博 業務日誌(様式7)の毎日記入:serbia_expo_nippo_daily
+- 日本シンガポール協会 サイトhttps化相談:japan_singapore_assoc_https_consult
+- [岸邊さんBX営業の海外展開相談](project_kishibe_bx_overseas_consult_20261214.md) — BD部へ相談メール送信済み・返信待ち(2026-12-14)

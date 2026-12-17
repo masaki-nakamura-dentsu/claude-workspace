@@ -26,3 +26,26 @@
 - Media Planner(旧CCS Planner)操作・詰まり所:media_planner_ccs_planner
 - [鮮度] 資料のデータは最新版から取る:feedback_deck_use_latest_data_only
 - Agency OS正式名ChatGBC決定・告知文案:chatgbc_rename_announcement
+- [Codex CCS取得テスト 2026-11-06](codex_ccs_test_20261106.md):会社MacのCodexでは不可(ポリシー)、取得はClaude Code
+- 提案書の型ライブラリ(マッキンゼー公開報告書×博報堂, 2026-11-10):proposal_type_library_20261110 (work_status)
+- FB:アンバサダー向けTeams案内の書き方(短く/直近の一言/補足は削る/リマインド予告):f_ambassador_teams_post_style
+- AI活用 第2回トラッキング調査(2026-11):ai_survey_round2_plan_20261111 (work_status)
+- PDF翻訳ツール(局員向け/Dify+ブラウザ):pdf_translation_tool_project
+- AI会計士アシスタント(個人事務所会計士向けAIスタッフ)構想・設計書:ai_accountant_assistant_project
+- [ChatGBC更新履歴は紹介ページも](feedback_chatgbc_update_history_includes_arekoko_page.md) — changelog+アレココ紹介ページの両方に書く
+- [ChatGPT Work×ブラウザ操作の局員展開検証](../work_status/chatgpt_work_browser_feasibility_20261118.md) — 拡張サイドパネル経由が前提/CAS経費/案の再評価
+- [ChatGPT Work拡張サイドパネルの動かし方](chatgpt_work_extension_sidepanel_driving.md) — iframe入力・新規タブ限定の依頼文・実績
+- [タイ講習プロンプトは短く・順番デモ](feedback_thai_seminar_short_prompts_sequential_demo.md) — 1〜3行、保存先指定なし、営業→ストプラ→クリエイティブ→…
+- [タイ講習:伺いのスタンスと口頭補足](feedback_thai_seminar_inquiry_stance_oral_supplement.md) — 窪崎さん資料は相談への試作として伺う
+- [窪崎さん・新保さんとの関係性と初回メール](thai_seminar_kubosaki_relationship.md):タイAI講習の立ち位置・11/25送信メールのトーン
+- 中村さん名義のメール・Teams返信の文体(代筆時は必読):nakamura-mail-style(feedback_nakamura_mail_style.md)
+- [ChatGBCの思考量は下から2番目](feedback_chatgbc_thinking_level_second.md) — 高は不要
+- 2027MGに入れるAIコンサル視座(本・Stanford HAI・Future of Work調査):ai_consulting_vision_mg2027
+- [ChatGBCはローカルデータを直接検索](feedback_chatgbc_use_local_data.md) — Dify/ChatGPTを開かない
+- 研修動画は図解の冒頭+日本語確認版:feedback_training_video_diagram_intro_and_ja_check
+- [タイ研修:スタッフ向け資料は繰り返さない・講師紹介を入れる](feedback_thai_seminar_staff_deck_no_repeat_profile.md) — 窪崎さん資料の方針(2026-12-02)
+- [タイ研修:味の素クライアントレンズ(仮)](thai_seminar_client_lens_ajinomoto.md) — Web調査頼みを補う視点。最後に作り方を録画1本で紹介(本人決定済)
+- [タイ講習フォルダ構成:動画は動画のみ](feedback_thai_seminar_folder_structure_videos_only.md) — 03講義動画制作(企画・素材)/04講義動画/05共有用(2026-12-08再編)
+- [週次AI Tips自動下書き](ai_tips_weekly_autodraft.md):月曜セッション開始時にフックで添付付き下書きを自動作成(2026-12-08)
+- [ChatGPT Sites GBC２切替・差替手順](chatgpt_sites_gbc2_switch_howto.md) — 9226で_accountクッキー上書き→Sites差替→電通へ復帰
+- DJIB出向者(三浦さん等)へChatGBC説明済み(2026-12-09):djib_chatgbc_explanation_20261209

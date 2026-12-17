@@ -37,3 +37,8 @@ metadata:
 ## 運用(2026-10-23 本人OK)
 - CCSの定期更新(調査一覧・コードブック)は、Audience Builder経由の ab_client.js で行う。旧Explorerは更新しない(記録は保持)。
 - 更新時は botブラウザのOktaログイン確認 → surveys / codebook を再取得し、前回(out/surveys_20261023.json)と差分(新規調査・Taiwan 2026のような追加)を見る。
+
+## 2026-11-10 重要訂正: クライアント切替で見える調査が違う
+- dentsu.Connect右上のクライアント切替に「Dentsu Japan」(A_DJPN, tenantId=pbpnlqrzm)と「Japan (Audience Builder)」(**A_JAP**, tenantId=dscduka0i)がある。A_DJPNは140調査・21市場、**A_JAPは289調査・69市場**(韓国/伊/仏/独/西/伯/KSA/UAE/エジプト含む)。上の「A_DJPN権限だと21市場のみ」はA_JAPで解消。
+- ab_client.js の CLIENT 定数を A_JAP/dscduka0i にすれば全市場で surveys/codebook/PPT生成可。18+ PPT生成は 2026_COE用/_work_ccs/runall_jap.js(hier_jap.json)。年齢設問がない調査(KSA/UAE YouGov)は Age Group 全選択で代替。市場名はH1側表記(Saudi Arabia, United Arab Emirates (the))。
+- 経緯: [[20261106_coe_adjijo_data_download]] 王さん依頼。2026-11-10に9か国分を納品、王さん受領済み。

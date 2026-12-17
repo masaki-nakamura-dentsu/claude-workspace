@@ -59,3 +59,23 @@ Next: Tableau Desktopでのデータソース更新→Tableau Cloudへパブリ�
 Status: done
 What: HRM担当交代(小松さん→新任者)に伴い、初見向けマニュアル(docx 14p)+スクリプト5本+旧マニュアルを「勤務データ分析_引継ぎパッケージ_20261007」(フォルダ+zip)として共有Smart-KINMUフォルダに作成。パッケージ版_receive_and_process.pyは宛先を設定ブロック化(DRAFT_TO空=下書き作成スキップ)。dry-runで2608の816行・カンマずれ1件補正を確認。
 Next: 新任者の氏名・アドレス判明後、本番の_receive_and_process.pyのDRAFT_TO(現在 小松さん)を更新。
+
+## 2026-11-18 2610 cycle closed (Status: done)
+- 太田さん返信(11/18 12:10)の修正版を `2610/202610_GBC_to cleansed_更新.xlsx` に保存。Format 754行すべて W=1、年月=2026/10、元ファイル名9部すべて10月。
+- `Excel_To_TableauCSV.py --input ..._更新.xlsx --output GBC_clensed_2610.csv` → 754行。`Datasource(SK)/` にコピー済み。
+- 残り(GUI): Tableau Desktopで `Smart_KINMU(GBC)_v2.32.twbx` のデータ更新→Tableau Cloud公開。
+
+## 2026-11-18 追記: Tableauに8月・10月が出ない原因=部名(N列)が空
+- 原因: N列の数式 `VLOOKUP(LEFT(M,LEN(M)-10),$M$1:$N$9,...)` はファイル名末尾が1桁月(`2026年9月.xlsx`)前提。10〜12月は1文字長く #N/A。2608も(別原因で)全行#N/A。#N/AがCSVで空→Tableauの部名フィルター(context)で行が落ちる。2610はAP2/AP3が「アカウント・プロデュース」表記(中黒あり)も不統一。
+- 対応: `scratchpad/fix_bumei.py` で元ファイル名から部名を補完(中黒除去・全角数字)。2608/2610のCSVと `Datasource(SK)` を修正。原本は `old_GBC_clensed_YYMM_部名空_20261118.csv`。
+- 未対応(要判断): Excelテンプレ側N列の数式を `LEFT(M12,FIND("年",M12)-3)` 等に直さないと11・12月も同じ。make_gbc_cleansed.py後の CSV生成時に部名補完を入れるのが安全。
+
+## 2026-11-18 恒久対策(Status: done)
+- 真因は2つ: (1)10〜12月はファイル名が1文字長く旧数式 `LEN(M)-10` がずれる (2)検索表M1:M9が濁点分離(NFD)でNFCのファイル名と不一致(2608の原因)。AP2/3の「アカウント・プロデュース」中黒表記ゆれも。
+- `make_gbc_cleansed.py`: BUMEI_FORMULA(`FIND("年")-3`+中黒SUBSTITUTE)でN12:N1500を全行上書き、M1:N9をNFC化。2610をscratchへ再生成→実Excel再計算で部名754行すべて解決を確認。バックアップ `make_gbc_cleansed_bak20261118.py`。
+- `2610/Excel_To_TableauCSV.py`: 部名が空/エラーなら元ファイル名から補完、補完不能行は警告。バックアップ `_bak20261118.py`。引継ぎパッケージの02_スクリプトにも反映。
+- 次月以降: `Excel_To_TableauCSV.py` は **2610フォルダの版**をコピーして使う(2609以前の版は旧式)。
+
+## 2026-11-18 Tableau公開後の共有URL
+- 過去の共有URLは毎月ワークブックIDが変わる(例 5330395=7月分, 5499287=8月分)。形式 `https://prod-apnortheast-a.online.tableau.com/#/site/dentsugbc/workbooks/<ID>`。今回(10月分)の新IDはTableau Cloud側で確認が必要(CDPブラウザ9231に接続できず自動取得は不可)。
+- 再開用: 「JCI…ではなくSmart-KINMU 2610の続き。work_status/gbc_smart_kinmu_automation を読んで」

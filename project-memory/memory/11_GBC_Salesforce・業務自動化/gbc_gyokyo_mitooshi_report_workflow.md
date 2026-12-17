@@ -74,3 +74,7 @@ C12直下の業況見通し選択肢は、テンプレ上C13〜C17に「良く�
 
 ## Salesforceダウンロードのリトライ挙動（2026-09-30以降の運用で確認）
 `download_one_report_with_retry`は1回目`ERR_ABORTED`、2回目「レポートビルダーのiframeが見つかりません」で失敗しても3回目（RETRY_COUNT=3、20秒間隔）で自動的に成功することがある。1〜2回目の失敗ログが出ても慌てず3回目の結果を待てばよい。
+
+## 掲載案件のSalesforce URL(2026-12-01、ユーザー依頼)
+業務リストxlsxにはリンクがない。9226ブラウザの新規タブでグローバル検索(`one/one.app#<base64 forceSearch:searchPageDesktop>`)して `a[href*="/lightning/r/"]` を拾う。同名レコードは月別見込と親案件があるので、レコードタイプ=CLIENTの親を使う。URLは `https://dgx.lightning.force.com/lightning/r/GBC__c/{id}/view`。
+返信は宮川さん宛・CC山田さん・記入済みxlsx添付の短文(11月分はユーザーが送信済み)。

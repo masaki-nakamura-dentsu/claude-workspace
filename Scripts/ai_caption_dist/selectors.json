@@ -1,0 +1,12 @@
+{
+  "_説明": "ChatGPT画面の部品を指すCSSセレクタ。画面が変わって動かなくなったらここだけ直す。配列は「どれか1つに一致すればよい」。利用者側 ~/Library/Application Support/AI字幕/selectors.json に同名キーを書くと上書きされる。",
+  "composer": ["[contenteditable=\"true\"][role=\"textbox\"]", "#prompt-textarea"],
+  "send": ["button[aria-label=\"送信\"]", "button[aria-label=\"Send prompt\"]", "button[data-testid=\"send-button\"]"],
+  "voiceStart": ["button[aria-label=\"音声会話を開始\"]", "button[aria-label=\"Start voice mode\"]", "button[aria-label=\"Use voice mode\"]"],
+  "voiceEnd": ["button[aria-label=\"音声を終了\"]", "button[aria-label=\"End voice mode\"]"],
+  "assistant": ["[data-chatgpt-assistant-response]"],
+  "assistantText": ["[data-markdown-text-style=\"assistant-message\"]"],
+  "userBubble": ["[data-user-message-bubble]"],
+  "keyAttr": "data-chatgpt-search-unit-key",
+  "loginHints": ["[data-testid=\"login-button\"]", "a[href*=\"/auth/login\"]", "button:has-text(\"ログイン\")", "button:has-text(\"Log in\")"]
+}

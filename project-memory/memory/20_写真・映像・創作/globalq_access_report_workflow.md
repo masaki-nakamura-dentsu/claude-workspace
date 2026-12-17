@@ -76,3 +76,44 @@ Report file: `GlobalQ_access_report_2026_09.pptx` generated 2026-10-06 from the 
 For Sept 2026 only the raw export (`globalonedentsu_AuditLog_2026-08-31_2026-09-30.xlsx`, AuditData JSON column) arrived in OneDrive; the PowerQuery-decoded file did not exist. Reverse-engineered the PowerQuery step and validated against Aug 2026: **all 16 columns, all 13,364 rows identical**. Rules: drop rows where メールアドレス == `app@sharepoint` (NOT "氏名 is null" — that guess was wrong, it drops 110 too many); expand Id/SiteUrl/ObjectId/ItemType/ListId/ListItemUniqueId/SourceFileExtension/SourceFileName from the JSON; AuditData → "[Record]"; add `SourceFileName(decode)` = urllib unquote. Sheet name `AuditLogs`. Monthly flow is now: `python3 decode_raw_log.py --year Y --month M` (skips if decoded file exists) → add (PV,UU) to `KNOWN_MONTHLY` in build_report.py → `build_report.py --template <prev month pptx>`.
 
 **Template-text gotcha:** build_report.py's bullet text contains canned interpretations that can be wrong for a given month (Sept: "コンテンツ人気というより利用実態の偏り" for a peak that was actually a content distribution; "PVの単純Top1は一覧ページ「<pptx名>」"; "Tableau表示値と完全一致を確認済み" even when no Tableau check happened; "前月比+N" unlabeled (it was UU)). Always read every bullet after generation and fix against the actual numbers before delivering.
+
+## 2026-11-05: 10月分レポート作成
+- 10月: PV 5,881 / UU 1,325(最多日 10/22 PV556・UU124、YTD PV 109,326 / UU合計16,895)。`KNOWN_MONTHLY` に追記済み。Tableau画面との突合は未実施。出力 `GlobalQ_access_report_2026_10.pptx`(9月版をテンプレに生成)。
+- 10月のデコード済みxlsxは OneDrive に既にあった(11/4生成)ため decode_raw_log.py は不要だった。TableauFolderへの2ファイルコピーは自動実行済み。
+- **Python実行環境**: 会社Macでは `python3` にpandas無し。`/usr/local/bin/python3` を使う(pandas/pptx/openpyxl入り)。`-I` は付けない。
+- 10月の補正: 10/22のPV山はAllPages/theme系などシステムページが主因(コンテンツ配信ではない)。「前月比」はPV・UUを明記。「1〜4月を上回る」「完全一致確認済み」はテンプレの誤り→修正。Appendixの「6ヶ月で完全一致」はそのまま(1〜6月の検証記述)。
+
+## 2026-11-05: SharePointサイト使用状況との突合(ログの妥当性確認)
+- URL: `https://esq365.sharepoint.com/sites/globalonedentsu/_layouts/15/siteanalytics.aspx?view=19`(会社Macは9226でdentsuログイン済み。保持は最大90日。90日表示は訪問数のみ、重複しない閲覧者数は7日/30日のみ)。
+- 結果: SharePointの「重複しない閲覧者数」の時間別値(10/30)が、ログの **PageViewed のユニークユーザー数** とほぼ毎時一致(±1)。10/7〜10/31のログPageViewed UU=311(編集部員含む)に対し、SP 30日(10/7〜11/5)=356(11/1〜5分が加算されるので整合)。→ ログは正確。SPは編集部員も含む。
+- 10月のPV減は「4〜6月の1人1,000件超のDL/ファイル系の膨らみが無くなった」結果。PageViewedは9月≒10月(2,414/2,418、除外前)。
+- 注意: 訪問数(SP)はPageViewed行数と定義が異なる(SP 30日3,080 vs ログPageViewed 10/7〜31で2,046)ので、突合はUUで行う。
+- CDP操作は playwright の connectOverCDP が9226で固まる(タブ多数)→ 生CDP(`/json/new` PUT + WebSocket)が確実。**`Page.setDownloadBehavior` はブラウザ全体に効く**ので共有ブラウザで使わない(Salesforceパイプラインのダウンロードを横取りした)。
+
+## 2026-11-05: 配信カレンダー=SharePoint「新着情報・ニュース」リスト(今後の参照元・ユーザー指示)
+- 記事・資料の配信(公開)日はここを見る: `https://esq365.sharepoint.com/sites/globalonedentsu/Lists/List4/AllItems.aspx`(リスト名「新着情報・ニュース」、755件)。列は `field_1`=更新日(配信日)、`field_2`=更新内容(HTML)、Title(空が多い)。月次レポートの「Global Q更新ニュース」欄と、PV増減の要因突合はこのリストを使う。
+- 取得方法(会社Mac): 9226のdentsuログイン済みブラウザで新規タブを `/json/new` PUT で開き、生CDP(WebSocket)から同一オリジンの REST `/_api/web/GetList('/sites/globalonedentsu/Lists/List4')/items?$select=ID,Title,field_1,field_2,Created&$filter=field_1 ge datetime'2026-01-01T00:00:00Z'&$orderby=field_1 asc&$top=500` をfetch。終わったらタブを閉じる。`Page.setDownloadBehavior`は使わない。
+- 10月の突合結果: 配信は8日・11件(9月8日・8件、8月6日・7件、7月6件、6月10件)。配信当日PVは平日平均の約1.07倍(286 vs 267、10/12祝日除く)、山は翌日(10/15=462、10/22=556)。PV減は「9月のOOH海外事例2026年7月への集中(3,148件)が無かった」が主因。OOH 7月分の掲載は8/3で、9月の山(9/10〜11)と一致しない=メール等の別起点の可能性(未確認)。8/6のPV山(849)の主役は「OOH海外事例 2026年6月配信」(93件)で7月分ではない。システム系(AllItems/SpoSuiteLinks/theme×2/AllPages)が10月PVの約49%。
+- 修正版: `GlobalQ_access_report_2026_10_20261105.pptx`(スライド2・3・4・7・13の解釈文と更新ニュース欄を差替)。元の `_2026_10.pptx` は残置。次月以降は build_report.py のテンプレ文言にこのリスト由来の配信日を入れる改修が未了。
+
+## 2026-11-05(続): ニュースレター送信日を活動記録としてレポートに入れる(ユーザー指示・恒常)
+- 毎月、全社にメールでニュースレター「Global Q更新ニュースレター 20XX年M月号」を送る(差出人 globalq@dentsu.co.jp、11:30頃JST、AICON転送が数分後)。月次レポートの「更新ニュース」欄と「配信施策の効果」スライドに**必ず入れる**。送信日は `~/OutlookExport/parsed_emails.jsonl` で subject「Global Q更新ニュースレター」(テスト1/2・AICON転送・FW:[Test]は除く)を検索して取る。2026年: 2/17, 3/17, 4/17, 5/20, 6/17, 7/15, 9/10, 10/15(8月号は履歴なし=要確認、1月号は1/19頃・ファイル日付のみ)。
+- **訂正**: 前の記述「9/10の山は別の告知が起点かも」は誤り。9/10はニュースレター9月号の送信日で、山の中身は「OOH海外事例 2026年7月」。5/20(OOH 4月・5月配信 計約1,700)、7/15(OOH 6月配信 900)も同じ構図。ニュースレター当日のUUは平日平均比 1.3〜1.6倍(目玉なし)/ 3.9〜5.0倍(OOH海外事例を載せた号)。10月号(10/15)は1.5倍。10月PV減の主因は「ニュースレターに載せるOOH更新が無かった」こと。
+- 4コマ漫画の貢献(4/30連載開始、10/21で12本目): 月間閲覧者83〜170人(UUの4.5〜9.9%)、4コマPV 158〜655件、4コマだけ見た人 月19〜93人。公開日のUUは平日平均比 0.6〜1.7倍(8月以降1.2〜2.2倍)だが同日の他配信と重なり単独効果は断定不可。全体PVへの寄与は小さく、入口としての貢献。
+- 分析の基準: 平日平均=同月の祝日・ニュースレター/4コマ公開日(+1,+2日)を除いた平日のUU平均。4コマPVは label が `4koma_0xx.aspx`。
+- 出力 `GlobalQ_access_report_2026_10_20261105_01.pptx`(15枚。「配信施策の効果」スライドをまとめの次=Appendix直前に追加)。**注意**: スライドが1枚増えたため、次月 build_report.py でこれをテンプレにするとAppendix等のハードコードindex(`slides[11+off]`)がずれる。次月は off を調整するか、このスライドを名前で扱う改修が必要。
+
+## 2026-11-05(続2): 配信日・ニュースレター・「配信施策の効果」スライドを build_report.py に組み込み済み
+- 新規 `scripts/activity.py`(分析と文章生成)、`scripts/fetch_news_list.js`(SharePoint List4をCDP経由で取得、`GLOBALQ_CDP_PORT` 既定9226=会社Mac。個人Macは9231)、`scripts/overrides_activity.json`(手動補正: 1/19暫定、8月=ニュースレター送信なし(ユーザー確認))、`scripts/cache/news_YYYY.json`(取得失敗時のフォールバック)。`aggregate._find_monthly_raw_file` はOneDriveに無い月(9月)をTableauFolderの処理済みxlsxで補う(NFC正規化)。
+- build_report.py の変更: スライド位置(`slides[4+off]`)をやめ、タイトル(Text 0)で探す `slide_by_title`。更新ニュース欄・日別推移・サマリ・YTD・人気コンテンツ・まとめ・Appendixの文言をデータから自動生成(Tableau完全一致の誤記も修正)。「配信施策の効果」スライドを無ければAppendix直前に作り、あれば作り直す。15枚テンプレでも動く。
+- 月次の流れ: 前月pptxを `--template` にして従来どおり実行するだけ(Outlook履歴とCDP 9226のdentsuログインが前提)。所要約1分。9226が使えない時は cache の古い配信一覧になるので、出力ログの `[activity]` 警告を確認。新しいニュースレターが履歴に入る(parsed_emails.jsonlの更新)後に実行すること。
+- 出力: `GlobalQ_access_report_2026_10_20261105_02.pptx`(自動生成版、_01の手作業版と内容同等)。バックアップ `build_report_bak_20261105.py` `aggregate_bak_20261105.py`。
+- 未了: 1月号の送信日確認、Tableau突合、月次KPI(★Global Q_KPI毎月レポート用.xlsx)の10月入力は未実施。
+
+## 2026-11-05(続3): 月次KPI xlsx・OneNoteの自動更新(ユーザー指示・恒常)
+- `★Global Q_KPI 毎月レポート用.xlsx`(11_アクセス分析レポート直下、シート `GlobalQ KPI YTD 2026`、当月行=2+月)。B=UU、D=Sharepoint(PV)、E=Yammer、F=ZUNO。Yammerは同フォルダ `Yammer PV集計.xlsx`(Yammer2026シートの日別閲読PVを月合計、10月=3,440)。ZUNOは取得元なし=手入力。`scripts/kpi_sync.py` が build_report.py の最後で自動入力(グラフ3つあるためopenpyxl不可、XML直編集)。Excelで開いていると書かない。`Yammer PV集計.xlsx`は0バイトのことがある→`open -g`でDL。2027年は新シート `GlobalQ KPI YTD 2027` が要る。
+- OneNote「Global Q議事録」(SharePoint GlobalQ サイト、Doc.aspx sourcedoc={a4fb53ad-8460-4154-a44f-8295cdf86b07})のセクション「定例アジェンダ2026」(来年は新セクション)に毎週新ページ。最新ページ内に「【2026年 月間PV実績】Tableau+VivaEngage+ZUNO」(1月: 9,953+854+187 ⇒10,994PV 形式、YTD行あり)と「【2025年 月間UU実績】」がある。ここへ毎月追記する依頼。Graph/APIは不可、ブラウザGUI編集のみ(要:座標操作の許可)。
+
+## 2026-12-02: 集計定義 v2(新定義)導入 — 2027年1月分から適用
+- 2026年12月分まで=旧定義(上記Tableau逆算)、2027年1月分から新定義。ページ・一覧ページ(Lists配下AllItems/view)・資料(閲覧/DL、一括DLも含める)のみ集計。画像/テーマ/SpoSuiteLinks/AllPages/編集部8名/globalq@運用アカウントは除外。
+- `build_report.py --definition v2` / `GLOBALQ_DEF=v2`。Tableauは新旧2本(`GlobalQ集計_新定義_20261202.twbx` と旧 `GlobalQ集計20250922.twbx`)。詳細は work_status/globalq_2026_11_report。

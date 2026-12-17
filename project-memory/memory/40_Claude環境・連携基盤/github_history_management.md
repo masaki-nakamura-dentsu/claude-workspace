@@ -13,7 +13,7 @@ metadata:
 - 個人Macで作った仮リポジトリは破棄済み（退避: `~/claude-env-personal-draft.git`）。個人側の対象候補は20_写真映像創作・Program等。30_個人・家族の個人情報は対象外。
 
 **Why:** 認証情報・個人情報の流出防止、Dropbox同期との衝突回避、会社契約の範囲での運用。
-**How to apply:** 新ディレクトリをGit対象にするときは.gitignoreに許可を追記しpre-commitを通す。push前に必ず再スキャン。関連 [[teams_webhook]] [[mac_handoff_relay]]
+**How to apply:** 新ディレクトリをGit対象にするときは.gitignoreに許可を追記しpre-commitを通す。push前に必ず再スキャン。関連 [[teams_webhook_powerautomate]] [[mac_handoff_relay]]
 
 ## 個人リポジトリ（2026-10-28 作成）
 - GitHub個人アカウント `maxakisan`、private `personal-workspace`、ルート=Dropbox `中村正樹/`（.gitは同期除外、個人Macのみ）。74ファイル。

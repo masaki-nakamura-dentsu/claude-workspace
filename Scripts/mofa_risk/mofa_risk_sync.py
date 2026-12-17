@@ -8,6 +8,7 @@
 都市辞書.csv (このスクリプトと同じフォルダ) に「国名,都市名,照合キーワード(;区切り)」を足すと都市単位の判定が増える。
 会社Macでは社内プロキシ経由でのみ外務省サイトに届く。
 """
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "browser_common")); from newtab import new_tab, new_tab_async
 import csv, datetime, os, re, subprocess, sys, xml.etree.ElementTree as ET
 from openpyxl import Workbook
 from openpyxl.worksheet.table import Table, TableStyleInfo
@@ -235,7 +236,7 @@ def sp_eval(js, args):
         async with async_playwright() as p:
             b = await p.chromium.connect_over_cdp(CDP)
             ctx = b.contexts[0]
-            page = await ctx.new_page()
+            page = await new_tab_async(ctx)
             try:
                 try:  # new_pageでウィンドウが前に出るので即最小化
                     s = await ctx.new_cdp_session(page)

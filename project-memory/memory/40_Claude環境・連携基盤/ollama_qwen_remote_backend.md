@@ -37,3 +37,5 @@ No concrete offload script has been built yet as of 2026-08-23; the user hasn't 
 **並列処理(2026-10-17 計測)**: Windows(RTX 3090 24GB、Ollama 0.32.15、OLLAMA_NUM_PARALLEL未設定=自動)は同時リクエストを並列で処理できる(Windows側の短い依頼では2件2.0倍・3件3.1倍・6件4.8倍、VRAM 19.9GB/24GBでCPUはみ出しなし)。ただし、資料本文を入れた長い依頼(数千字)では読み込みでGPUが埋まり、3件並列でも約1.1倍しか速くならなかった(アレココ要約照合: 1件ずつ10件/分 → 3並列11件/分)。長い依頼の大量処理は並列化より依頼を短くする方が効く。OLLAMA_NUM_PARALLELは明示設定しない方がよい(自動調整が効く)。個人MacのローカルLLMは使わない([[feedback_no_personal_mac_local_llm]])。
 
 関連: [[feedback_shutdown_windows_after_use]](使用後はWindowsをシャットダウン)
+
+**2026-11-11 ユーザー確認**: 192.168.0.11 のOllamaは**個人Windows(desktop-ryzen5950)で稼働**しており、**個人Macからは使える**(会社Macからは不達)。個人Macに依頼する重いLLM処理(分類・採点など)はこの経路を使う=Windows本体への依頼と同じGPUを共有するので、並列で投げる場合は負荷に注意。画像対応モデルが入っているかは未確認(`/api/tags`で要確認)。用途例: [[proposal_type_library_20261110]]の見出し採点・ページ分類。

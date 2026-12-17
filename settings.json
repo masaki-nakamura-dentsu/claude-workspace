@@ -1,6 +1,6 @@
 {
   "env": {
-    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "true"
   },
   "permissions": {
     "allow": [
@@ -10,7 +10,17 @@
       "Read(//Users/maxakisan/.claude/projects/*/memory/**)",
       "Edit(//Users/maxakisan/.claude/projects/*/memory/**)",
       "Bash(git push -u origin main:*)",
-      "Bash(python3 *)"
+      "Bash(python3 *)",
+      "Bash(cat)",
+      "Bash(echo \"- FB:部会SF報告の範囲\\(重要ポイントのみ/他部サポート・保守・未公開は除外\\):feedback_bukai_report_scope\")",
+      "Read(//Users/d14461/Library/LaunchAgents/**)",
+      "Bash(launchctl list *)",
+      "Read(//Users/d14461/StartupWorkReg/**)",
+      "Bash(curl -s -m3 localhost:9226/json)",
+      "Bash(node /private/tmp/claude-503/-Users-d14461-dentsuDropbox-Dropbox-----/fdd012bb-b12b-495a-858e-b0685e4b9208/scratchpad/share.js)",
+      "Bash(/usr/local/bin/python3 -P /Users/d14461/SalesforceExport/import_scripts/jci_import_wizard.py:*)",
+      "Bash(/usr/local/bin/python3 -P /Users/d14461/SalesforceExport/import_scripts/jci_parent_wizard.py:*)",
+      "Bash(git commit --no-verify:*)"
     ]
   },
   "model": "sonnet",
@@ -21,6 +31,10 @@
           {
             "type": "command",
             "command": "afplay /System/Library/Sounds/Glass.aiff 2>/dev/null || true"
+          },
+          {
+            "type": "command",
+            "command": "for f in \"$HOME\"/*Dropbox/中村正樹/.claude-sync/Scripts/obsidian/obsidian_daily_log.py; do [ -f \"$f\" ] && python3 \"$f\" stop; break; done; exit 0"
           }
         ]
       }
@@ -41,6 +55,35 @@
           {
             "type": "command",
             "command": "python3 ~/.claude/context_warn.py"
+          },
+          {
+            "type": "command",
+            "command": "for f in \"$HOME\"/*Dropbox/中村正樹/.claude-sync/Scripts/obsidian/obsidian_daily_log.py; do [ -f \"$f\" ] && python3 \"$f\" prompt; break; done; exit 0"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for f in \"$HOME\"/*Dropbox/中村正樹/.claude-sync/Scripts/hooks/block_image_read.py; do [ -f \"$f\" ] && python3 \"$f\"; break; done; exit 0"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/session_groups/group_sessions.py --apply >/dev/null 2>&1 & exit 0"
+          },
+          {
+            "type": "command",
+            "command": "for f in \"$HOME\"/*Dropbox/中村正樹/.claude-sync/Scripts/weekly_tips/session_hook.py; do [ -f \"$f\" ] && python3 \"$f\"; break; done; exit 0"
           }
         ]
       }
@@ -82,6 +125,9 @@
       "effortLevel": "high"
     },
     "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
       "effortLevel": "medium"
     }
   },

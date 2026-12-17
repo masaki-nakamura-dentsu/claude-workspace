@@ -1,4 +1,5 @@
 const { chromium } = require('playwright');
+const { newTab } = require(require("path").join(__dirname, "..", "browser_common", "newtab"));
 const { spawn } = require('child_process');
 const fs = require('fs');
 
@@ -11,8 +12,13 @@ const D14461_PROFILE = `${process.env.HOME}/SalesforceExport/browser_profile`;
 const IS_D14461 = fs.existsSync(D14461_PROFILE);
 // 2026-10-12: 個人Mac(ICPTokyo2022)ではアカウント種別で使い分ける(memory browser_account_routing)。
 // Outlookは会社アカウントなので、個人Gmail系の9227ではなく会社用 dentsu-work-bot / 9231 を使う。
-const PORT = IS_D14461 ? 9226 : 9231;
-const PROFILE_DIR = IS_D14461 ? D14461_PROFILE : `${process.env.HOME}/.chrome-profiles/dentsu-work-bot`;
+let PORT = IS_D14461 ? 9226 : 9231;
+let PROFILE_DIR = IS_D14461 ? D14461_PROFILE : `${process.env.HOME}/.chrome-profiles/dentsu-work-bot`;
+// 2026-12-16: 旧 masaki.nakamura@dentsu.com(別テナント)用。OUTLOOK_ACCOUNT=com で専用ブラウザ(9233/dentsu-com-bot)に切り替える。
+if ((process.env.OUTLOOK_ACCOUNT || '').toLowerCase() === 'com') {
+  PORT = 9233;
+  PROFILE_DIR = `${process.env.HOME}/.chrome-profiles/dentsu-com-bot`;
+}
 const CDP_URL = `http://127.0.0.1:${PORT}`;
 // 2026-09-02: Outlook Web migrated from outlook.office.com to
 // outlook.cloud.microsoft (new Fluent UI ribbon, see 2026-08-12 note below)
@@ -49,7 +55,7 @@ function launchBrowser() {
 // own manual browsing (only occasional passkey/approval prompts) — but
 // scripts that call connect() and then run for a while (goto/search/clicks)
 // were leaving the window fully on-screen for their whole runtime, because
-// nothing here ever repositioned it. context.newPage() (used when no
+// nothing here ever repositioned it. newTab(context) (used when no
 // existing mail tab is found) always forces the window to windowState
 // "normal" at whatever position the OS puts it. goto()/click() on an
 // already-obtained page do NOT re-trigger this, so a single reposition
@@ -114,7 +120,7 @@ async function connect() {
   // before it got the same fix).
   let page = context.pages().find((p) => isMailUrl(p.url()));
   if (!page) {
-    page = await context.newPage();
+    page = await newTab(context);
     await page.goto(MAIL_URL, { waitUntil: 'domcontentloaded' });
   }
   await repositionOffscreen(context, page);

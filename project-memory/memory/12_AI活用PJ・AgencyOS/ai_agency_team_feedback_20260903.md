@@ -12,7 +12,7 @@ metadata:
 対象を誤認して行ったもの。ユーザーが最初「Agent OSのフィードバック」とだけ言い、
 テスト会話のChatGPT共有リンクが403で読めなかったため、このセッションは類似の
 名前を持つ別物 `~/AIAgency`(Claude Code nativeの`/agency` subagent群、
-[[ai_agency_team_build]]参照)を対象と誤って推測し、以下の対応をしてしまった。
+[[ai_agency_team_feedback_20260903]]参照)を対象と誤って推測し、以下の対応をしてしまった。
 その後ユーザーがPDFで実際のテスト会話を貼り付け、本当の対象はGBC知見集約プロジェクト
 (`GBC-Knowledge/generate_agency_os_pack.py`が生成するKnowledge Packを読む、
 ChatGPT Custom GPT「gbc-ai-agency」、自称「Agency OS」)だったと判明した。
@@ -40,4 +40,4 @@ ChatGPT Custom GPT「gbc-ai-agency」、自称「Agency OS」)だったと判明
 
 **Why**: ユーザーは提案書を受け取った後、自分でも裏付け調査・分析を続けることが多く、その際の起点(事例の出典、使えるツール、確認すべき論点)が提案書に無いと毎回ゼロから探すことになっていた。
 
-**How to apply**: 次回`/agency`実行時、最終提案にCHECKLIST/TOOLS & FURTHER ANALYSISが実際に出るか、事例にURLが付くかを確認する。ツール一覧(`reference/tools_and_sources.md`)は使うたびに実在確認済みのものを追記していく設計なので、空リストのまま放置しない。関連: [[ai_agency_team_build]](別プロジェクトのmemory、`~/.claude/projects/-Users-d14461/memory/`配下 — 構築経緯・symlink方式・過去のworkspace上書き事故の詳細はそちら)。
+**How to apply**: 次回`/agency`実行時、最終提案にCHECKLIST/TOOLS & FURTHER ANALYSISが実際に出るか、事例にURLが付くかを確認する。ツール一覧(`reference/tools_and_sources.md`)は使うたびに実在確認済みのものを追記していく設計なので、空リストのまま放置しない。関連: [[ai_agency_team_feedback_20260903]](別プロジェクトのmemory、`~/.claude/projects/-Users-d14461/memory/`配下 — 構築経緯・symlink方式・過去のworkspace上書き事故の詳細はそちら)。

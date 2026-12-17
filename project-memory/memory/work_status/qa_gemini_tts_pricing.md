@@ -1,0 +1,6 @@
+- 2026-11-30 Gemini TTSの料金を公式価格ページで確認して回答(Pro 2.5以外は無料枠あり、無料枠は製品改善に利用される)。Status: done
+- 2026-11-30 無料枠の回数上限をAI Studio(9227、aistudio.google.com/rate-limit)で確認: TTSは3RPM/10K TPM/10RPD、2.5 Pro TTSは0。Status: done
+- 2026-11-30 モデル違いで声が変わるかを公式ガイドで確認して回答(同一性の保証記載なし、1作品は1モデル推奨)。Status: done
+- 2026-11-30 聞き比べサンプル依頼: APIキー探索は権限拒否、AI Studio画面もキー選択が必要。本人の許可待ち。Status: waiting
+- 2026-11-30 AI Studio画面は有料キー必須(支払い設定はしていない)。.claude-sync/Scripts/gemini_tts_compare/compare.py を作成、本人の実行待ち。Status: waiting
+- 2026-11-30 キーをキーチェーン保存、4モデルのサンプル生成を確認。本人の所感: モデルで表現が違うので同一モデルで通す。Status: done

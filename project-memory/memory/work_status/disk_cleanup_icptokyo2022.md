@@ -15,3 +15,10 @@ Status: done (Camera Rawキャッシュのみ保留)
 空き17GB/460GB(96%)。候補: AEキャッシュ26G(26.3旧版分)、Chrome code_sign_clone 6.3G、Camera Rawキャッシュ8G、Downloads大物(IMG_0136.MOV 9.1G, wav 1.9G)、Lightroom旧残骸(v15-4.lrcat-data 11G[6/20以降未更新・lrcat本体なし]、v13-3 Helper 5.9G、競合コピーlrcat 5.1G)、Chrome Default/File System 8.8G、CurrencySortML 10G、Homebrew/pip/playwright ~3G。削除はユーザー承認待ち。
 実施(ユーザー承認済): AE 26.3キャッシュ, code_sign_clone, Homebrew/pip, Lightroom旧残骸3点(v15-4.lrcat-data, v13-3 Helper, 競合コピーlrcat+shm/wal)を削除。空き17→62GB。保留: Camera Rawキャッシュ8G(Photoshop起動中)、ms-playwright 1.1G(実体はブラウザ本体で自動化が依存しうるため)。ユーザー指示: Downloadsは本人が整理、CurrencySortMLは削除禁止。
 追加調査(同日): システムデータ151G/macOS49G/iOSファイル34Gの内訳質問に回答。スワップ使用22G(稼働17日)→再起動推奨。iOSファイル=iPhoneバックアップ(MobileSync、VSCodeにフルディスクアクセスなく中身確認不可)→設定画面ⓘから本人削除推奨。macOS49Gは削減不可。
+
+## 2026-12-12 — 個人Macの容量整理(空き28GB→45GB)
+- 削除: huggingfaceキャッシュ(8.6GB, 本人「使っていない」)、Xcode DerivedData/iOS DeviceSupport(6GB)、Amazon Cloud Drive_bak_20261206 と _events9(計1.3GB)。
+- 移動: ~/MusicTranscribe(12GB)と ~/CurrencySortML(10GB, コイン識別ML)を `Photographer/アプリ開発/` へ。Dropbox同期完了後にオンライン専用化する(本人が保管先として指定。今後もアプリ開発系はここへ)。
+- 保留: uv cache(3.2GB, 本人「まだ保存」)、MusicTranscribe(再利用の可能性あり)。~/arekoko_files(6GB)はDropboxにコピー無し→扱い未決定。
+- 未実施: Photographer 2026/Lightroomのオンライン専用化、Adobeキャッシュ等。
+Status: in_progress

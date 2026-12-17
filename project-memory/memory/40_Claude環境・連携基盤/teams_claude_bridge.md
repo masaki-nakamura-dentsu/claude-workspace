@@ -22,3 +22,5 @@ metadata:
 - **2026-10-18 Teams版を削除**(ユーザー指示「TeamsはLINEより遅いので削除」): launchd com.nakamura.teamsclaudebridge をunload、plistと ~/Scripts/teams_claude_bridge/ を削除。以後はLINE版のみ稼働。上のTeams版の記述は経緯として残す。再作成を提案しない。
 - 2026-10-18 個人LINEのトークをClaudeに読ませる方法を再調査: (1) 公式は「Agent i in chat」(2026/7/2発表、2026年内提供予定、1対1/グループでメッセージ要約等)が未提供。(2) 非公式MCP(stickerdaniel/line-mcp-server、line-selfbot-mcp、betterLINE)はLINE非公開プロトコルでAndroidサブ端末としてログイン。READMEでアカウント制限・BANの恐れを明記、開発中・星1。家族連絡の本アカウントなので非推奨とした。(3) 現実解は転送/トーク履歴書き出し。
 - 2026-10-18 結論: 個人LINEの読み取りは公式Agent i in chatの提供を待つとユーザーが判断。転送まとめ修正・書き出しフォルダは保留。非公式MCPは再提案しない。Agent i提供開始の話が出たら案内する。
+
+**2026-12-07 停止**: 本人が不使用と判断し、launchd常駐を停止(plistは `.disabled_20261207` に改名して保存)。再開は改名を戻して `launchctl bootstrap gui/$(id -u) <plist>`。スクリプトは残置、GAS(MasakiAI_LINE)はゴミ箱へ移動済み(復元可)。[[line_bridge_check_20261207]]

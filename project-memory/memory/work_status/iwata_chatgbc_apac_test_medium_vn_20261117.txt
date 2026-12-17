@@ -1,0 +1,481 @@
+APACのピッチ支援手順に沿って、第0〜9章で整理します。公開市場情報と提案仮説を先に検討し、ChatGBCの社内事例・人材・クレデン照合は別枠で示します。
+=====
+公開情報では、ベトナムのペットフード市場にRoyal Canin、Me-O、SmartHeartなどの強い既存ブランドが存在します。一方、今回の新ブランドは商品カテゴリー自体が未指定なので、フードと衛生用品を分けて勝ち筋を検証する必要があります。
+=====
+# ユニ・チャーム｜ベトナム ペットケア新ブランド ピッチ支援分析
+
+<text color="secondary" size="xs">APAC営業戦略パートナー × ChatGBC APAC｜2026年11月17日｜社内検討用・架空ブリーフ</text>
+
+## 第0章｜クライアントブリーフからの要望事項アウトライン
+
+| 項目 | 内容 | 状態 |
+|---|---|---|
+| クライアント | ユニ・チャーム（想定） | 明記。発注法人未確定 |
+| 依頼概要 | 新ペットケアブランドの認知から購入までを促進する指名提案 | 明記 |
+| 対象ブランド | 名称未定。ペットケア新ブランド | 商品・SKU未記載 |
+| 対象市場 | ベトナム | 明記 |
+| ソリューション | コミュニケーション・販促。CR、Media、SNS、Retail/SPが想定範囲 | 前半は明記、領域分類は解釈 |
+| 実施期間 | 2027年6月～2028年5月 | 明記 |
+| 予算 | 未提示 | 要確認 |
+| 提案日 | 2027年1月中旬 | 明記。日時未確定 |
+| 選定条件 | 他社エージェンシー参加を想定 | 参加社未確定 |
+| KPI・ターゲット | 未提示 | 要確認 |
+
+**最重要の未確定事項：商品カテゴリー。**
+
+ペットフードとペット用衛生用品では、競争構造、購入動機、媒体設計、販促方法が異なる。現段階では両方を分析対象とし、ブランド戦略を決め打ちしない。
+
+## 第1章｜背景と依頼をどう捉えるか
+
+今回の本質的な問いは、**新ブランドの認知を獲得するだけでなく、飼い主の購買習慣の中に新しい選択肢として入り込めるか**である。
+
+ユニ・チャームの2026年統合報告書では、ペットケア事業において衛生用品とペットフードの双方を展開し、人とペットの健康で衛生的な共生を目指す方針が示されている。<Cite ref="turn747300search31"/>
+
+また、2024年統合報告書では、ベトナムを含む東南アジアのペットケア市場で経営資源を積極投入する方針が記されている。<Cite ref="turn747300search34"/>
+
+<box border radius="lg" padding={3} gap={2}>
+  <text weight="medium" size="sm">事業・マーケティング課題の関係（分析仮説）</text>
+  <box align="center" gap={1}>
+    <box background="surface-secondary" padding={2} radius="md" width="100%" align="center">
+      **事業**：ペットケア領域の売上・顧客基盤拡大
+    </box>
+    <icon name="arrow-down" color="tertiary"/>
+    <box background="surface-secondary" padding={2} radius="md" width="100%" align="center">
+      **ブランド**：認知・理解・信頼の形成
+    </box>
+    <icon name="arrow-down" color="tertiary"/>
+    <box background="surface-secondary" padding={2} radius="md" width="100%" align="center">
+      **商品**：便益・品質・価格の納得
+    </box>
+    <icon name="arrow-down" color="tertiary"/>
+    <box background="surface-secondary" padding={2} radius="md" width="100%" align="center">
+      **体験・販路**：SNS・EC・専門店等で購入
+    </box>
+    <icon name="arrow-down" color="tertiary"/>
+    <box border={{size:1,color:"default"}} padding={2} radius="md" width="100%" align="center">
+      **成果**：新規購入・再購入・増分売上
+    </box>
+  </box>
+  <caption>事業成果までの想定経路。各段階の転換率や因果関係は未検証。</caption>
+</box>
+
+今回の提案対象はコミュニケーションと販促。商品設計、価格、配荷は妥当性を検証するが、変更提案には別途承認が必要となる。
+
+## 第2章｜現状分析
+
+### 2-1. 市場・競争環境
+
+公開情報では、ベトナムのペットフード市場について2025年の小売売上ベースで以下のブランドシェアが報告されている。
+
+<box gap={1}>
+  <text color="secondary" size="xs">主要ペットフードブランドの小売売上シェア（2025年）</text>
+  <Chart content={{"chartType":"bar","meta":{"footer":"出典：Agriculture and Agri-Food Canada／Euromonitor International 2026。ペットフード市場の数値。"},"xKey":"brand","series":[{"dataKey":"share","label":"シェア","valueSuffix":"%"}],"yAxisMin":0,"data":[{"brand":"Royal Canin","share":11},{"brand":"Me-O","share":9.8},{"brand":"SmartHeart","share":8.2},{"brand":"Catsrang","share":8.1},{"brand":"Ganador","share":7.9},{"brand":"CP","share":7.6},{"brand":"Pedigree","share":7.2},{"brand":"Whiskas","share":5.7}]}}/>
+  <caption>出典：カナダ農業・農産食品省、Euromonitor International 2026。<Cite ref="turn747300search0"/></caption>
+</box>
+
+読み取れることは3点。
+
+- Royal Canin、Me-O、SmartHeartなどの既存競合が確立しており、認知だけでの参入優位は保証されない。
+- プレミアム・機能性・価格・流通のどこで競争するかによって比較対象が変わる。
+- ユニ・チャームの新商品がフード以外なら、このシェア表を直接の競争指標として使えない。
+
+なお、Ken Researchは2025年のベトナムペットフード市場を約1億4,200万米ドルと推計している。ただし調査会社間の定義・市場規模には差があり、提案前の再照合が必要となる。<Cite ref="turn747300search2"/>
+
+### 2-2. ペット用衛生用品という別の競争領域
+
+Euromonitorの2026年6月版では、ベトナムのペット用品市場は事業者が分散する構造であり、Hoang Anh Co Ltdが2025年に11%の小売売上シェアを持つと報告されている。<Cite ref="turn747300search8"/>
+
+ここではフードのような栄養・嗜好性だけでなく、清潔さ、消臭、掃除の手間、室内飼育の快適性などが購買障壁になり得る。
+
+ただし、これは**検証すべき生活者ニーズ**であり、現地調査で確認された消費者インサイトではない。
+
+### 2-3. 現状分析の統合
+
+| 論点 | 確認できたこと | 提案への意味／不足 |
+|---|---|---|
+| 市場 | フード市場には強い競合ブランドが存在 | 認知獲得に加えて転換理由が必要 |
+| 競争 | フードと用品では主要事業者が異なる | 商品特定後に競合分析を再構成 |
+| ユニ・チャーム | 日本のペットケア技術・商品資産を保有 | ベトナムでの認知・購入理由は別途検証 |
+| 生活者 | 購入障壁の実測データは未取得 | 飼育者インタビューが必要 |
+| 販路 | 新ブランドの配荷・EC出店情報なし | 購入可能性を確認するまで販売効果は約束できない |
+| 過去12か月の施策 | 対象新ブランドの情報なし | 既存資産・現地競合施策の精査が必要 |
+
+## 第3章｜課題と検証すべき論点
+
+現時点で検討する独立仮説は以下の3つ。
+
+| 仮説 | 原因の見立て | 反証・検証 |
+|---|---|---|
+| **H1：信頼障壁** | 新ブランドの品質・安全性を判断できない | 信頼より価格を優先する層が多ければ棄却。ブランド比較調査で検証 |
+| **H2：購入障壁** | 興味があっても店頭・ECで見つからない、選べない | 配荷が十分で高転換なら棄却。流通監査・ECデータで検証 |
+| **H3：使用価値障壁** | 商品の便益を具体的に想像できない | 便益理解が十分なら棄却。使用テスト・クリエーティブテストで検証 |
+
+3つとも成立し得るが、主要原因の判定はできていない。初期調査では、H2の配荷とH1・H3の購入理由を並行して検証する。
+
+## 第4章｜クライアントヒアリング事項
+
+| 優先 | 確認先 | 質問 | 変わる判断 |
+|---|---|---|---|
+| 最優先 | 事業・マーケティング責任者 | 新ブランドのカテゴリー、犬猫別SKU、価格帯、差別化機能は何か | 競合・戦略の確定 |
+| 最優先 | 営業・流通責任者 | 発売時の配荷、EC展開、主要販売先、在庫計画は | 販促の実施可能性 |
+| 最優先 | ブランド責任者 | 最も優先する成果は認知、新規購入、売上のどれか | KPI・予算配分 |
+| 高 | マーケティング・財務 | 予算上限、媒体費・制作費・販促費の範囲は | 施策規模と見積 |
+| 高 | 商品・法務 | 訴求可能な機能・試験データ・表現規制は | クリエーティブの証拠 |
+| 高 | ピッチ窓口 | 評価基準、競合参加社、提案範囲、契約予定法人は | 提案ストーリーと体制 |
+
+## 第5章｜社内確認事項と追加情報収集
+
+優先順に確認する。
+
+1. **既存関係・契約制約**：ユニ・チャーム案件の取引状況、提案窓口、競合排他条件。
+2. **現地実行体制**：dentsu VietnamによるCR・Media・EC・Retail/SPの対応範囲と原価。
+3. **市場・生活者調査**：商品別市場規模、競合SKU価格、主要EC・専門店、ペットオーナーの購買動機。
+4. **実証環境**：EC計測、店舗売上データ、サンプリング権利、CRM利用同意。
+5. **収益・承認**：予算未提示時の見積レンジ、制作権利、法規対応、社内決裁。
+
+既存事例、人材、クレデンの社内情報は末尾の社内照合ブロックに分離する。
+
+## 第6章｜ピッチ競合の想定と準備
+
+競合エージェンシーの正式参加は未確認。以下は能力比較の対象であり、参加社や提案内容を断定するものではない。
+
+| 想定競合 | 確認すべき能力 | dentsu側で準備する証拠 |
+|---|---|---|
+| WPP系 | 現地CPG・Commerce対応 | 店舗・EC連動の実装体制 |
+| Publicis系 | Media・データ・Commerce連携 | ファネル横断の計測設計 |
+| Omnicom系 | ブランド・統合コミュニケーション | 現地向けブランド構築力 |
+| 博報堂系 | 生活者起点の戦略・CR | 消費者インサイトと商品便益の結合 |
+| ベトナム現地エージェンシー | KOL、SNS、店頭、現地制作 | 運用速度、地域対応、実施原価 |
+
+実際の現地担当法人・ペットケア実績・チーム稼働は未調査のため、各社の優劣は保留する。
+
+**勝ち筋として証明すべきこと**は、日系企業のブランド・商品理解、ベトナムの生活者理解、購入接点までの実行能力を、個別の強みではなく一貫した提案として示せることである。
+
+## 第7章｜方向性と複数アプローチ
+
+### 7-1. 比較する3案
+
+<box gap={3}>
+  <row align="start" gap={3}>
+    <box background="surface-secondary" radius="lg" padding={3} width="92px" align="center" gap={1}>
+      <icon name="shield-check" size="xl"/>
+      **案A**
+    </box>
+    <box flex="1" gap={1}>
+      **Trust First｜安心と専門性で選ばれる**
+
+      品質や安全性を重視する飼い主に、科学的・機能的な商品価値を伝え、初回購入への不安を減らす。
+
+      施策例：専門家監修コンテンツ、ベトナム語解説動画、商品比較、EC商品詳細強化。
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align="start" gap={3}>
+    <box background="surface-secondary" radius="lg" padding={3} width="92px" align="center" gap={1}>
+      <icon name="shopping-bag" size="xl"/>
+      **案B**
+    </box>
+    <box flex="1" gap={1}>
+      **Trial to Buy｜試して納得、購入につなげる**
+
+      購入前の体験不足や価格への不安を減らし、初回購入・再購入を促進する。
+
+      施策例：ペットショップ連携、サンプリング、EC初回クーポン、実購買に連動した販促。
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align="start" gap={3}>
+    <box background="surface-secondary" radius="lg" padding={3} width="92px" align="center" gap={1}>
+      <icon name="heart-handshake" size="xl"/>
+      **案C**
+    </box>
+    <box flex="1" gap={1}>
+      **Better Life Together｜毎日の暮らしを変える**
+
+      ペットと飼い主が一緒に暮らす場面を描き、商品を生活の課題解決と結びつける。
+
+      施策例：ペットオーナーのUGC、クリエイター連携、生活改善ストーリー、SNSコミュニティ。
+    </box>
+  </row>
+</box>
+
+### 7-2. 比較と採用条件
+
+| 比較項目 | 案A | 案B | 案C |
+|---|---|---|---|
+| 主に解く障壁 | 品質・信頼 | 初回購入・試用 | 便益の理解・共感 |
+| 主要KPI | 信頼度・検討意向 | 新規購入・再購入 | 想起・便益理解 |
+| 成立条件 | 証明できる製品優位 | 配荷・在庫・販促権限 | 共感される使用価値 |
+| 見送り条件 | 商品優位が不明確 | 購入可能性が低い | 共感が購買につながらない |
+
+現時点では戦略の一位付けを保留する。
+
+ただし、**認知から購入までという依頼への直接性という観点では、案Bの実行可能性を最初に確認する価値がある。** これは案Bの採用決定ではなく、購入接点を成立させられるかという検証順位である。
+
+いずれの案でも、到達・認知、理解、購入、再購入の計測は共通基盤として設計する。3案を単純に全部実施する前提にはしない。
+
+## 第8章｜チーミングと役割別の初期稼働
+
+<text color="secondary" size="xs">現時点の役割設計。実名アサイン・稼働承認は未完了。</text>
+
+| 役割 | 主担当・参画 | 最初の成果物 |
+|---|---|---|
+| BP／プロデューサー | 日本・ベトナム共同統括 | ブリーフ確認、RACI、見積条件 |
+| Strategy | 主担当 | カテゴリー・生活者・競合分析 |
+| Integrated Planner | 主担当 | 3案の行動導線・KPI比較 |
+| Creative | 主担当 | ブランド表現と商品価値の証拠 |
+| Media | 主要協働 | Reach、頻度、投資・効果見込み |
+| SNS／KOL | 主要協働 | 現地発信者・SNS施策案 |
+| Retail／Commerce／SP | 主担当 | 店舗・EC・販促連携と実装条件 |
+| Research／Analytics | 主担当 | 生活者検証・測定計画 |
+| 法務・制作・Commercial | 必要時参画 | 表現・契約・原価・権利確認 |
+
+初期はBP、Strategy、Integrated Planner、Commerce、Researchの少人数で分析を統合する。商品と予算の条件が明らかになってから、制作・媒体・運用の常設体制を決める。
+
+## 第9章｜初回統合会議と次の作業
+
+<text weight="medium">2027年1月中旬の提案に向けた逆算工程（仮置き）</text>
+
+| 時期 | 作業 | 判断・成果物 |
+|---|---|---|
+| 2026年11月後半 | ブリーフ・商品・配荷確認 | 提案対象と実現可能範囲 |
+| 12月前半 | 市場・生活者・競合検証 | 主要障壁の判定 |
+| 12月中旬 | A/B/C比較と戦略選択 | 推奨案・採用しない案 |
+| 12月後半 | CR・Media・Commerce設計 | 実行計画と予算シナリオ |
+| 2027年1月前半 | 統合提案・内部レビュー | 提案資料、見積、証拠 |
+| 1月中旬 | 指名提案 | クライアント評価 |
+
+初回統合会議には、商品・市場のファクトシート、3仮説、3アプローチ、配荷に関する未確認事項を持ち寄る。
+
+そこで決めるべき事項は、①優先ターゲット、②主要購買障壁、③次の検証責任者、④案件を成立させるための商業条件である。
+
+---
+
+社内照合を返します。章立ては変更しません。
+
+## 社内照合ブロック
+
+<text color="secondary" size="xs">ChatGBC APAC｜GBC社内Knowledge Packの照合結果｜社外共有不可</text>
+
+### 0. 照合サマリ
+
+- **直接一致**：ユニ・チャームのAI活用事例を確認。ただしベトナムのペットケア案件ではない。
+- **周辺事例**：ベトナムの統合提案・既存顧客維持に関するdentsu事例を確認。
+- **最優先の社内確認**：既存取引・ペットケア関連実績・現地Commerce実行体制の照合。
+
+### 1. 仮説・案の判定
+
+| 仮説・案 | 判定 | 根拠 | 一言 |
+|---|---|---|---|
+| H1／案A：信頼構築 | 条件付き維持 | Unicharm People Model事例（下記） | 消費者理解の手法は参考になるが、商品品質への信頼障壁は未検証 |
+| H2／案B：試用・購入 | 保留 | 直接一致事例なし | 配荷・購買データが必要 |
+| H3／案C：生活価値 | 条件付き維持 | Unicharm People Model事例 | 潜在動機の探索手法を転用できる可能性 |
+
+### 2. 類似事例
+
+<text weight="medium" size="sm">INTERNAL FACT｜確認できた事例</text>
+
+| 案件名 | クライアント | 担当者 | 区分・出典 | 出典URL |
+|---|---|---|---|---|
+| Unicharm｜People Model Unlock New Sleep-Based Growth Opportunities | Unicharm | 清水麻里子 | 周辺・dentsudot | <Link url="https://www.dentsudot.com/sites/dentsu-case-studies/casestudyarticle/314766/s130_unicharm_ai_pilot_project" title="事例を開く"/> |
+| How Integrated Client Lead Retained No.1 Client in Vietnam | Acecook Vietnam | 新保泰史 | 周辺・dentsudot | <Link url="https://www.dentsudot.com/sites/dentsu-case-studies/casestudyarticle/227066/how-integrated-client-lead-icl-retained-no-1-client-in-vietnam" title="事例を開く"/> |
+
+Unicharm事例では、AIペルソナを使って潜在的な消費者動機を探索した記録がある。Acecook事例では、ベトナム現地提案にグローバルネットワークとBXを組み合わせた記録がある。
+
+どちらも今回の新ブランドにおける効果を保証するものではない。
+
+※Salesforce由来の案件記録の網羅照合は完了していないため、該当案件の不存在は断定しない。
+
+### 3. 海外駐在員・エキスパート・部署
+
+**INTERNAL FACT｜ベトナム現在駐在中（名簿上の5名）**
+
+| 氏名 | 都市 | 所属 | 確認開始 |
+|---|---|---|---|
+| 中川義史 | ホーチミン | レダー・アジア・アドバタイジング | 2025年5月 |
+| 伊藤広貴 | ホーチミン | 電通ベトナム | 2026年4月 |
+| 岩井純平 | ホーチミン | Dentsu Services Vietnam | 2026年10月 |
+| 野口紗知子 | ホーチミン | 電通ベトナム | 2024年7月 |
+| 鈴木圭介 | ホーチミン | 電通エックス | 2026年1月 |
+
+過去の駐在経験者として、新保泰史、米里隆明、後藤田健、中村正樹、小川孝裕、鈴木浩太、一場規正、伊藤広貴、櫻井順、堂上昌之、新井祐一、片倉英雄を確認。
+
+出典はGBC海外駐在履歴、2026年11月16日集計。月次スナップショットによる履歴であり、現在の担当業務・専門性・稼働を保証しない。
+
+**Global Department｜関連組織**
+
+| 組織 | 機能 | 連絡先 |
+|---|---|---|
+| グローバル・ビジネス・センター | 海外拠点連携・事業支援 | <Link url="https://esq365.sharepoint.com/sites/globalonedentsu/SitePages/gbc-contact.aspx" title="組織案内"/> |
+| 電通マクロミルインサイト グローバルグループ | 海外定量・定性調査 | gzb938@dentsu.co.jp |
+| 1CRP局 グローバルクリエーティブ部 | 海外ブランド・CR | t.shoji@dentsu.co.jp |
+| カラ・ジャパン グローバル・メディア1・2部 | In-Outメディア | <Link url="https://esq365.sharepoint.com/sites/globalonedentsu/SitePages/GlobalTeam_GMD.aspx" title="組織案内"/> |
+
+出典：<Link url="https://esq365.sharepoint.com/sites/globalonedentsu/SitePages/GlobalTeam.aspx" title="Global Department公式一覧"/>。各組織の現任者・対応範囲は確認が必要。
+
+今回の業務に直接一致するGBC個人のTopic Expert登録は確認できていない。
+
+### 4. クレデン・ツール・BP局
+
+**既存クレデン**
+
+| 資料 | 枚数・更新日 | リンク |
+|---|---|---|
+| DC Vietnam – Agency Credentials 2026 | 47枚・2026/7/7 | <Link url="https://esq365.sharepoint.com/sites/GBCarekoko/_layouts/15/Doc.aspx?sourcedoc=%7B3163C975-25C8-4386-97ED-694A0FDC3057%7D&action=default" title="資料を開く"/> |
+| dentsu MSL Vietnam Credentials | 40枚・2026/5/15 | <Link url="https://esq365.sharepoint.com/sites/GBCarekoko/_layouts/15/Doc.aspx?sourcedoc=%7B48F63CD7-0402-41FA-AEC4-C4A0F34889A3%7D&action=default" title="資料を開く"/> |
+| 2025年版ベトナム広告事情 | 71枚・2026/7/7 | <Link url="https://esq365.sharepoint.com/sites/GBCarekoko/_layouts/15/Doc.aspx?sourcedoc=%7B36439A8E-2DE3-4DDC-A1EE-861795C5AA7B%7D&action=default" title="資料を開く"/> |
+
+リンクはGBCクレデン共有チャネルのアクセス権保有者向け。資料は社外秘・持出厳禁。現地拠点クレデンの利用時はBD部担当者への事前連絡が必要。他社クライアント情報は外部利用前に削除・匿名化する。
+
+**利用候補ツール**
+
+- Euromonitor Passport：商品カテゴリー別市場・競合確認
+- CCS：対象飼い主のメディア接触・消費者理解（ベトナム対象調査の有無は未確認）
+- Similarweb：競合サイト・EC接点の調査
+
+**社内メモ（クライアント提示不可）**
+
+BP局担当マスターで「ユニ・チャーム（株）」の登録先は **第9ビジネスプロデュース局**。これは登録情報であり、案件責任者や現在の契約状況を示すものではない。
+
+### 5. 確認事項
+
+- 新ブランドの商品・ブランド名称、SKU、既存事業との関係。
+- ベトナム現地の既存取引、担当者、競合制約。
+- 類似事例の顧客利用許諾、最新実績、再現可能性。
+- 駐在員・各部署の名簿更新後の異動、稼働可能性。
+- EC・店舗データ、販促権利、制作・媒体原価。
+- Salesforce案件データのエクスポート日と未照合領域。
+
+### 6. プラグインへの戻し先
+
+| 項目 | 反映先 |
+|---|---|
+| 仮説A/B/Cの判定、類似事例 | 第5章：社内確認・既存施策照合 |
+| 駐在員、組織、クレデン | 第8章：チーミング |
+| BP登録と取引確認 | 第5章：社内確認 |
+| 現地での実行可能性 | 第9章：初回統合会議 |
+
+**次に取るべきアクション**
+
+<box gap={2}>
+  <button block variant="outline" color="secondary" onClick={()=>GenUI.issueNewTurn("ユニ・チャームのベトナムペットケア提案について、仮説H1〜H3を検証する市場・競合・生活者調査を深掘りしてください。")}>1. 市場・競合・生活者分析を深掘り <icon name="arrow-right" inline/></button>
+  <button block variant="outline" color="secondary" onClick={()=>GenUI.issueNewTurn("ユニ・チャームのベトナムペットケア提案の案A・B・Cを、具体的な施策・KPI・予算シナリオ・採用条件まで詳細化してください。")}>2. 3つの戦略案を施策・KPIまで具体化 <icon name="arrow-right" inline/></button>
+  <button block variant="outline" color="secondary" onClick={()=>GenUI.issueNewTurn("ユニ・チャームのベトナムペットケア提案のチーミングを具体化し、社内確認先・役割・初回会議アジェンダ・提案までの工程を整理してください。")}>3. チーミングと初動計画を具体化 <icon name="arrow-right" inline/></button>
+</box>
+
+戻し文(コピー用): 「上記の社内照合を、既存施策・拠点情報の照合章とチーム初動章に反映し、変更のあった箇所だけ更新してください」
+=====
+[HIDDEN]
+社内照合を返します。章立ては変更しません。
+
+## 社内照合ブロック
+
+<text color="secondary" size="xs">ChatGBC APAC｜GBC社内Knowledge Packの照合結果｜社外共有不可</text>
+
+### 0. 照合サマリ
+
+- **直接一致**：ユニ・チャームのAI活用事例を確認。ただしベトナムのペットケア案件ではない。
+- **周辺事例**：ベトナムの統合提案・既存顧客維持に関するdentsu事例を確認。
+- **最優先の社内確認**：既存取引・ペットケア関連実績・現地Commerce実行体制の照合。
+
+### 1. 仮説・案の判定
+
+| 仮説・案 | 判定 | 根拠 | 一言 |
+|---|---|---|---|
+| H1／案A：信頼構築 | 条件付き維持 | Unicharm People Model事例（下記） | 消費者理解の手法は参考になるが、商品品質への信頼障壁は未検証 |
+| H2／案B：試用・購入 | 保留 | 直接一致事例なし | 配荷・購買データが必要 |
+| H3／案C：生活価値 | 条件付き維持 | Unicharm People Model事例 | 潜在動機の探索手法を転用できる可能性 |
+
+### 2. 類似事例
+
+<text weight="medium" size="sm">INTERNAL FACT｜確認できた事例</text>
+
+| 案件名 | クライアント | 担当者 | 区分・出典 | 出典URL |
+|---|---|---|---|---|
+| Unicharm｜People Model Unlock New Sleep-Based Growth Opportunities | Unicharm | 清水麻里子 | 周辺・dentsudot | <Link url="https://www.dentsudot.com/sites/dentsu-case-studies/casestudyarticle/314766/s130_unicharm_ai_pilot_project" title="事例を開く"/> |
+| How Integrated Client Lead Retained No.1 Client in Vietnam | Acecook Vietnam | 新保泰史 | 周辺・dentsudot | <Link url="https://www.dentsudot.com/sites/dentsu-case-studies/casestudyarticle/227066/how-integrated-client-lead-icl-retained-no-1-client-in-vietnam" title="事例を開く"/> |
+
+Unicharm事例では、AIペルソナを使って潜在的な消費者動機を探索した記録がある。Acecook事例では、ベトナム現地提案にグローバルネットワークとBXを組み合わせた記録がある。
+
+どちらも今回の新ブランドにおける効果を保証するものではない。
+
+※Salesforce由来の案件記録の網羅照合は完了していないため、該当案件の不存在は断定しない。
+
+### 3. 海外駐在員・エキスパート・部署
+
+**INTERNAL FACT｜ベトナム現在駐在中（名簿上の5名）**
+
+| 氏名 | 都市 | 所属 | 確認開始 |
+|---|---|---|---|
+| 中川義史 | ホーチミン | レダー・アジア・アドバタイジング | 2025年5月 |
+| 伊藤広貴 | ホーチミン | 電通ベトナム | 2026年4月 |
+| 岩井純平 | ホーチミン | Dentsu Services Vietnam | 2026年10月 |
+| 野口紗知子 | ホーチミン | 電通ベトナム | 2024年7月 |
+| 鈴木圭介 | ホーチミン | 電通エックス | 2026年1月 |
+
+過去の駐在経験者として、新保泰史、米里隆明、後藤田健、中村正樹、小川孝裕、鈴木浩太、一場規正、伊藤広貴、櫻井順、堂上昌之、新井祐一、片倉英雄を確認。
+
+出典はGBC海外駐在履歴、2026年11月16日集計。月次スナップショットによる履歴であり、現在の担当業務・専門性・稼働を保証しない。
+
+**Global Department｜関連組織**
+
+| 組織 | 機能 | 連絡先 |
+|---|---|---|
+| グローバル・ビジネス・センター | 海外拠点連携・事業支援 | <Link url="https://esq365.sharepoint.com/sites/globalonedentsu/SitePages/gbc-contact.aspx" title="組織案内"/> |
+| 電通マクロミルインサイト グローバルグループ | 海外定量・定性調査 | gzb938@dentsu.co.jp |
+| 1CRP局 グローバルクリエーティブ部 | 海外ブランド・CR | t.shoji@dentsu.co.jp |
+| カラ・ジャパン グローバル・メディア1・2部 | In-Outメディア | <Link url="https://esq365.sharepoint.com/sites/globalonedentsu/SitePages/GlobalTeam_GMD.aspx" title="組織案内"/> |
+
+出典：<Link url="https://esq365.sharepoint.com/sites/globalonedentsu/SitePages/GlobalTeam.aspx" title="Global Department公式一覧"/>。各組織の現任者・対応範囲は確認が必要。
+
+今回の業務に直接一致するGBC個人のTopic Expert登録は確認できていない。
+
+### 4. クレデン・ツール・BP局
+
+**既存クレデン**
+
+| 資料 | 枚数・更新日 | リンク |
+|---|---|---|
+| DC Vietnam – Agency Credentials 2026 | 47枚・2026/7/7 | <Link url="https://esq365.sharepoint.com/sites/GBCarekoko/_layouts/15/Doc.aspx?sourcedoc=%7B3163C975-25C8-4386-97ED-694A0FDC3057%7D&action=default" title="資料を開く"/> |
+| dentsu MSL Vietnam Credentials | 40枚・2026/5/15 | <Link url="https://esq365.sharepoint.com/sites/GBCarekoko/_layouts/15/Doc.aspx?sourcedoc=%7B48F63CD7-0402-41FA-AEC4-C4A0F34889A3%7D&action=default" title="資料を開く"/> |
+| 2025年版ベトナム広告事情 | 71枚・2026/7/7 | <Link url="https://esq365.sharepoint.com/sites/GBCarekoko/_layouts/15/Doc.aspx?sourcedoc=%7B36439A8E-2DE3-4DDC-A1EE-861795C5AA7B%7D&action=default" title="資料を開く"/> |
+
+リンクはGBCクレデン共有チャネルのアクセス権保有者向け。資料は社外秘・持出厳禁。現地拠点クレデンの利用時はBD部担当者への事前連絡が必要。他社クライアント情報は外部利用前に削除・匿名化する。
+
+**利用候補ツール**
+
+- Euromonitor Passport：商品カテゴリー別市場・競合確認
+- CCS：対象飼い主のメディア接触・消費者理解（ベトナム対象調査の有無は未確認）
+- Similarweb：競合サイト・EC接点の調査
+
+**社内メモ（クライアント提示不可）**
+
+BP局担当マスターで「ユニ・チャーム（株）」の登録先は **第9ビジネスプロデュース局**。これは登録情報であり、案件責任者や現在の契約状況を示すものではない。
+
+### 5. 確認事項
+
+- 新ブランドの商品・ブランド名称、SKU、既存事業との関係。
+- ベトナム現地の既存取引、担当者、競合制約。
+- 類似事例の顧客利用許諾、最新実績、再現可能性。
+- 駐在員・各部署の名簿更新後の異動、稼働可能性。
+- EC・店舗データ、販促権利、制作・媒体原価。
+- Salesforce案件データのエクスポート日と未照合領域。
+
+### 6. プラグインへの戻し先
+
+| 項目 | 反映先 |
+|---|---|
+| 仮説A/B/Cの判定、類似事例 | 第5章：社内確認・既存施策照合 |
+| 駐在員、組織、クレデン | 第8章：チーミング |
+| BP登録と取引確認 | 第5章：社内確認 |
+| 現地での実行可能性 | 第9章：初回統合会議 |
+
+**次に取るべきアクション**
+
+<box gap={2}>
+  <button block variant="outline" color="secondary" onClick={()=>GenUI.issueNewTurn("ユニ・チャームのベトナムペットケア提案について、仮説H1〜H3を検証する市場・競合・生活者調査を深掘りしてください。")}>1. 市場・競合・生活者分析を深掘り <icon name="arrow-right" inline/></button>
+  <button block variant="outline" color="secondary" onClick={()=>GenUI.issueNewTurn("ユニ・チャームのベトナムペットケア提案の案A・B・Cを、具体的な施策・KPI・予算シナリオ・採用条件まで詳細化してください。")}>2. 3つの戦略案を施策・KPIまで具体化 <icon name="arrow-right" inline/></button>
+  <button block variant="outline" color="secondary" onClick={()=>GenUI.issueNewTurn("ユニ・チャームのベトナムペットケア提案のチーミングを具体化し、社内確認先・役割・初回会議アジェンダ・提案までの工程を整理してください。")}>3. チーミングと初動計画を具体化 <icon name="arrow-right" inline/></button>
+</box>
+
+戻し文(コピー用): 「上記の社内照合を、既存施策・拠点情報の照合章とチーム初動章に反映し、変更のあった箇所だけ更新してください」

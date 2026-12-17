@@ -394,3 +394,269 @@ Instruction: |
   9. 納品物は従来どおり `_YYYYMMDD` 別名保存(Gitと併用)。Git対象はテキスト/コードのみ（pptx/xlsx/pdf等は.gitignoreで除外済み）。
   10. 完了後、Result欄に追跡ファイル数・リポジトリURL・コミットID を記録し、`[DONE]` をTeams通知。
 Result: 追跡787ファイル、https://github.com/masaki-nakamura-dentsu/claude-workspace 、初回commit 5a5af94。pushは社内プロキシ必須(repo-localに設定済み)。分類器がpushを拒否するため本人ターミナルで実行。globalq_*5件は許可リストに追加、photo_club/adobe_cliは除外。/save コマンドを ~/.claude/commands/save.md に作成。メモリ github_history_management に追記。
+
+## [2026-10-29T22:20] task-026 — Obsidian日次ノート+Claude Codeログ自動記録の導入と過去ログの遡及取り込み
+Project: 中村正樹/.claude-sync/ （Scripts/obsidian/, project-memory/memory/ = Obsidian memory vault）
+Status: done (2026-10-30 会社Mac)
+Instruction: |
+  背景: 個人Macで、memory vault（`.claude-sync/project-memory/memory`、Dropbox同期済み）に
+  Obsidianのデイリーノート運用を構築済み（memory `obsidian_daily_task_setup` 参照）。
+  Claude Codeの依頼・結果を日別に残す仕組みを、会社Macにも入れる。
+  ファイル類は既にDropbox経由で会社Macにも届いているはずなので、やることは hook登録と遡及取り込みのみ。
+
+  既に存在するもの（作り直さない）:
+  - `.claude-sync/Scripts/obsidian/obsidian_daily_log.py`（個人/会社共通。vaultは自身の位置から自動判定、機種は hostname/パスから「個人Mac」「会社Mac」を自動判定）
+  - `memory/Daily/`、`memory/Templates/デイリーノート.md`、`memory/タスク.md`、Calendarプラグイン
+  - 記録先は機種別ファイル `memory/Daily/ClaudeLog/YYYY/MM/YYYY-MM-DD_会社Mac.md`（日次ノートも `Daily/YYYY/MM/YYYY-MM-DD.md` の年/月ツリー。2026-10-29更新）（個人Macと同時書き込みしてもDropbox競合しない設計）。日次ノート側が `![[YYYY-MM-DD_会社Mac]]` で埋め込む。
+
+  作業内容:
+  1. 上記ファイルがDropbox同期で会社Macにも存在することを確認する（無ければ同期待ち。オンライン専用ファイルなら `open -g` でDL）。
+  2. 会社Macの `~/.claude/settings.json` の hooks に追記する（既存のhookは消さない。パスは会社Macの実パスに置換。`dentsuDropbox` 配下）:
+     - `UserPromptSubmit` の hooks 配列に `python3 "<Dropbox>/中村正樹/.claude-sync/Scripts/obsidian/obsidian_daily_log.py" prompt`
+     - `Stop` の hooks 配列に `python3 "<Dropbox>/中村正樹/.claude-sync/Scripts/obsidian/obsidian_daily_log.py" stop`
+     （個人Macの `~/.claude/settings.json` の該当2行が見本。追記後JSONとして正しいか `python3 -m json.tool` で検証）
+  （2026-10-29追記）ログは『タスク(=セッション)見出し ####🗂 の下に依頼/結果』の形式に更新済み。ステップ3のbackfillはその形式で出力される。`worklog` モード(work_status由来の「作業記録」)は個人Mac側で実行済みなので会社Macでは実行しない。transcriptの保持期間は約30日なので、会社Macで遡れるのは残っている分のみ(取り込み件数と最古日をResultに記録)。
+  3. 過去ログの遡及取り込み: `python3 "<Dropbox>/中村正樹/.claude-sync/Scripts/obsidian/obsidian_daily_log.py" backfill` を1回実行。
+     会社Macの `~/.claude/projects/*/*.jsonl` から日別に `Daily/ClaudeLog/*_会社Mac.md` を再生成し、無い日の `Daily/YYYY-MM-DD.md` も作る（何度実行しても同じ結果。個人Macのログは上書きしない）。
+  4. 確認: ClaudeLogに `_会社Mac.md` が日数分できたこと、実在する日次ノート1つ以上を開いて冒頭の ![[…_会社Mac]] 行があること。件数をResultに書く。
+  5. Obsidianの設定: memory vault を開き、設定→コミュニティプラグインでCalendarを有効化（必要ならユーザーに依頼）。
+  6. `.claude-sync/project-memory/memory/obsidian_daily_task_setup.md` に「会社Mac導入済み(日付)」を1行追記。
+  注意: 仕事内容を含む日次ログのため、`Daily/` はGit許可リスト外（.gitignoreの既存設定どおり）のままにし、`git add` しないこと。
+Result: hook登録は共有settings.json(シンボリックリンク)経由で個人Macの分が既に入っており、今朝のパス直書き障害の修正済みglob版(exit 0付き)をそのまま使用、追記なし。hook動作確認=prompt/stop両方exit 0・1秒未満、JSON検証OK。backfill=会社Mac 26日分/1078件/325タスク、最古日2026-09-03。2026-10-30の日次ノートに ![[2026-10-30_会社Mac]] あり。Calendarプラグインはvault共有設定に導入済みだが有効化はObsidianで要確認。Daily/はgit対象外のまま。
+
+## [2026-11-03T14:00] task-gmail-cli — 個人Gmailを読むCLI(gmail_cli)を会社Macで使えるようにする
+Project: .claude-sync/Scripts/gmail_cli
+Status: done (2026-11-04 会社Mac)
+Instruction: 個人Macで完成した IMAP 読み取りCLI(`.claude-sync/Scripts/gmail_cli/gmail_cli.py`, README.md参照)を会社Macでも使えるようにする。標準ライブラリのみ・Dropbox同期済みで、残りは次の2点。
+1. 本人がアプリパスワードを新規発行(個人Mac分は再表示不可のため。名前例 claude-gmail-cli-company)し、会社Macのターミナルで `security add-generic-password -a maxakisan@gmail.com -s gmail-imap-app -w` を実行(入力は画面に出ない。チャットに貼らない)。
+2. 動作確認: `python3 gmail_cli.py search "newer_than:7d" --limit 3` で件名が3行出れば正常。`AUTHENTICATIONFAILED`=パスワード誤り、接続タイムアウト/SSLエラー=社内ネットワークが imap.gmail.com:993 を遮断している可能性(その場合は個人Mac側で取得してDropbox経由で渡す運用を相談)。
+注意: 個人Gmailなので社内ネットワーク/端末ポリシー上問題ないかは本人判断。会社Macにインストールするものはない(python3標準ライブラリ)。
+Result:
+2026-11-04 本人がターミナルでアプリパスワード登録済み。`gmail_cli.py search "newer_than:7d" --limit 3` で件名3行を確認、正常動作。
+
+## [2026-11-03T14:30] task-sf-parallel — Salesforceレポートのダウンロードを「並列でも確実に落ちる方式」にする(会社Mac版 download_all_reports.py)
+Project: ~/SalesforceExport/reports_pipeline/ (会社Mac本体)
+Status: cancelled (2026-11-04 中村さん: 会社Macは既に並行化済みのため対応不要)
+Instruction: |
+  ※ task-gmail-cli とは別件。こちらは Salesforce QBRレポートDLの高速化。
+  背景: 会社Mac版(Python)は18本を逐次実行(約169秒)。個人Mac版(Node)は並列化していたが、`Target page ... has been closed` で失敗が多発していた。2026-11-03 に原因を特定し、並列5でも確実に取れる方式にした。実機で、検証用の複製=18/18成功×3回(約67秒)、本番=18/18成功(74秒)。同じ方式を会社Mac版にも入れて、全体時間を短くしたい。
+  個人Mac版の中身は会社Macから見えないので、要点を下に書く(参照元: 個人Macの `~/SalesforceExport/reports_pipeline_personal/download_all_reports.js`。会社Macで見るなら `.claude-sync/project-memory/memory/work_status/salesforce_personal_mac_failover_pipeline.md` の 2026-11-03T13:05 項)。
+
+  失敗の原因(逐次の会社Macでは起きないが、並列化すると必ず起きる):
+  (1) エクスポート後に「新しいタブ(本人確認画面)が開く」のを待つ処理が、ブラウザ全体(context)の新規ページを監視していた。並列だと、他のレポートが開いたタブを自分の検証画面と取り違え、他のタブを閉じてしまう。
+  (2) エクスポート操作(クリック〜ダウンロード保存)が同時に重なると、他レポートのタブが閉じられる(他のレポートのDL成功の約0.2〜0.5秒後に閉じられるのが特徴)。
+  効かなかった対策: `download.delete()` をやめる、成功したタブを閉じない。
+
+  やること(Pythonに置き換え。Playwright Pythonが sync か async かに合わせる):
+  1. 新タブ待ちを「このタブから開いたポップアップ」に限定する。Node版では `context.waitForEvent('page')` → `page.waitForEvent('popup')`。Pythonなら `context.expect_page()` ではなく `page.expect_popup()` を使う。
+  2. エクスポート操作を排他にする。「追加アクション - 編集」クリックの直前でロックを取り、ダウンロード保存(save_as + validate_download + 原本削除)が終わったら解放する(エラー時も finally で必ず解放)。重いレポート画面の読み込み(goto〜iframe表示)はロックの外=並列のまま。Python asyncio なら `asyncio.Lock()`、sync+threadingなら `threading.Lock()`。
+  3. 固定待ち(クリック後0.5秒、エクスポートメニュー後1.5秒)をやめ、確認ダイアログの「エクスポート」ボタン(role=button, name=エクスポート, exact)が出るまで最大6秒、100msごとに確認して、出たらすぐ進む。
+  4. 並列度は5。1本目だけ逐次(本人確認・Authenticator承認が必要な場合、ここで承認すれば以降はデバイス信頼で即時DL)、残りを5並列。stagger(開始ずらし)は1.5秒。
+  5. 既存のリトライ(最大3回)、validate_download(0バイト/zip検証)、一時名保存→検証後リネーム、Teams事前確認(3分待ち)、VPN確認、フォーカス奪取対策は変えない。
+
+  進め方(本番を壊さないこと):
+  a. `download_all_reports.py` を `_bak_YYYYMMDD` で別名保存してから作業する。
+  b. まず検証用の複製を作り、保存先(TARGET_ROOT)を作業用フォルダ(~/SalesforceExport/ の下の別フォルダ等)に変え、Teams通知を止めて試す。リトライは1回に落とし(=初回成功率を見る)、並列5で18本×3回以上実行して、毎回18/18(0バイト無し)であることを確認する。所要時間も記録する(目標: 逐次169秒 → 約60〜80秒)。
+  c. 18/18が安定したら本番の `download_all_reports.py` に反映し、手動実行(Teams確認を省略する方の起動)で1回、実地確認する。
+  d. 失敗が出る場合は、ロックの範囲を「保存完了まで」に広げる/並列度を3に下げる、の順で調整する。
+  e. 反映後、`.claude-sync/project-memory/memory/11_GBC_Salesforce・業務自動化/sf_reports_qbr_download_automation.md` に「会社Mac版も並列化(日付)」を追記する。
+  注意: 実機DLは本番Dropboxフォルダにスナップショットを足す。検証は必ず保存先を分けた複製で行う。定時実行(平日11:15/16:45)の直前直後は避ける。個人Macのフェイルオーバーは「当日分が揃っていればスキップ」なので、会社Macの変更で個人Mac側が重複実行することはない。
+Result:
+2026-11-04 会社Mac確認: 会社Mac版は2026-10-30から並行化済み(parallel_dl.py、1本目逐次+残り並行、STAGGER 2秒/最大6本)。
+実績: 10/30 17/17本39秒、11/02 17/17本42秒、11/04 14/18本74秒(残り4本は逐次再取得で成功、最終19件成功)。逐次169秒の前提は古い。
+排他ロック・ポーリング化は未導入だが、中村さん判断で対応不要。
+
+## [2026-11-04T16:00] task-send-teams-newline — 会社Macの ~/.zshenv の send_teams を改行対応にする
+Project: ~/.zshenv(会社Mac本体。Dropbox同期されないローカルファイル)
+Status: done (2026-11-04 会社Mac実行。2026-11-04 中村さん確認: Teamsで3行表示を確認)
+Instruction: |
+  背景: Teams通知の本文が1行に潰れて読みにくい、との指摘で、個人Macで改行対応にした(2026-11-04)。共通送信口 `.claude-sync/Scripts/notify/teams_notify.{py,sh,js}` はDropbox同期で自動的に改行版になる(同期済みか確認するだけ)。残りは各Macのローカルにある `~/.zshenv` の `send_teams` で、会社Macは旧版(JSONを手組み)のため、本文に改行を渡すとJSONが壊れて通知が失敗する。
+  やること:
+  1. `cp ~/.zshenv ~/.zshenv.bak_20261104` でバックアップ。
+  2. `~/.zshenv` の `send_teams() { ... }` を下の内容に置き換える(TEAMS_WEBHOOK_URL の行は触らない。URLを画面・チャット・Dropboxに出さない)。
+  ```
+  send_teams() {
+      # 改行(\n)入りの本文もそのまま送れる(2026-11-04)。JSON化はpython3に任せる
+      local body
+      body=$(python3 -c 'import json,sys; print(json.dumps({"title":sys.argv[1],"message":sys.argv[2]},ensure_ascii=False))' "$1" "$2")
+      curl -s -X POST "$TEAMS_WEBHOOK_URL" \
+        -H "Content-Type: application/json; charset=utf-8" \
+        --data-binary "$body"
+  }
+  ```
+  3. 会社Macは Zscaler/BIG-IP のTLS傍受があるため、curlが失敗する場合は `python3 .claude-sync/Scripts/notify/teams_notify.py INFO "改行確認" "要約" --detail "1行目\n2行目"` の経路(curl優先・urllibフォールバック済み)で確認する。
+  確認方法: `zsh -c 'source ~/.zshenv; send_teams "[INFO] 改行確認(会社Mac)" "1行目
+  2行目
+  3行目"'` を実行 → Teamsに3行に分かれた通知が届けば正常。1行に潰れている/届かない場合は異常(バックアップから戻して報告)。
+  あわせて、`.claude-sync/Scripts/notify/teams_notify.py` に `_lines` 関数があること(Dropbox同期済みの確認)。
+  注意: 会社Macの `~/.zshenv` に他の設定があれば消さない。変更は send_teams 関数だけ。
+Result: 2026-11-04 会社Mac: ~/.zshenv をバックアップ(.bak_20261104)し send_teams を改行対応版に置換(他の設定は未変更)。teams_notify.py に _lines あり(同期済み)。テスト送信はcurl終了コード0。Teamsで3行に分かれて届くことを中村さんが確認済み。
+
+## [2026-11-16T12:00] task-agent-desktop — agent-desktop(デスクトップアプリ操作CLI)を会社Macに導入する + Codex直接指示の導入
+Project: 中村正樹/ (ルート。作業は会社Mac(d14461)のユーザー領域のみ)
+Status: cancelled (2026-11-16 中村さん: 会社MacでVS Codeにアクセシビリティ権限をONにできず、agent-desktop導入は中止。バイナリは削除済み。Codex側は動作確認済み)
+Instruction: |
+  背景: 個人Macで `brew install agent-desktop`(v1.3.1, Vercel Labs製、Apache-2.0)を導入し動作確認済み。
+  アクセシビリティツリー経由でMacのアプリを観察・操作するCLI(`agent-desktop snapshot --app Finder` 等)。
+  会社Macは管理者権限なし・Homebrew無しのため、brewは使わずGitHub Releaseのバイナリを `~/.local/bin/` に置く
+  (memory `company_mac_no_admin_no_homebrew` の方針。sudo不要)。
+
+  中村さんの期待(2026-11-16): これまでSalesforceダウンロード等の自動操作でブラウザ/ウィンドウがアクティブになり、
+  中村さんの操作中にフォーカスを奪われていた。agent-desktopは既定が「headless semantic delivery」
+  (アクセシビリティAPI経由で、フォーカス移動・カーソル移動を伴わない)なので、これを使えば
+  「中村さんの作業中にフォーカスが奪われる問題」を回避できるのではないか、と期待している。
+  → 導入後、この期待が成り立つか**評価だけ**行いResultに所見を書くこと(本番スクリプトは変更しない):
+     a. 共有botブラウザ(Chrome/CDP)のウィンドウに `snapshot` を取れるか(`agent-desktop list-apps` / `list-windows` で確認)。
+     b. 読み取り系コマンド(snapshot/find/get)の実行中に、前面アプリ・フォーカスが変わらないか
+        (実行前後で `osascript -e 'tell application "System Events" to name of first process whose frontmost is true'` を比較)。
+     c. 既存のSalesforce/Teams自動化のうち、どこでフォーカス奪取が起きているかの推定と、agent-desktopで
+        置き換えられそうな箇所の候補(CDP操作とは別レイヤーなので、置換が現実的かも含めて率直に評価)。
+     注意: 実際にクリック/入力する検証は中村さんの許可を取ってから。--headed は使わない(フォーカス/カーソル移動が起きるため)。
+
+  手順:
+  1. `uname -m` でCPUを確認(arm64→`aarch64-apple-darwin`、x86_64→`x86_64-apple-darwin`)。
+  2. 新規の空ディレクトリにDLして展開(ダウンロード物は信頼しない前提で、スクリプトと別ディレクトリで):
+     ```
+     ARCH=aarch64-apple-darwin   # 手順1の結果で置換
+     D=$(mktemp -d); cd "$D"
+     curl -fsSLO https://github.com/vercel-labs/agent-desktop/releases/download/v1.3.1/agent-desktop-v1.3.1-$ARCH.tar.gz
+     curl -fsSLO https://github.com/vercel-labs/agent-desktop/releases/download/v1.3.1/checksums.txt
+     grep "agent-desktop-v1.3.1-$ARCH.tar.gz" checksums.txt | shasum -a 256 -c -
+     tar xzf agent-desktop-v1.3.1-$ARCH.tar.gz
+     ```
+     ZscalerのTLS傍受でcurlが失敗する場合は、`python3` の urllib、またはブラウザ(共有botブラウザ/CDP)でDLして同様に展開する。
+     shasumが不一致なら導入せず中止してResultに報告。
+  3. 展開された `agent-desktop` 実行ファイルを `~/.local/bin/` にコピーし `chmod +x`。
+     Gatekeeperの隔離で止まる場合は `xattr -d com.apple.quarantine ~/.local/bin/agent-desktop`(自分でDLしたファイルのみ)。
+  4. `agent-desktop --version` が `agent-desktop 1.3.1` と出ることを確認。
+  5. 権限: macOSのアクセシビリティ/画面収録は「agent-desktop本体」ではなく**コマンドを実行する親アプリ**
+     (VS Code または Terminal/iTerm)に付与する。`agent-desktop permissions` を実行し、
+     accessibility / screen_recording が `granted` か確認。`denied` なら、システム設定 → プライバシーとセキュリティ →
+     アクセシビリティ(と画面収録)で実行元アプリをオンにするよう中村さんに依頼する(会社Macでは設定変更が
+     MDM制限で出来ない可能性あり。出来なければその旨をResultに記録して中止)。
+  6. 動作確認(読み取りのみ): `agent-desktop snapshot --app Finder --skeleton --compact` がJSONで返り、
+     `"ok":true`・サイドバー項目名が入っていれば正常。クリック等の操作系コマンドは実行しない。
+  注意: 会社Macの機密アプリ(Outlook/Teams等)のsnapshotは中村さんの許可なく取らない(画面内容が出力に含まれるため)。
+  導入後、memoryに「会社Mac: agent-desktopは~/.local/binにバイナリ配置、brew不可」と記録。
+
+  ---
+  【追加(2026-11-16) 同じタスク内で、Codexを直接指示できる状態にする】
+  背景: 個人Macで、Claude CodeからCodexへ直接指示(画像生成含む)する経路を整備し動作確認済み。
+  ラッパーは Dropbox同期済みの `.claude-sync/Scripts/codex/codex_run.sh`(使い方: `codex_run.sh <作業dir> "<指示>" [参考画像...]`)。
+  memory `codex_cli_direct_instruction` を先に読むこと。codex本体は PATH に無く、VS Code拡張 openai.chatgpt に同梱のバイナリ
+  (`~/.vscode/extensions/openai.chatgpt-*/bin/macos-*/codex`)を、スクリプトが最新版自動検出する。
+  A. 前提確認: 会社MacのVS Codeに拡張 openai.chatgpt が入っているか `ls ~/.vscode/extensions | grep openai.chatgpt`。
+     arm64ならパスの `macos-aarch64`、Intelなら `macos-x86_64`。**スクリプトは aarch64 固定なので、会社MacがIntelなら
+     glob を `bin/macos-*/codex` に直す**(個人Macの動作を壊さない形で、Dropbox上の同じファイルを修正してよい)。
+  B. 拡張が無い場合: 拡張のインストールは会社のIT/ポリシーに関わるので勝手に入れず、Resultに「未導入」と書いて中止(ユーザーに確認)。
+  C. ログイン確認: `~/.codex/auth.json` があるか(中身は表示しない)。無ければ中村さんにVS CodeのChatGPT拡張でのサインインを依頼。
+     会社のChatGPTワークスペースが対象外/ブロックの可能性があるので、その場合も無理せずResultに記録。
+  D. 動作テスト(読み取りのみ・低コスト): `codex_run.sh "$TMPDIR/codextest" "「OK」とだけ返して"` が `OK` を返すこと。
+     画像生成テストは約2.6万トークン消費するので、中村さんの許可を取ってから1枚だけ実施。
+  E. 注意: stdin待ちで固まるため `codex exec` は必ず `</dev/null`(スクリプトは対応済み)。ZscalerでTLS失敗する場合は状況をResultに記録。
+  F. 完了後、会社Macのmemoryに「会社Mac: Codex直接指示の可否と結果」を記録。
+Result: 2026-11-16 会社Mac: arm64。checksum OK、~/.local/bin に agent-desktop と agent-desktop-macos-helper を配置、--version=1.3.1。permissions: accessibility=denied / screen_recording=denied のため snapshot は PERM_DENIED。実行元アプリ(VS Code)への権限付与が必要(MDM制限で不可なら中止)。評価a〜cは未実施。Codex(A〜D): openai.chatgpt拡張(arm64)あり、~/.codex/auth.jsonあり、codex_run.shで「OK」応答を確認(画像生成テストは未実施・要許可)。
+
+## [2026-11-16T13:00] task-skills-install — 共有スキル(skill-creator含む)を会社Macで使えるようにする
+Project: 中村正樹/.claude-sync/ (作業は会社Mac(d14461)のユーザー領域のみ)
+Status: done (2026-11-16 会社Mac)
+Instruction: |
+  背景: 個人Macで、繰り返し作業をClaude Codeのスキルにして Dropbox の `.claude-sync/skills/` に置いた。
+  実体はDropbox同期済みなので、会社Macでは `~/.claude/skills/` へシンボリックリンクするだけで使える(コピー不要・sudo不要)。
+  skill-creator(スキルを作る・改良・評価するスキル)も同じ置き場に入れてある。
+  対象: browser-automation-rules, codex-direct, deck-writing-style, dentsu-pptx, file-versioning,
+        gbc-salesforce-jci-import, image-gen-prompting, mac-relay-handoff, photo-culling-develop,
+        powerbi-excel-verification, skill-creator, teams-notify,
+        power-automate-work, chatgbc-agency-os  (計14個)
+
+  手順:
+  1. Dropbox同期が終わっているか確認: `ls "$HOME/dentsuDropbox Dropbox/中村正樹/.claude-sync/skills"` に上の14個がある(フォルダ名が違えば `ls ~ | grep -i dropbox` で探す)。無ければ同期待ち。
+  2. `bash "$HOME/dentsuDropbox Dropbox/中村正樹/.claude-sync/Scripts/install_skills.sh"` を実行。各スキルが `link <名前>` と出れば成功。
+     `SKIP <名前> (実体があるため触らない)` が出たら、その名前の既存スキルがあるので上書きせずResultに書く。
+  3. 確認: `ls -la ~/.claude/skills` で14個がシンボリックリンクになっている。`head -5 ~/.claude/skills/skill-creator/SKILL.md` が読める。
+  4. Claude Codeを新しいセッションで開き直すと、スキル一覧に出る(`/` で補完に出るか、「skill-creatorは使える？」と聞いて確認)。
+  5. 会社Mac固有の確認(Resultに書く):
+     a. `dentsu-pptx` のテンプレ位置: `find ~/dentsuDropbox\ Dropbox/中村正樹/Work -name "dentsu GTM PowerPoint template*"` で実際の場所を確認し、ずれていればSKILL.mdの「1. テンプレ」の記述を会社Mac用に直さず、Resultに実パスを書くだけにする(個人Macと共用のため)。
+     b. `browser-automation-rules` の会社Macのポート(9226/9232/9230)が実態と合っているか。違えばResultに書く。
+     c. skill-creator は評価機能でPythonスクリプトを使う。`python3 -c "import yaml"` が通るか(通らなければ、社内プロキシ付きでvenvに入れる。memory `f_d14461_pip_needs_corporate_proxy`)。
+  6. 完了後、会社Macのmemoryに「会社Mac: スキルは .claude-sync/skills を ~/.claude/skills へリンク、install_skills.sh」と記録。
+  注意: スキルを会社Mac側で新規作成・改良したら、`~/.claude/skills` ではなく `.claude-sync/skills/` の中に作る(同期され、個人Macにも反映される)。作ったら `install_skills.sh` を再実行。
+Result: 2026-11-16 会社Mac: install_skills.sh実行、14個すべて link成功(SKIPなし)。~/.claude/skills にシンボリックリンク確認。a. テンプレ実パス=Work/基礎情報/テンプレートなど/dentsu GTM PowerPoint template-V1-Verdana.pptx(.potx)。b. ブラウザポート(9226/9232/9230)は未検証。c. python3 import yaml OK。新セッションでのスキル一覧表示は未確認(現セッションの一覧には14個とも表示済み)。
+
+## [2026-12-13T10:30] task-048 — Dropboxのファイルをオンライン専用/オフラインにするツールを会社Macに入れる
+Project: 中村正樹/.claude-sync/Scripts/dropbox/ (作業は会社Mac(d14461)のユーザー領域のみ)
+Status: done
+Instruction: |
+  背景: 個人Macで、Dropboxのファイルを「オンライン専用にする/オフライン化(DL)」をコマンドから実行できるようにした(Finder右クリックと同じ操作)。
+  実体はDropbox同期済み。会社Macではビルドして `~/.local/bin` に置くだけ。sudo/brew不要(memory `company_mac_no_admin_no_homebrew`)。
+  中身: Zamua/onlineonly(非公式)を監査・修正した版。ソースと監査メモは `.claude-sync/Scripts/dropbox/onlineonly_src/`(AUDIT.md)。外部通信なし、Dropbox本体のFinder連携ポートのみ使う。
+  フォルダ名は会社Macは `dentsuDropbox Dropbox`(違えば `ls ~ | grep -i dropbox`)。以下 $DBX はそのDropbox直下。
+
+  手順:
+  1. 前提確認: `xcode-select -p` と `clang --version` が通る(Xcode Command Line Toolsが必要)。通らない場合は勝手にインストールせず(管理者権限・MDM)、Resultに書いて止まる。
+  2. ビルド: `cd "$DBX/中村正樹/.claude-sync/Scripts/dropbox/onlineonly_src" && make onlineonly && mkdir -p ~/.local/bin && install -m 755 onlineonly ~/.local/bin/onlineonly && rm -f onlineonly`(ビルド生成物はDropboxに残さない)。`make test` は不要。
+  3. 確認: `~/.local/bin/onlineonly --version` が `onlineonly 0.1.3`。Dropboxアプリ起動中に `~/.local/bin/onlineonly roots` が会社Macの同期ルート(`.../dentsuDropbox Dropbox`)を返す。「cannot reach Dropbox」ならDropboxアプリ未起動。
+  4. 往復テスト(小さい実ファイル1つだけ。削除・移動はしない): `onlineonly status <ファイル>` で状態確認 → `onlineonly online -w -t 60 <ファイル>` で `online-only`、`onlineonly offline -w -t 60 <ファイル>` で `offline`。最後は元の状態に戻す。
+  5. ラッパー確認: `python3 "$DBX/中村正樹/.claude-sync/Scripts/dropbox/dbx_offline.py" --list <フォルダ>`(DL対象の件数だけ数える)。オフライン化は同スクリプト、オンライン専用化は `--online <パス>`。オフライン化側は初回に swiftc で ~/.cache にビルドする(Xcode CLT必要)。
+  6. 完了後、会社Macのmemoryに「会社Mac: Dropboxオンライン/オフライン化は onlineonly(~/.local/bin)と dbx_offline.py」と記録。
+  注意: Dropbox全体(ルート)や同期フォルダ外は拒否される仕様。ファイルがerror/locked状態だとオンライン専用化は拒否される。権限・ポリシーに触れたら勝手に進めず Result に書いて止まる。
+
+  確認方法: 手順3の `roots` が会社Macの同期ルートを出し、手順4で状態が online-only ⇄ offline に切り替われば正常。「cannot reach Dropbox」や常に `not in a Dropbox sync folder` なら異常(原因をResultに書く)。
+Result: |
+  [2026-12-14 会社Mac] 完了。Xcode CLT・clang OK。onlineonly 0.1.3 を ~/.local/bin にビルド・設置(ソース側の生成物は削除)。`roots`=/Users/d14461/dentsuDropbox Dropbox。往復テスト(approvals/README.md): local→online-only→offline 切替OK。dbx_offline.py --list approvals も動作(対象0/全20)。
+
+## [2026-12-13T12:00] task-049 — 作業データ(録画・spec・answer)をDropbox内に置く/旧版は _old をオンライン専用にする(会社Macは次回起動時)
+Project: 中村正樹/Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/20261120タイAI講習
+Status: done
+Instruction: |
+  背景: 今日は会社Macが休日で起動できず、個人Macが「確認3点を必須のみに絞る(trim_check.py)」を代行できなかった。会社Macの ~/Movies/TaiAI_copilot/work(録画・spec.json・answer.txt)がDropboxに無く、他のMacから触れないため。
+  今後の恒常ルール(会社Mac・個人Mac・Windows共通、本人指示 2026-12-13):
+  1. 作業データは各マシンのDropbox内に置く。案件の作業フォルダ(work/<ID>/ の spec.json・answer.txt・録画など再ビルドに要るもの)は、案件フォルダ配下(例 04_講義動画/スクリプト/Copilot版/work/)へ置き、他のMacからも再ビルドできるようにする。ローカル専用(~/Movies等)に残すのは一時キャッシュ・ログだけ。
+  2. 最新ファイルは1つ。過去版・中間ファイルは「<フォルダ名>_old/<版ごとのフォルダ>/」へ移し、移したらすぐ `python3 <Dropbox>/中村正樹/.claude-sync/Scripts/dropbox/dbx_offline.py --online <_oldフォルダ>` でオンライン専用にする(task-048で導入)。容量を圧迫しない。削除はしない。
+  今回の依頼(会社Mac起動後):
+  a. ~/Movies/TaiAI_copilot/work の全ID(Tips集P系・SEM D0〜F系)を、案件フォルダ配下の work/ へコピー(移動でなくコピー。録画mp4が大きければ spec.json・answer.txt・meta/job.json・attach を優先)。Dropbox同期完了を確認。
+  b. trim_check.py と各build/run系スクリプトが work の場所を ~/Movies でなく案件フォルダ配下に見るよう修正(個人Macのものは今日 ~/Movies/TaiAI_copilot/work 固定のまま。共通化はこのタスクで実施し、個人Macへは同期で反映される)。
+  c. 完了後、個人Macで trim_check.py→再ビルドを実行できる旨をResultに書く(個人Macが実行する場合、会社Macの作業は a・b まで)。
+  確認方法: 案件フォルダ配下 work/ に ID フォルダがTips集+SEM分そろい、各に spec.json がある(`ls work/*/spec.json | wc -l`)。Dropboxアイコンが同期済み。
+Result: |
+  [2026-12-14 会社Mac] a・b完了。a) ~/Movies/TaiAI_copilot/work 141件を 04_講義動画/スクリプト/Copilot版/work/ へコピー(frames除く97MB、spec.json 102件)。frames(録画コマjpg 約4.2万枚・2.6GB)は同期負荷のため未コピー(ローカルに残置。再ビルドに録画コマが要る場合のみ別途相談)。b) trim_check.py/run.py/run_sem.py/day1_make.py/day3_make.py の work 参照を 量産/../work に変更(コンパイル確認済み。ログ・qa・zukai等の一時キャッシュは ~/Movies のまま)。c) 個人Macは同期後に trim_check.py(spec.jsonのみ使用)→再ビルドを実行可。録画コマが要るbuildは frames 未同期のため不可。
+
+## [2026-12-14T16:00] task-051 — (情報共有)タイAI講習の作業を両Macで再開できるよう整理した。引継ぎ.mdを読むだけ
+Project: Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/20261120タイAI講習
+Status: done
+Instruction: |
+  個人Macで task-050/task-ref を完了し、作業を会社Macでも続けられるようにした。やること:
+  1. `04_講義動画/スクリプト/Copilot版/作業引継ぎ_どのMacでも再開.md` を読む(フォルダ地図・ビルド手順・未解決点)。
+  2. 個人Macの work(D1-7a/b, M-0, N-1, N-2, P3系)は Copilot版/work/ に統合済み(spec.json 等、frames除く)。Dropbox側でオンライン専用のものは `dbx_offline.py <work>` でDL。
+  3. 量産/build.py・narration.py・qa.py(ffmpegを自動探索)、make_story.py(案件フォルダを相対化)を修正済み。会社Mac固定パス(/Users/d14461/...)を見つけたら同様に相対化。会社Macで動作確認(make_story.py K-O1 など1本)。
+  4. 未解決: 録画コマ frames(2.6GB)はDropbox外。会社Macが持つframesと個人Macが持つframesは別々。方針は本人判断待ち。
+  確認方法: `~/.venvs/thaiai/bin/python -B 量産/make_story.py K-O1` が通り、動画_日本語確認 に K-O1 の mp4 が出る(出力名の末尾日付は make_story.py の OUT= 行)。
+Result: |
+  [2026-12-14 会社Mac] 引継ぎ.md確認。thaiai venvにnumpy・imageio-ffmpegが無く失敗したため pip install。make_story.py K-O1 成功(37.4秒/8行)。上書き回避でOUT末尾を _06 に更新(_05は残置)。出力: 動画_ストーリー_Copilot版/動画_日本語確認/SEM_K-O1_..._20261214_06.mp4。未解決のframes方針は task-052 で本人決定済み。
+
+## [2026-12-14T17:00] task-052 — 録画コマ(frames)をDropboxのwork/へコピー(本人承認済み・2.6GB可)
+Project: Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/20261120タイAI講習
+Status: done
+Instruction: |
+  本人指示(2026-12-14): 録画コマ(frames)もDropbox内に置く(2.6GB程度ならOK)。個人Mac分(21 ID)はコピー済み。
+  会社Macの ~/Movies/TaiAI_copilot/work/*/frames を 04_講義動画/スクリプト/Copilot版/work/<ID>/frames/ へコピー:
+  `rsync -a --ignore-existing --include='*/' --include='frames/***' --exclude='*' ~/Movies/TaiAI_copilot/work/ "<Copilot版>/work/"`
+  コピー後、Dropbox同期の完了を確認(同期中にMacを閉じない)。build.py は work内framesを優先して読むので以後ローカルframesは不要。
+  確認方法: `find <Copilot版>/work -path '*frames/*.jpg' | wc -l` が会社Macローカルの枚数以上。
+Result: |
+  [2026-12-14 会社Mac] rsync完了。Dropbox側 frames jpg 48,290枚 ≥ 会社Macローカル 42,458枚(個人Mac分を含む)。Dropbox同期の完了は未確認(アイコンで要確認)。
+
+## [2026-12-14T18:00] task-053 — 資料翻訳ツール: フィリピン拠点(ChatGPT接続不可)向けにHTML直接配布の準備(会話の引継ぎ)
+Project: Work/GBC_戦略企画部/GBC_ツール開発(PDF翻訳ツール)
+Status: done
+Instruction: |
+  背景: 12/14朝の案内に、フィリピン拠点の方から「現地ではChatGPT自体に接続できずSites版が使えない」と返信。Sites版はChatGPTログイン必須のため。
+  方針(本人了承待ち・個人Macで提案済み): Sites版でなく単体HTML(Dify直叩き、ChatGPT不要)をTeams添付で直接渡す。
+  やること:
+  1. memory work_status/pdf_translation_tool_20261111.md の末尾(12/14)と pdf_translation_tool_project を読む。
+  2. 配布物=dist/資料翻訳ツール_v0.9.2.html(Dify鍵入り・社外/第三者転送禁止の注意書きあり)。会社Macにしか無い。
+  3. その方宛の返信案を作る: Sites版はChatGPT必須のためHTMLを直接送る/社外転送禁止/開いて翻訳できるか試し結果を教えてほしい。Dify到達性(フィリピン回線から)は未確認である旨も。
+  4. 送信は本人が行う(Teams添付)。こちらでは返信案とファイルの準備まで。
+  確認方法: 返信案MDと添付用HTMLのパスを本人に示し、クリックで開けるリンクで提示する。
+Result: |
+  [2026-12-14 会社Mac] 返信案MDと添付用HTMLを PDF翻訳ツール/05_フィリピン拠点向け直接配布_20261214/ に用意(v0.9.2はローカル実体あり、Dify鍵入り・転送禁止の注意書きあり確認)。送信は本人(Teams添付)。Dify到達性は未確認と返信案に明記。

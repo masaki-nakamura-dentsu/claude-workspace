@@ -39,3 +39,20 @@
 - FB:GBC予算資料は確度ABCの重み付けをしない:feedback_gbc_no_abc_weighting
 - GBC資料の用語と見方:feedback_gbc_deck_terms_and_framing
 - FB:章扉・タイトル・行間:f_deck_dividers_titles_linespacing
+- 事例出し分け(通常=アレココ等優先で全ストア、ソース指定=そのソースのみ):f_chatgbc_case_search_all_stores
+- FB:QBR1枚の修正傾向(上位枠の見出し/具体名列挙/状態+効果で書く):f_qbr_one_pager_edit_patterns
+- QBR月ヘッダ黒塗り(確定月)ルール:feedback_qbr_month_header_black_rule
+- FB:配布物に「（確認済み）」等の内部注記を書かない/受け手視点の文言:f_distribution_materials_recipient_view
+- [pptx文字サイズ・色・図解ルール](feedback_pptx_type_scale_and_design_rules.md) — 文字小さい指摘/標準サイズ階層/色の役割
+- デザインスキル化+SharePointページ書込手順:f_visual_design_skill_and_sharepoint_page_write
+- [SharePoint画像はWebパーツで入れる:f_sharepoint_images_use_image_webpart](../作業全般/f_sharepoint_images_use_image_webpart.md) RTE内imgは編集で消える(作業全般に統合済み)
+- FB:タイトルに依頼・変更の経緯を出さない／粒度を揃える:feedback_no_instruction_trace_in_titles
+- dentsu_html_design_rules:電通HTMLデザインルール(skill dentsu-html)。色はPPTテンプレ実測、accentは線・点・数字のみ（work_status/dentsu_html_design_rules_20261118.md）
+- f_dentsu_html_design_rules:HTMLはskill dentsu-htmlで作る。色はPPT実測、accentは線・点・数字のみ
+- [回答案の上長確認はPPTX・非選択肢も掲載](feedback_approval_deck_shows_all_form_options.md)
+- 回答案資料はフォーム原文と一字一致:feedback_form_answer_deck_verbatim_wording
+- [戦略資料は議論年の数字で・見込は積み上げ](feedback_deck_current_year_basis_stacked_forecast.md) — 2026想定/A・B積み上げ/示達は折れ線/矢印で別グループを結ばない
+- 改訂は更新箇所を赤字:feedback_revision_changes_in_red
+- [アンケート集計レポートの作り方](feedback_survey_report_rules.md) — 平易サマリー/略称禁止/n明示/所属を合算しない/前回同一設問/単純集計+調査票付録/示唆は書かない
+- [PDFは見開きで開く設定で作る](feedback_pdf_open_in_spread_view.md):書籍PDFはTwoPageRight+R2L
+- 翻訳ツール更新時はSites2版+アレココ紹介ページも更新:feedback_translation_tool_release_flow

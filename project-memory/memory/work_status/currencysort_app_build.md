@@ -19,3 +19,13 @@ Next: なし（完了）。学習パイプライン一式は`~/CurrencySortML/`(
 Status: in progress（Apple Developer Program登録待ち）
 What: 硬貨判定精度をさらに改善（EuroCoinDataset 23カ国追加、95.7%）。実機で連続スキャン時にOOM Kill(強制終了)する重大バグを発見、複数の仮説的修正(解像度キャップ・縮小・autoreleasepool・リクエスト再利用・アダプティブTTA)を試すも解決せず、ユーザーからトークン使用量への懸念指摘を受けて一旦立ち止まり原因を再整理→真因判明（OCRと硬貨分類を`async let`で並列実行しVisionのピークメモリが重なっていた）→順番実行に変更し7回連続スキャンで再現しないことを確認。あわせてUI改善一式: Liveモード(シャッター不要のリアルタイムプレビュー、軽量判定パス)追加、カバー画像を元にChatGPTでアプリアイコン生成・設定、履歴クリアボタン追加、国別集計に円グラフ追加、「寄付済み」表記を「処理済み」に一般化(isDonated→isProcessed、モデル変更に伴い実機で一度データ不整合が起き削除→再インストールで解消)。PoC配布についてユーザーから相談を受けTestFlight配布とApple Developer Program登録($99/年)を案内、登録試行→本人確認却下→登録ページ自体が完全ブロック(フォーラムで既知の頻発パターン)→電話でのApple Developer Support問い合わせに誘導し無事問い合わせ完了。
 Next: **ユーザーがApple Developer Programの登録可否についてAppleからの返答待ち**。登録完了後、Xcodeでチームを切り替えてTestFlightへのアップロード設定を行う。それまでは個人Macでの実機ビルド・インストールでの配布/テストを継続。
+
+## 2026-11-08T22:40
+Status: in progress（Apple Developer Program登録待ち・サポート返信が止まっている）
+What: ユーザーがiPhoneのDeveloperアプリで「今すぐ登録」グレーアウト、Web登録も「現在登録は完了できません」と報告。個人Gmail(9227)で案件[102965905096]を確認。Apple(橘, jdevprog@apple.com)の経緯: 9/22「別のApple Accountで本人確認済み、そのAccountを使って」→9/24本人「他のAccountは無い、削除して今のAccountで登録し直したい」→9/28「内部オペレーションチームに確認中、お待ちください」。以降6週間返信なし。
+Next: 案件番号付きで催促返信を送る(送信前にユーザー確認)。別Apple Account候補(dentsu.co.jp、旧メール、iCloud等)をiforgot.apple.comで確認。
+
+## 2026-11-08T22:55
+Status: in progress（Apple返信待ち）
+What: 案件[102965905096]のスレッドにjdevprog@apple.com宛で催促返信を送信済み(ユーザー承認済み)。6週間無返信の件、アプリ/Web双方で登録不可の件、本人確認済み別Accountのメール(伏せ字なし)開示と紐づけ解除方法を依頼。
+Next: Appleの返信待ち。並行してiforgot.apple.comで別Account候補を本人が確認。電話(0120-277-535)で案件番号を伝える手も可。

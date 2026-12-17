@@ -55,3 +55,25 @@ Body: `{quotation_date,subject,quotation_no,customer:{partner_id,name,default_ti
 見積番号は YYYYMMDD+2桁連番。**複数セッションで同時に見積作成することがあるので、POST直前に一覧を再取得し空き番号を採番・同件名の重複チェックをする。**
 単価実績: TokyoLeaves(Crimson Forest, partner_id 121955483) 撮影費8,000円/h・写真修正加工4,000円/h・交通費は実費+管理費20%で計算(※比率・内訳は注記に書かない、[[feedback_quote_hide_markup_ratio]])(北鎌倉⇔湘南江の島 片道415円、北鎌倉⇔和田塚 片道355円=JR155+江ノ電200)。更新は PUT `/api/p/reports/quotations/{id}` に作成時と同じBody。更新前に issue_status/deliver_status を確認し、送付済みなら一言断る。おかし会/イベント系は写真5,000円/h・動画2,000円/h。会場が主催者手配なら「スタジオ費 0円」+注記行。
 - 2026-10-05 みなと区民まつり(見積69210219): 待ち時間は請求しない方針(実撮影の時間帯だけ計上)。配信なしの場合は「写真データ共有・記録他」5,000円+「動画編集費」10,000円にした。ユーザーは時間単価の請求対象から待機時間を外すことを好む。
+
+## 見積→請求書の発行とPDF保存(2026-11-26確立)
+- 9227で `/reports/quotations/{id}` →「その他」(最後のボタン)→「請求書へ変換」(`/reports/invoices/new?conversion_source_id=…`)。見積と紐付く。
+- 入力: `[name=invoiceNumber]`(YYYYMMDDNN)、`billingDate`、`memo`(見積の社内メモが引き継がれるので不要な下書き注記は直す)。入金期日は空欄(過去と同じ)。「保存」を押す(「保存して取引を登録」は指示があるときだけ)。
+- PDFは請求書詳細の「その他」→「PDFダウンロード」(Playwright expect_download)。ダウンロードで issue_status が issued になる。送付はしない。
+- 保存先は案件のPhotographerフォルダ、`請求書_<番号>_<取引先>_<案件>.pdf`。
+- 実績: 2026-11-26 寄席オペラ9/13分 No.2026112601 245,957円(id 72895298、見積68230651)。
+
+## 入金は請求の取引に「消込」する(2026-11-26 二重計上を発見)
+請求書から「取引登録」した後の入金を、銀行明細から新規の売上として登録すると二重計上になる。入金明細は「未決済取引の消込」で登録する。未処理明細を扱うときは、先に未決済の収入取引(due_amount>0)と同額がないか確認する。修正は直接売上の取引を `DELETE /api/p/deals/{id}`(控えを保存)→ `secure.freee.co.jp/wallet_txns/stream` で消込候補を「登録」。請求書詳細の「取引登録」→「取引内容を編集」画面の「取引登録」ボタンで取引が即登録される。
+
+## 締め済み年度の二重計上の直し方(2026-11-26)
+過年度の取引は削除しない。未決済で残る請求の取引に、当期日付の決済を `POST /api/p/deals/{id}/payments` `{company_id,date,amount,from_walletable_type:"private_settlement_item",from_walletable_id:437478275}`(前期損益修正損)で登録する(借 前期損益修正損/貸 売掛金)。法人税申告では加算調整が要る可能性があるので申告時に伝える。
+
+## 貸倒れ・未処理明細の扱い(2026-11-26)
+- 回収しない古い請求は、当期日付の決済で科目 貸倒損失(販) 437478254(`POST /api/p/deals/{id}/payments`、private_settlement_item)。
+- 締め済み期の未処理明細は登録せず「無視」: `PUT /api/p/wallet_txns/{id}/ignore`(戻すは `/recover`)。登録すると提出済みの数字と口座残高がずれる。
+- `wallet_txns/search` は1回500件まで。全件はoffsetで取る(500件を超えている)。
+
+## 寄席オペラの定型見積(2026-11-27)
+- メディカル＆アートLab表参道(partner_id 51523430)。動画編集6h×5,000 / 動画撮影固定2台4h×5,000 / 運営サポート1式5,000 / 交通費(西麻布往復)2,240。写真撮影は依頼がある回だけ(12/4はなし)。
+- APIで宛先住所を入れるには `customer.address:{zipcode,prefecture_code:13,street_name1:"港区南青山2-2-15"}`。省略すると住所が空欄になる。

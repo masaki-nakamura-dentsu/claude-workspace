@@ -15,7 +15,7 @@ The user's Outlook (New Outlook for Mac, org-managed, no classic-mode toggle ava
 - Coverage: **2026-01-01 onward, kept current automatically** — see [[continuous_data_capture_setup]]: a Power Automate flow drops new emails into OneDrive as they arrive, and `sync_power_automate_export.py` merges them into this file hourly via launchd (`com.nakamura.emailsync`, fixed 2026-07-23). If this file ever looks stale, check whether the sync job is still running before assuming the flow itself broke.
 - Source `.eml` files (dragged manually out of Outlook by the user, since New Outlook has no AppleScript/API access and Power Automate premium licensing was blocked) live in `~/OutlookExport/Inbox/` and `~/OutlookExport/SentItems/`.
 - Parser script: `~/OutlookExport/parse_emails.py` — rerun after the user drags more `.eml` files in to refresh `parsed_emails.jsonl` and `summary.txt`.
-- To extend coverage (e.g. a new date range), the user must manually select+drag messages from Outlook into those folders (see [[outlook_export_method]] for why — New Outlook blocks AppleScript/Graph API/Power Automate premium; drag-to-Finder is the only self-service route found).
+- To extend coverage (e.g. a new date range), the user must manually select+drag messages from Outlook into those folders (see [[work_status/outlookexport_dropbox_migration]] for why — New Outlook blocks AppleScript/Graph API/Power Automate premium; drag-to-Finder is the only self-service route found).
 
 ## Teams export
 - Parsed data: `~/TeamsExport/data/teams_messages.jsonl` — one JSON object per line: `chat (name), mid (epoch-ms message id), author, date (ISO), text`.

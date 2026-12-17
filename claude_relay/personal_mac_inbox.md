@@ -782,7 +782,7 @@ Status: done (2026-10-21 本人がcpで解決)
 
 ## [2026-10-23T18:00] task-023 — Euromonitor 過去3年レポートの一括ダウンロード(契約終了前)
 Project: Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/20260814GBC知見集約プロジェクト/Euromonitor_レポート保存_20261023/
-Status: pending
+Status: done (2026-11-03 中村さん確認: 完了)
 Instruction: |
   会社Macが移動で閉じるため、残りを個人Macで実施。ユーザーは個人MacのブラウザでEuromonitorにログイン済み(個人Macの共有bot browser=port 9227。ログイン状態を確認し、切れていたら本人に依頼)。
   まず同フォルダの README_引き継ぎ.md を読む(API調査結果・未了事項・注意点が全部ある)。調査スクリプトは同フォルダ内(node。playwrightは個人Macの環境のものを使う)。
@@ -812,3 +812,391 @@ Instruction: |
   2. 済んでいれば、許可を得てから、アレココ DocApp の Tool/21 の中に新規フォルダ「Euromonitorアーカイブ_20261023」を作り、`Euromonitorアーカイブ_20261023/` の中身をその中へアップロードする(PPTは含めない、Tool/21 の既存ファイルは触らない)。URL: https://esq365.sharepoint.com/sites/GBCarekoko/DocApp/Forms/AllItems.aspx?id=%2Fsites%2FGBCarekoko%2FDocApp%2FTool%2F21&viewid=c0b616e6%2Df3bd%2D4faa%2D88bb%2D119433bf7ac0
   3. 件数(3,700+索引)とhtml表示を検証し、Resultに記録。
 Result: 2026-10-26 個人Mac: Dropbox全件DL後、OneDrive同期フォルダ Tool/21/Euromonitorアーカイブ_20261023 へコピー(3,703件、フォルダ別件数一致)。クラウド同期完了とWeb上の検証は未了。
+
+## [2026-11-02T16:30] task-027 — Bot Chrome定期チェックのlaunchd登録(9231)
+Project: .claude-sync/Scripts/bot_browser/
+Status: done
+Instruction: |
+  個人Macで1回だけ実行する(ユーザー許可を得てから)。平日8:50に ensure_bot_chrome.sh(9231, dentsu-work-bot)を回すlaunchdを登録する。9231のChromeが長期稼働でハングし、月次更新(平日9:00)が落ちたため(10/26, 11/02)。
+  1. `bash "$HOME/ICPTokyo2022 Dropbox/中村正樹/.claude-sync/Scripts/bot_browser/install_ensure_bot_chrome.sh"` を実行。
+  2. `launchctl print gui/$(id -u)/com.nakamura.botchrome9231 | grep -E 'state|runs'` で登録を確認。
+  3. 動作確認として `.claude-sync/Scripts/bot_browser/ensure_bot_chrome.sh 9231 dentsu-work-bot --check` を実行(終了コード0なら応答OK)。--force は付けない(再起動でSSOが切れる可能性があるため)。
+  補足: 再起動が起きるとTeamsに [INFO] Botブラウザ が届く。ログインが切れたら9231のChromeで再ログイン。
+Result: 2026-11-03 個人Mac: install実行→com.nakamura.botchrome9231 登録(平日8:50、state=not running/runs=0は次回待ちで正常)。ensure_bot_chrome.sh 9231 dentsu-work-bot --check は終了コード0(応答OK)。--forceは未使用。
+
+## [2026-11-04T09:20] task-028 — メール同期(com.nakamura.emailsync)の停止(主Mac=会社Macに一本化)
+Project: .claude-sync/data-export/OutlookExport/
+Status: done
+Instruction: |
+  ユーザー決定: メール同期(sync_power_automate_export.py)の書き込み元は会社Mac(N650893)のみ。2台が同じDropbox上の状態ファイル・parsed_emails.jsonlへ書いて競合コピーが出ていたため。
+  スクリプト側には PRIMARY_HOST ガードを入れ済み(個人Macで動いても何もせず終了する)。ユーザー許可を得てから、個人Macで次を1回実行する:
+  1. `launchctl list | grep -i emailsync` で個人Mac側のラベルを確認(com.nakamura.emailsync など)。
+  2. `launchctl bootout gui/$(id -u)/<ラベル>` で停止し、plistは削除せず `~/Library/LaunchAgents/` に残す(戻せるように)。
+  3. `python3 ~/OutlookExport/sync_power_automate_export.py` を手動で1回実行し「主ホストではないため同期しません」と出ることを確認。
+Result: 2026-11-05 個人Mac: com.nakamura.emailsync は launchd に未登録で、plist は既に ~/Library/LaunchAgents/disabled/ に退避済み(bootout 不要)。手動実行で「主ホストではないため同期しません(this=MacBookMN.local)」を確認(PRIMARY_HOST=N650893)。
+
+## [2026-11-05T10:50] task-029 — 個人Macのリトライ途中経過通知を WARN から INFO に変更
+Project: ~/SalesforceExport/reports_pipeline_personal/ ほか(個人Mac側のSalesforce DLスクリプト、必要なら teams_daemon も)
+Status: done
+Instruction: |
+  ユーザー指示(2026-11-05): 「再実行予定はWARNではなく途中報告として出す。状況自体は知りたい」。会社Macは対応済み。個人Macでも同じにする。ルールは `.claude-sync/Scripts/notify/NOTIFY_RULES.md`(Dropbox同期済み、WARN=注意が要る状態 / リトライ予定の途中経過=INFO / 最終失敗=ERROR に更新済み)。
+  やること:
+  1. 個人Macの Salesforce QBR DL スクリプト(`~/SalesforceExport/reports_pipeline_personal/` 配下、通知は「Salesforce QBR DL(個人Mac)」「SF DL個人Mac」)を編集前に `.bak_20261105` でバックアップする。
+  2. 次の通知のレベルを "WARN" → "INFO" に変える(件名・本文は変えない)。
+     a. 「失敗N件を再実行予定」「全N件失敗、M分後に再実行予定」のような、再実行を予告する通知
+     b. 各回終了時の「成功X/失敗Y」通知のうち、失敗があり、この後に再実行/自動リカバリが続くもの(全件成功はOKのまま)
+     c. 最終的に失敗が残った通知は ERROR のまま変えない。「会議が続きDL見送り」など再実行と無関係のWARNも変えない。
+     参考(会社Macの変更): `/Users/d14461/SalesforceExport/reports_pipeline/download_all_reports.py` の `"INFO", "Salesforce QBR DL"` 3か所(約981・998・1111行目)。
+  3. 個人Macに Teams取込デーモン(teams_daemon.py)がある場合は、「予期しないエラー、自動再接続中」の送信を "WARN" → "INFO" にする(会社Macは同変更済み、約580行目)。無ければ不要。
+  4. 構文確認: `python3 -m py_compile <編集したファイル>`。デーモンを変更した場合は、反映にプロセス再起動が必要(許可を得てから)。
+  確認方法: 次回の定時実行で一部失敗が出たとき、Teamsの件名が `[INFO] SF DL個人Mac: …` / `[INFO] … 再実行予定` で届き、`[WARN]` で届かなければ正常。最終的に失敗が残った場合のみ `[ERROR]`。すぐ確かめたいときは `grep -n '"WARN"' <スクリプト>` で再実行関連のWARNが残っていないことを見る。
+Result: 2026-11-05 個人Mac: download_all_reports.js 620行目の WARN→INFO(失敗ありの各回終了通知。コメントも更新)。バックアップ download_all_reports.js.bak_20261105、node --check OK。failover_check.js の最終失敗 ERROR は変更なし。個人Macに teams_daemon.py は無く対象外。次回定時実行で [INFO] 通知を確認。
+
+## [2026-11-06T14:30] task-030 — 年末調整(POSITIVE申請)の続き【ユーザーが帰宅後に個人Macで対話しながら進める】
+Project: work_status/nencho_2026(memory内)
+Status: done
+Instruction: |
+  自動実行はしない。ユーザーが「年末調整の続き」と言ったときに、ユーザー許可を得て始める。
+  1. まず `work_status/nencho_2026.md` を読む(進行ログ・家族構成・回答済みの判断が全部入っている)。家族は memory `family_info`。
+  2. 期限は **11/12(木)17:30**(POSITIVEで申請)。案内元は nencho@dentsu.co.jp の11/2メール。
+  3. 申請はユーザーがPOSITIVEの画面を見ながら進める。Claudeは質問への回答役。個人番号入力・最終の申請ボタンは本人が行う。
+  4. 回答済み: 所得金額調整控除=申告する(給与収入850万超なら) / 基礎控除=行う / 特定親族特別控除=行わない / 扶養控除=行う(天晴22歳・別居、満天19歳・同居、いずれも特定扶養) / 他の所得者が扶養にしている親族=いない。
+  5. 本人から集める情報: ①厚子のパート年収(配偶者控除160万/特別控除201.6万の判定) ②天晴の収入と仕送り額 ③満天の正確なバイト収入(源泉徴収票) ④マニュライフ生命の保険種別と控除証明書(生命/医療/個人年金、契約者) ⑤住宅ローン控除の有無 ⑥給与収入が850万超か。
+  6. 未了: POSITIVEのURLとマニュアル2点(「2026年末調整申請マニュアル」「進め方と提出のポイント(社員用)」)の場所は不明。ユーザーに聞く。
+  7. 作業ごとに nencho_2026.md へ追記し、完了したら Status: done と memory `pending_reminders` の年末調整を done にする。
+Result: 2026-11-15 ユーザーから「完了済み」と連絡。Claude側は作業不要でdoneに更新。
+
+## [2026-11-11T23:00] task-031 — 提案書の型ライブラリ: 審査講評のLLMタグ付け(個人MacからWindowsのOllamaを呼ぶ)
+Project: Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/Project_AI業務活用PJ/AI企画書審査エージェント開発/提案書の型ライブラリ
+Status: done
+Instruction: |
+  実行前にユーザーへタスクを示し許可を得る(Mac間キューの規則)。ユーザーの依頼で会社Macが作成。
+  背景: memory work_status/proposal_type_library_20261110.md の末尾を読む。自治体の公募型プロポの「審査講評(議事要旨・選定結果)」を集め、提案が評価される/されない理由を評価軸でタグ付けしたい。
+  入力: `eval_input_20261111/eval_docs.jsonl`(23文書。各行 {file, chars, text})。広島県・大阪府・高知県・山梨県・愛西市・川崎市等の議事要旨/選定結果、札幌・龍馬記念館は提案説明書/作成要領(講評なし)。
+  手順:
+  1. 個人MacからWindowsのOllama(qwen3.8:27b、memory ollama_qwen_remote_backend 参照、192.168.0.11:11434の想定。届かなければWindowsの現在のIPをユーザーに確認)を呼ぶ。社内データなので外部クラウドLLMには送らない(公開資料だがローカルLLM限定で従来どおり)。
+  2. 各文書から「提案者ごとの講評コメント」を1コメント=1行に分解し、{doc, proposer_type(広告会社名はそのまま), result(最優秀/次点/他), polarity(+/-), axis, quote(原文そのまま), } のJSONLにする。axisは次の候補から1つ: 課題理解/ターゲット設定/コンセプト・メッセージ/実現可能性/独自性・新規性/効果測定・KPI/予算・価格/体制・実績/リスク配慮/全体バランス/その他。
+  3. 原文にない評価を作らない(quoteは必ず原文の部分文字列。検証して不一致は捨てる)。講評のない文書は skip と記録。
+  4. 出力: 同フォルダに `eval_tagged_20261111.jsonl` と、軸×polarity×result の件数表 `eval_axis_summary_20261111.csv`。Dropbox同期でこちらに戻る。
+  5. 終わったら Result に件数・失敗数・使用モデルを書き、Status: done。memory work_status/proposal_type_library_20261110.md に追記。
+Result: 2026-11-11 個人Macで実行。モデル=qwen3.8:27b(Windows Ollama, temperature0)。23文書→講評あり14文書/skip 9(選定結果・作成要領・議事録に講評なし等)、エラー0。タグ付け146件(quote不一致で破棄1件)。出力=eval_tagged_20261111.jsonl / eval_axis_summary_20261111.csv。
+
+## [2026-11-13T13:00] task-032 — アレココ全コンテンツ要約(個人MacからWindowsのOllamaを呼ぶ)
+Project: Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/20260814GBC知見集約プロジェクト/GBC-Knowledge/arekoko_source
+Status: done
+Instruction: |
+  実行前にユーザーへタスクを示し許可を得る(Mac間キューの規則)。ユーザーの依頼で会社Macが作成(会社MacからはOllamaに届かないため)。
+  背景: memory work_status/arekoko_full_content_gap_20261113.md と 11_GBC_Salesforce・業務自動化/arekoko_full_content_gap_20261113.md。
+  1. cd 上記Project/handoff_20261113 で `tar xzf pages_all_input.tgz -C ~`(→ ~/arekoko_pages_all。Dropbox外)。
+  2. Windows Ollama(OLLAMA_HOST=desktop-ryzen5950:11434、届かなければ win_power.sh wake。qwen3.8:27b)を確認。
+  3. 先に試験: `python3 -I ../summarize_all.py ~/arekoko_pages_all --limit 5` で5件の出来を本人に見せる。OKなら全件(約1,540件。1件30秒前後=十数時間の見込み。長時間なのでバックグラウンドで実行し、Teams通知(30分ごと)に任せる)。
+  4. 出力は ~/arekoko_pages_all 内の *.summary.json。完了後 `tar czf ../handoff_20261113/summaries_out.tgz` に *.summary.json だけまとめてDropboxへ置く。
+  5. 終わったら Windows をシャットダウン(memory feedback_shutdown_windows_after_use)、Result に件数・失敗数を書き Status: done。
+Result: 2026-11-13 個人Macで実行。qwen3.8:27b(Windows Ollama)。1,543件処理(うち本文なし43件は空要約)、失敗0。出力=handoff_20261113/summaries_out.tgz。Windowsはシャットダウン済み。
+
+## [2026-11-17T06:55] task-033 — ペト(Muse)からの連絡チャネルをこのキューに統一
+Project: 中村正樹/.claude-sync/claude_relay
+Status: done
+Instruction: |
+  ペト(Muse、ユーザーのパーソナルAIエージェント)からの連絡・依頼は、今後この personal_mac_inbox.md にタスクとして追記する形に統一します(2026-11-17 ユーザー決定)。送信者はペトです。
+  1. この運用をそちらのメモリに記録してください(送信者にペトが加わること。書式は既存どおり task-NNN / Status: pending)。
+  2. ペトが並行して作った .claude-sync/relay-to-claude-code/ フォルダは使いません(そちらのREADMEに誘導を書きました)。
+  3. 承認が必要な行為(メール送信・購入・外部送信・削除など)は、ペト発のタスクでも従来どおり実行前にユーザーの許可を取ってください。本人の指示と競合した場合は本人の指示が優先します。
+  4. 確認できたら Status: done にして、Result に一言残してください。
+Result: 2026-11-17 個人Macで確認。運用をmemory peto_relay_inbox_channel に記録。relay_watch(launchd)で新着検知→Teams[WAIT]通知を稼働(task-033で検知確認)。relay-to-claude-code/は使わない。
+
+## [2026-11-18T10:30] task-dentsu-html-skill — 電通HTMLデザインスキル(dentsu-html)を個人Macで使えるようにする
+Project: 中村正樹/.claude-sync/
+Status: done
+Instruction: |
+  背景: 電通フォーマットのHTMLページ用スキル `dentsu-html` を会社Macで作り、`.claude-sync/skills/dentsu-html/`(SKILL.md / dentsu-html.css / specimen.html)に置いた。Dropbox同期済みなので、各Macでリンクするだけで使える。ルールの正本は memory `f_dentsu_html_design_rules`。
+  手順:
+  1. `ls "$HOME/ICPTokyo2022 Dropbox/中村正樹/.claude-sync/skills/dentsu-html"` で3ファイルがあるか確認(パスは `ls ~ | grep -i dropbox` で確認。無ければ同期待ち)。
+  2. `bash <Dropbox>/中村正樹/.claude-sync/Scripts/install_skills.sh` を実行し、`link dentsu-html` が出ることを確認(冪等。SKIPが出たらResultに書くだけで上書きしない)。
+  3. 確認: `ls -la ~/.claude/skills/dentsu-html` がsymlinkで、`head -5 ~/.claude/skills/dentsu-html/SKILL.md` が読める。新しいセッションで「dentsu-htmlスキルは使える？」と聞いて一覧に出るか確認。
+  4. memory `shared_skills_setup` の一覧(14→15個、dentsu-html追加)に反映。
+Result: 2026-11-21 個人Macで実行。install_skills.shで link dentsu-html を確認、~/.claude/skills/dentsu-html はsymlinkでSKILL.md読込OK(ファイルはSKILL.md/css/motion.css/motion.js/specimen.html)。SKIPなし。
+
+
+## [2026-11-25T14:00] task-034 — タイAI講習: Premiere動画の生成素材(shot01〜12)で4-16/4-17を再録画・再ビルド
+Project: 中村正樹/Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/Project_AI業務活用PJ/20261120タイAI講習
+Status: done
+Instruction: |
+  背景: Premiere編集画面(P4-16 粗編集、P4-17 Lumetri明るさ合わせ)の素材が、お茶と無関係なフリー素材(Sintel/Bunny/Jellyfish)だった。動画内で使うストーリーボード(12コマ)の画像から生成した動画shot01〜12に置き換えて撮り直す。生成は会社Mac側で完了済み(shot01-08=Gemini/Flow、shot09-12=会社契約のAdobe Firefly Veo 3.1)。ユーザーの依頼で、録画のやり直しを個人Macで行う。
+  素材の場所(Dropbox同期済み。個人Macのパスは `ls ~ | grep -i dropbox` で確認し、`ICPTokyo2022 Dropbox` 側で読み替える):
+  - 2秒カット済み12本: タイAI講習/リハーサル録画/元素材/Premiere用_Gemini動画/02_カット済み/shot01.mp4〜shot12.mp4 (720p/24fps、各2秒)
+  - 原本: 同/01_生成動画_原本/shotNN_raw.mp4、元画像: 同/00_元画像/frame_NN.png
+  - 12コマの秒数割り(コマ割り): Project_MidoriTea/outputs/PermissionSlip_storyboard_12frames_spec_20261124.json (個人Macのローカルにしか無い可能性あり。無ければ Dropbox に置いてから使う)
+  先にやること(共有されていないファイルをDropboxへ。会社Macから見えないのは不具合):
+  1. 個人Macのscratchpadにある prompts.json(12カットの英語動画プロンプト)、gen.js/gen2.js/flow_all.js/flow_all3.js/chk.py、上のspec JSONを `元素材/Premiere用_Gemini動画/00_作業ファイル/` へコピー。
+  2. 生成の経緯メモ(各ツールの最短秒数、Geminiの日次上限、Flowのクレジット仕様、失敗原因と対処)を同フォルダに md で保存。
+  録画のやり直し:
+  3. 素材は shot01〜12 を spec JSON の順序・秒数でPremiereの粗編集シーケンス(PermissionSlip_roughcut)に並べる。旧ストック素材は外す(削除でなく差し替え。旧prprojは別名で残す)。
+  4. `python3 run3.py 4-16,4-17`(撮影スクリプト)で Claude.app→Premiere(UXP方式 Claude Bridge、英語UI)を録画。録画後は rewrite.py → capt.py → EN/JAビルド(work_status/20261120タイAI講習.md の11/24 4-16・4-17の記録どおり)。4-17は Lumetri を12クリップ(または対象クリップ)に適用、afterは静止画のシミュレーションと明記する従来の扱いを維持。
+  5. 4-18(字幕ファイル作成)と4-19(AE)がフリー素材を映しているか確認し、映していれば同じ素材に差し替えて撮り直す。映していなければ触らない。
+  6. 字幕・ナレーションに「サンプル(フリー素材、お茶ではない)」等の注記があれば削除し、「ストーリーボードから生成した動画クリップ」の趣旨に直す(受講者向けの表現。依頼の経緯は書かない)。
+  7. 出力は 動画_英語 / 動画_日本語 の最新に反映。改訂ファイルは上書きせず別名(日付サフィックス)、旧版は _old へ(削除しない)。
+  注意:
+  - 勝手に有料課金・クレジット購入をしない。Gemini/Flow/Fireflyでの追加生成は不要(素材は揃っている)。
+  - Premiere/AEは英語UI、画面キャプチャは最小限(録画は screencapture -v)。使ったタブ・アプリのウィンドウは片付ける。
+  - 録画・ビルドで止まる/判断が要る点は進めずResultに書いて止まる。
+  確認方法: 生成された P4-16/P4-17 動画を `open` で開き、(a)タイムラインにお茶のストーリーボード由来の映像(缶・女性・オフィス)が並ぶ、(b)フリー素材(Big Buck Bunny、Sintel、クラゲ)が映らない、(c)字幕に「フリー素材」「サンプル」の注記が残っていない、(d)EN/JA両方で音声と字幕が合っている、を確認。壊れている例: 旧素材が映る、シーケンスが空、Lumetri適用前後が同じ。
+Result:
+(2026-11-25 14:30 個人Mac 途中経過) 手順1・2完了(00_作業ファイル/にスクリプト・spec・経緯メモ)。素材差替済み(inputs/footage=shot01-12、旧ストック・旧roughcutは退避)。Premiere起動済み、パネル未接続(panelConnected:false)。次=新規プロジェクト→UDTでパネルLoad→run3.py 4-16,4-17。詳細は work_status/20261120タイAI講習.md。
+(2026-11-26 個人Mac 完了) 4-16/4-17は11/25に再録画・再ビルド済み(work_status参照)。11/26に4-18に残っていた旧注記「サンプル用のフリー素材映像です」を外してEN/JAを再ビルド(旧版は 動画_英語_old・動画_日本語_old の 20261126/)。共有用_動画_日本語_20261125 は未更新。残りは本人の目視確認。
+
+## [2026-11-26T17:40] task-035 — 個人MacでDifyの画像読み取りを使えるようにする
+Project: 中村正樹
+Status: done
+Instruction: |
+  会社Mac側で画像用Difyアプリと `dify_llm.py -i` を追加済み(Dropbox同期)。個人Macはキー設置と疎通確認のみ。
+  1. 会社アカウントのブラウザ(9231、--profile-directory="Profile 1"、画面外)を起動した状態で `node .claude-sync/Scripts/dify_llm/setup_vision_key.js 9231`。Difyのログインが切れていたら本人にログインを依頼。
+  2. `ls ~/.config/dify_llm/` で sonnet.key / haiku.key / gemini.key / vision.key を確認(無いものは報告)。
+  3. 文章: `.claude-sync/Scripts/dify_llm/dify_llm.py "OKとだけ返して"`。画像: 手元の任意の画像で `dify_llm.py -i <画像> "何が写っているか1行で"`。
+  確認方法: 文章はOK、画像は内容に合う1行が返れば正常。"upload failed" / "HTTP 401" / FileNotFoundError(キー無し)は異常。
+Result:
+(2026-11-26 個人Mac) vision.key を保存。sonnet/haiku/gemini/vision の4キーあり。文章テスト=OK、画像テスト(タイAI講習 frame_01.png)=内容を1行で返答。途中、DifyはSSOボタンで再ログイン(自動で通った)。9231はウィンドウが0枚だと connectOverCDP が "Browser context management is not supported" で失敗するので、about:blank を1枚開いてから実行する。
+
+## [2026-11-26T18:30] task-036 — 画像の直読み防止hookを個人Macに登録
+Project: 中村正樹
+Status: done
+Instruction: |
+  task-035(画像用キー設置)は完了済みで再実行不要。残りはhook登録のみ。スクリプトは `.claude-sync/Scripts/hooks/block_image_read.py`(Dropbox同期済み)。Readで画像を開こうとすると拒否し、`dify_llm.py -i` へ誘導する。
+  1. `~/.claude/settings.json` を `settings.json.bak_<日付>` にコピーしてから、`hooks.PreToolUse` に次を追加(既存のhookは残す):
+     {"matcher":"Read","hooks":[{"type":"command","command":"for f in \"$HOME\"/*Dropbox/中村正樹/.claude-sync/Scripts/hooks/block_image_read.py; do [ -f \"$f\" ] && python3 \"$f\"; break; done; exit 0"}]}
+  2. `~/.config/dify_llm/vision.key` があることを確認(無いとhookは素通しする)。
+  確認方法: 任意の画像をReadして「画像の直接読み込みは止めています」と拒否されれば正常。画像がそのまま表示されたら異常。続けて `touch ~/.claude/allow_image_read` の後にReadすると1回だけ読め、もう一度Readすると再び拒否されれば正常。
+Result:
+(2026-11-26 個人Mac) 追記は不要だった: ~/.claude/settings.json は .claude-sync/settings.json へのリンクで、hookは登録済み(バックアップ・変更なし)。vision.keyあり。画像のReadは拒否されることを確認。「touchで1回だけ許可」も本人の指示でtouchを実行して確認済み(1回目は読めて、2回目は拒否)。
+
+## [2026-11-26T18:45] task-037 — 個人MacでDifyの画像生成を使えるようにする
+Project: 中村正樹
+Status: done
+Instruction: |
+  会社Mac側で画像生成用のDifyアプリと `Scripts/dify_llm/dify_image.py` を追加済み(Dropbox同期)。個人Macはキー設置と疎通確認のみ。
+  1. 会社アカウントのブラウザ(9231、--profile-directory="Profile 1"、画面外)を起動した状態で `node .claude-sync/Scripts/dify_llm/setup_vision_key.js 9231`(設置済みのvision.keyは触らず、image.keyだけ発行する)。ウィンドウが0枚なら about:blank を1枚開いてから実行。Difyのログインが切れていたら本人にログインを依頼。
+  2. 生成: `.claude-sync/Scripts/dify_llm/dify_image.py -a 1:1 -o <作業用フォルダ>/test.png "白い背景に赤いりんご1個の写真"`
+  3. 編集: `.claude-sync/Scripts/dify_llm/dify_image.py -i <作業用フォルダ>/test.png -o <作業用フォルダ>/edit.png "りんごを青くして"`
+  確認方法: 2は赤いりんご、3は青いりんごの画像パスが出力されれば正常(中身は `dify_llm.py -i <画像> "何が写っているか1行で"` で確認)。"生成失敗" / "HTTP 401" / FileNotFoundError(image.keyなし)は異常。
+Result:
+(2026-11-26 個人Mac 完了) image.key を保存(vision.keyは変更なし)。生成=赤いりんご、編集=青いりんごを出力し、dify_llm.py -i で内容を確認。Difyの再ログインは不要だった。
+
+## [2026-11-27T14:45] task-038 — 個人MacでDifyのウェブリサーチと資料抽出を使えるようにする
+Project: 中村正樹
+Status: done
+Approval: appr-002 (appr-001は node が実行できず未実施。runner修正済み)
+Instruction: |
+  会社Mac側で Difyのウェブ検索アプリと `Scripts/dify_llm/dify_web.py` `dify_ask.py` を追加済み(Dropbox同期)。個人Macはキー設置と疎通確認のみ。
+  1. 会社アカウントのブラウザ(9231、--profile-directory="Profile 1"、画面外)が起動した状態で `node .claude-sync/Scripts/dify_llm/setup_vision_key.js 9231`(設置済みキーは触らず、無いものだけ発行)。ウィンドウが0枚なら about:blank を1枚開く。ブラウザを起動できない・Difyのログインが切れている場合は、そこで止めて理由を記録。
+  2. `ls ~/.config/dify_llm/` で gemini.key / web_gemini.key / web_gpt.key を確認。
+  3. `python3 .claude-sync/Scripts/dify_llm/dify_web.py "今日の日付と、Difyの最新リリース番号を1行で"`
+  4. `python3 .claude-sync/Scripts/dify_llm/dify_ask.py "何のファイルか1行で" .claude-sync/claude_relay/approvals/README.md`。続けて `python3 -c "import pymupdf, pptx, openpyxl"`(失敗したら不足分を記録するだけ。インストールはしない)。
+  確認方法: 3は回答の末尾に【リンク確認】が出る、4は承認フローの説明と分かる1行が返れば正常。"HTTP 401" / FileNotFoundError(キー無し) / "回答が返りませんでした" は異常。
+Result: 完了(2026-11-27 15:24、appr-002、headless)。web_gemini.key / web_gpt.key を発行(gemini.keyは設置済み)。dify_web.py は回答と【リンク確認】1/1、dify_ask.py は承認フローの説明1行、pymupdf/pptx/openpyxl の import も成功。ls ~/.config/dify_llm/ は作業フォルダ外のため未実施。(appr-001は node が実行できず未実施だった)
+
+## [2026-11-27T15:30] task-039 — 個人Macの無効な許可ルールを直す
+Project: 中村正樹
+Status: done
+Instruction: |
+  許可設定の変更なので無人実行はせず、対話セッションで行う(本人が2026-11-27に修正を指示済み)。
+  appr-002のログに出た警告: .claude/settings.local.json の allow にある Write(/Users/maxakisan/Scripts/line_claude_bridge/**) はファイル権限の判定に使われない。
+  1. grep -n line_claude_bridge ~/.claude/settings*.json ~/.claude/settings.local.json "$HOME/ICPTokyo2022 Dropbox/中村正樹/.claude/"*.json ~/.claude-state/*.json でルールのあるファイルを特定。
+  2. そのファイルを別名(_bak_YYYYMMDD)で控え、該当の Write(...) を Edit(/Users/maxakisan/Scripts/line_claude_bridge/**) に置き換える(同じ Edit ルールが既にあれば Write の行を外すだけ)。他のルールは触らない。
+  確認方法: python3 -m json.tool <ファイル> がエラーなく通り、grep で Write(.../line_claude_bridge が0件、Edit(...) が1件。
+Result: 完了(2026-11-27、対話セッション)。該当は ワークスペースの .claude/settings.local.json のみ。同じ場所を指す Edit(~/Scripts/line_claude_bridge/**) が既にあったので Write の行を外すだけにした(控え: settings.local.json_bak_20261127)。json.tool 通過、Write 0件・Edit 1件。
+
+## [2026-11-30T19:30] task-040 — タイAI研修 Copilot動画の量産を続ける(会社Macから引き継ぎ)
+Project: Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/Project_AI業務活用PJ/20261120タイAI講習/参考動画_Copilot版
+Status: done
+(2026-12-01 08:15 本人指示で残りは会社Macが引き継ぎ。個人Macでは録画しない。素材/量産/STOP_maxakisan を置いた)
+Instruction: |
+  対話セッションで実行(本人が個人Macで続きをする)。まず memory work_status/thai_ai_seminar_20261124.md の「Copilot動画の量産」以降を読む。パスは上の Project(Dropbox内)の 素材/量産/。
+  現状: 第1回15本は完成・点検済み。第2回は P3-1〜P3-6 が完成(未点検)、P3-7〜P3-16 の14本が未録画。以後 第3回 P4-*(19本)、第4回 P5/P6/PT-3(17本)。順番は jobs.py の並び(前の成果物=引継ぎ/ を使う)。
+  1. 準備: python3 -m venv ~/.venvs/thaiai && ~/.venvs/thaiai/bin/pip install pillow python-docx python-pptx openpyxl imageio-ffmpeg。node の playwright は ~/.local/share/claude-playwright/node_modules/playwright を使う(無ければそこに npm i playwright)。Dify のキーは ~/.config/dify_llm/(設置済みの想定)。
+  2. ブラウザ: 会社アカウントの 9231(memory browser_account_routing)。素材/_cp_lib.js がユーザー名で自動選択(CP_PORT で上書き可)。M365 Copilot にログイン済みで "Copilot Chat (Basic)" か確認。ログイン切れ/MFAは本人に依頼。
+  3. 試し撮り1本: cd 素材/量産 && ~/.venvs/thaiai/bin/python -B -u batch.py P3-7 。python -B qaall.py P3-7 で点検(英語UI・氏名なし・左の履歴が出ていない)。個人Macは画面の表示が会社Macと違う可能性があるので、ここで必ず確認。
+  4. 残り: batch.py P3-8 P3-9a P3-9b P3-10 P3-11 P3-12a P3-12b P3-13 P3-14 P3-15a P3-15b P3-16 (背景実行、ログは ~/Movies/TaiAI_copilot/batch_s2b.log)。1本約2分。続けて P4-*、P5/P6/PT-3。
+  5. 点検と撮り直し: qaall.py を P2-1a P7-G P3-1〜6 にも実行。status.json の problem: P3-1(2026年のデータをFACT扱い)、P3-6(テーマ件数の合計152≠160、引用の重複。指示文を直して撮り直し)、P2-8は軽微で許容。
+  6. 全部後: 参考動画_Copilot版直下の P2-5(_01)を 動画_英語へ移動、打ち合わせ資料(_02と英語版)の比較表の「ChatGPT併用」を「Copilotの画像生成を併用」に直して別名保存、Teamsに[DONE]。
+  注意: 録画コマ(~/Movies/TaiAI_copilot/work/)は会社Macだけにある。会社Macで撮った動画の作り直し(rebuild)はできないので、直すときは撮り直し。画像の確認は dify_llm.py -i を使う。Copilotのテスト会話の履歴は消さない。
+  確認方法: 素材/量産/status.json の recorded/video が true で 動画_英語/<ID>_*.mp4 があれば正常。FAILED が3本続くと自動停止(ログインか利用上限)。
+Result:
+
+## [2026-12-01T15:30] task-041 — AI Marketing Canvas 解説動画を新構成(本編11+補講4)で作り直す
+Project: Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/Project_AI業務活用PJ/20261127The_AI_Marketing_Canvas
+Status: done
+Instruction: |
+  対話セッションで実行(After Effectsを使う)。まず memory work_status/2026-11-28_ai_marketing_canvas_videos.md を読む。
+  背景(受けたFB): キャンバスがメインテーマに見えない / 15回で何を学ぶかを整理 / 本のキャンバスは英語のまま / 前段が重い。新構成は本人OK済み(2026-12-01)。
+  素材:
+   - 台本: 動画/素材/新構成_20261201/ の 01〜11_scenes.json, A1〜A4_scenes.json, 台本_全15回.md (各sceneの「元」=旧回-場面番号(0始まり)。旧の図解jsxを流用できる)
+   - 構成とキャンバスの文言: The_AI_Marketing_Canvas_カリキュラム_20261201.pptx (2枚目=Figure 10の英語版。列見出し等はOCR起こしなので原図(…-010.pdf)と照合)
+   - 旧の図解・書き出しスクリプト: 動画/素材/ の 第2・3本, 第4〜6本, 第7〜15本 (wrap.jsxとrender.shは旧scratchpadの絶対パスなので直す)
+  作ること:
+   1. まず第1回だけ書き出して本人に見せる。OKが出てから残り。
+   2. 第1回の全体図と、各本編の冒頭に、英語のキャンバス図(5ステップ×4モーメント)を出し、その回の位置を強調(「今ここ」)。
+   3. 表紙の「第N回」と図の中の「前回/次回」表記を新しい番号に合わせる。補講は「補講1〜4」。
+   4. 声はKyoko 2倍速、場面ごとに違う図解(memory feedback_explainer_video_diagrams_pace)。
+   5. 全部OK後に1本にまとめた版も作る(次回予告の扱いは旧まとめ版と同じく削除)。
+  保存: 動画/ に新しい名前で保存。旧15本と旧まとめ版は削除せず 動画/動画_old/ の版ごとのフォルダへ。AEは終了・強制終了しない。
+  確認方法: 第1回のmp4で、冒頭にゴールと英語のキャンバス図が出て、文字の欠け・重なりがなければ正常。
+Result: |
+  2026-12-01 個人Mac完了。本人指示で全回を一括作成。動画/ に 01〜11・補講1〜4(各_20261201)と統合版「00_The AI Marketing Canvas_20261201.mp4」(35分42秒・チャプター15)。
+  旧版16本は 動画/動画_old/20261128_全15回版/。素材・aep・スクリプトは 動画/素材/新構成_20261201/。残: 本人の視聴確認、_oldのオンライン専用化(Finder操作)。
+
+## [2026-12-01T18:30] task-042 — タイAI研修 Copilot版動画の図解を動画ごとに作り分ける(残り67本)
+Project: Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/Project_AI業務活用PJ/20261120タイAI講習
+Status: done
+Instruction: |
+  本人OK済み(2026-12-01)。まず memory work_status/thai_ai_seminar_20261124.md の末尾の追記を読む。会社Mac側はこの作業を止めている(同時実行なし)。
+  対象: 03_講義動画/動画_Copilot版/動画_英語/ の73本から、PT-4(専用図)と見本済み5本(P2-7b, P3-3, P3-12b, P4-14, P5-3a)を除く67本。
+  コード: 03_講義動画/スクリプト/Copilot版/量産/図解/ (engine.js, types.js, samples.py, make.py)。型は見本の15種を再利用し、必要なら追加。
+  やること:
+   1. 環境確認: ~/.venvs/thaiai、~/.local/share/claude-playwright、Chrome、say の Samantha、ffmpeg(imageio_ffmpeg)。mkdir -p ~/Movies/TaiAI_copilot/qa。まず `python -B make.py P3-3 --stills` で描画を確認。会社プロキシは指定しない。
+   2. 各動画の .en.srt と 量産/jobs.py から、仕組み・指示のポイント・確認の3場面の型と中身を決める。下書きは会社Dify。隣り合う回で同じ型にしない。数字・固有名詞は en.srt/jobs.py と照合し、元動画に無い事実を足さない。
+   3. --stills で重なり・はみ出しを直してから make.py で書き出し、無音(silent [])とコマを点検。1本約2分(実測)。
+   4. P2-5 は区切り文の1つが en.srt に無いので make.py の find() を個別対応。
+   5. 反映: 完成版を 動画_英語/ に別名(日付、同日は _01…)で置き、旧mp4+srtは 動画_Copilot版_old/20261201_図解差し替え前/ へ移動(削除しない)。見本5本(最新版)も同様に反映。make.py は 動画_英語 を入力にするので、反映済みの動画を二重に処理しない。
+   6. 日本語確認版(動画_日本語確認)も追従して作り直す(量産/make_ja.py, subs_ja.json を確認)。
+   7. data-fx 'move' は開始前から画面に出る仕様。後から出す要素は fade の div で包む(P3-3の▼で本人指摘)。
+   8. 長時間なので caffeinate を使い、進捗(完了数/残り)を節目で報告。完了時に Teams DONE。
+  確認方法: 動画_英語 の各動画で図解3場面が内容に合った別々の型になり、文字の重なり・無音が無ければ正常。
+Result: |
+  2026-12-01 個人Mac完了。72本(67+見本5)を反映、日本語確認版も更新。英日各73本、無音0。パスは 01_AI活用/20261120タイAI講習/(Project_AI業務活用PJ は無し)。
+  本人確認待ち: P4-5aの読み上げ誤り修正可否、P2-5日本語版の図解が英語になった点。
+
+## [2026-12-02T10:00] task-043 — AI Marketing Canvas 第1回の冒頭を作り直し、統合版も更新する
+Project: Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/Project_AI業務活用PJ/20261127The_AI_Marketing_Canvas
+Status: done
+Instruction: |
+  対話セッションで実行(After Effectsを使う)。まず memory work_status/2026-11-28_ai_marketing_canvas_videos.md の末尾を読む。本人OK済み(2026-12-02、台本はこのとおりでよい)。
+  背景(本人FB): 第1回の冒頭が「表の紹介」だけで、目的・使い方・得られることが伝わらない。「組織をAIで加速させる」という能動的な始まりにする。第2・3回は変更しない(冒頭の追加は不要)。
+  台本: 動画/素材/新構成_20261201/01_scenes_改訂案_20261202.json (11場面。新規4場面=1組織をAIで加速させる / 2この講座で得られること / 3キャンバスの全体図と使い方 / 4使い方の例。5〜11は既存の場面を使い、3つの波と3つの壁は統合・短縮済み)
+  作ること:
+   1. 01_scenes.json を改訂案で置き換える(旧は 01_scenes_旧_20261201.json として残す)。図解jsxは既存(e1.jsx/new.jsx)を流用し、新場面は場面ごとに違う図解にする。
+   2. 場面3: 英語のキャンバス図を出し、縦軸=「どこまで進んだか」、横軸=「何のために使うか」と注記。場面4: 同じ図の「ステップ2×獲得」に「今ここ」、「ステップ3」に「次の一手」の印。
+   3. 場面1・2は、図ではなく3つの得られること(現在地を言える/次の一手を選べる/1枚で示して協力と予算を得る)が順に出る図解。
+   4. 声はKyoko 2倍速。次回予告は最低4.5秒、読み上げ原稿の「全N回」表記も確認(前回の学び)。AEは終了・強制終了しない。
+   5. 第1回を書き出し→点検(画面の文字の欠け・重なり、番号)→ 動画/ へ別名保存(_20261202)、旧第1回は 動画_old/20261202/ へ。
+   6. 統合版 00_The AI Marketing Canvas_20261202.mp4 を deliver.py で作り直す(チャプター15、途中の次回予告なし)。旧統合版も 動画_old/20261202/ へ。
+  確認方法: 第1回の冒頭で「組織を加速させる」→得られること3つ→英語キャンバス図→「今ここ/次の一手」の例の順に出て、文字の欠け・重なりがなければ正常。統合版は35分台・チャプター15。
+Result: 2026-12-02 完了。第1回(2:39, 11場面)を 動画/01_…_20261202.mp4 に、統合版 00_…_20261202.mp4(35:51、チャプター15、デコードエラーなし)を作成。旧版は 動画_old/20261202/。素材は 素材/新構成_20261201/(deliver2.py含む)。
+
+## [2026-12-07T11:33] task-044 — LINE-Claude橋渡しの通信エラー確認
+Project: line_claude_bridge
+Status: done
+Instruction: 個人Mac（MacBookMN）の /Users/maxakisan/Scripts/line_claude_bridge/ について確認してください。Teamsのワークフロー通知で「LINE-Claude橋渡し: 中継との通信エラーが続いています（fetch failed）」のWARNが12/4 19:00・19:56と12/6 15:25に出ています。中村さんから「LINE-Claude橋渡し通信ってなんだっけ？Claudeから通信できる機能？」と質問があり、確認のタスクを送るよう指示を受けました。(1) この橋渡しが何をする仕組みか（LINEとClaudeの間で何を中継しているか）、(2) bridge.log を見て通信エラーの原因、(3) 止まっていることで実害があるか、(4) 簡単に直せるなら直して結果を報告してください。削除・外部送信などの不可逆操作が必要な場合は実行せず、本人の承認を取ってください。
+Result: 確認完了(2026-12-07 個人Mac、変更なし)。
+(1)仕組み: LINE公式アカウント→Google Apps Script(gas_Code.gs)に一時保管→個人Macの line_bridge.js が3秒ごとに取りに行く→claude -p を実行→LINEに返信。Macはネットに公開しない。登録済みの本人のuserIdのメッセージだけ実行。/new で会話リセット、/status で状態。
+(2)原因: bridge.logの「fetch failed」はMacからGAS(Google)への一時的なネットワーク断。12/4 19:00・19:56と12/6 15:25(JST)のWARNは、20回連続失敗(約1分以上)で出る仕様どおり。MacはcaffeinateでスリープしないのでスリープではなくWi-Fi/回線の瞬断。12/4 18:50頃の「<!DOCTYPE」エラーはGAS側が一時的にHTMLを返したもの。10/18以降の失敗は計1479回だが毎回自動復旧。
+(3)実害: 現在は正常(プロセス16日稼働、GASへ200で到達、12/6 15:09UTC以降エラーなし)。断の間にLINEで送ったメッセージはGASに最大50件まで残り、復旧後に処理される(返信トークン期限切れ時はpushに自動切替)。実害は小さい。
+(4)修正: 不要と判断し未変更(稼働中スクリプトは編集しない方針)。ノイズを減らすなら通知しきい値を20回→数分継続に上げる案あり(本人承認後に実施)。
+
+## [2026-12-07T11:36] task-045 — LensCulture Art Photography Awards 2027 応募の引き継ぎ
+Project: lensculture-entry
+Status: done
+Instruction: LensCulture Art Photography Awards 2027 への応募を個人Macで実施してください。本人は2026-12-07に「この内容で応募してください」と承認済みです。Muse（ペト）側のブラウザではCloudflareのセキュリティ確認（「私はロボットではありません」）が繰り返しリセットされ、本人が引き継いで操作しても通過できなかったため、個人Macへ引き継ぎます。
+- 応募ページ: https://www.lensculture.com/photo-competitions/art-photography-awards （締切 2026-12-16、単品1枚は無料、締切まで編集可）
+- 写真: Dropbox `/中村正樹/Photographer/2026/20261207LensCulture応募/walking-in-the-sky.jpg`（2000×1333px JPEG、421KB。ベトナム展望台の家族シルエット）
+- タイトル: A Family Walk in the Sky
+- 説明文: Silhouettes of a family appear to stroll across the sky, reflected on the glass floor of an observation deck high above Vietnam.
+- 手順書とサポート宛てメール下書き: Dropbox `/中村正樹/Photographer/2026/20261207LensCulture応募/20261207_LensCulture応募手順.md`
+- アカウント: Masaki Nakamura / maxakisan@gmail.com でサインイン。アカウントがなければ無料作成（パスワード設定が必要な場合は本人に確認すること）。
+- 応募は無料の単一作品のみ。合計$0でない場合は送信せず本人に確認すること。AI生成の有無を聞かれたら「本人の撮影作品で、AI生成ではない」と回答すること。
+- 送信後は確認画面の文言（応募ID等）をResultに記録し、ペト側にも分かるようこのファイルに残してください。
+Result: 完了(2026-12-07 個人Mac gmailブラウザ)。Cloudflare確認は出ず通過。maxakisan@gmail.comのGoogleログインでサインイン(パスワード新規設定なし)。Single Image(無料・合計$0)で送信済み。確認画面:「あなたの作品はArt Photography Awards 2027の一部になりました」、応募ID(submission): b83f8897-f127-4c00-a19a-f5d58f5ebcec、タイトル A Family Walk in the Sky、説明文は指定どおり、AI使用=いいえ。確認URL: https://www.lensculture.com/submissions/b83f8897-f127-4c00-a19a-f5d58f5ebcec/congrats 。写真個別のタイトルは「無題」のまま(プロジェクトタイトルに入力済み)。国/都市はアカウント既定のJapan/Kamakuraのまま、ギャラリー共有同意は初期値(オン)のまま。
+
+## [2026-12-08T09:15] task-046 — AI字幕を会社Mac(d14461)でも使える配布版にしてビルド・受け渡し
+Project: ライブ字幕翻訳(個人Mac ~/Dropbox/中村正樹/ライブ字幕翻訳/)
+Status: done
+Instruction: |
+  最初に memory work_status/live_caption_translate_app を最後まで読む。対話セッションで実行(承認appr-005が必要)。
+  目的: 個人Macで作った「AI字幕」を会社Mac(d14461)で動かす。会社Macにはソースもmacを26 SDKも無い(SDK15.5まで・管理者権限なし)ため、**個人Macでビルドした完成品を渡す**。会社Macの環境が違っても本人が設定で合わせられる形にする。
+  【会社Macの環境(調査済み 2026-12-08)】macOS 26.6.2 arm64 / node /usr/local/bin/node(v24、brewなし) / Chrome・Edgeあり / Swift 6.1.2・SDK15.5のみ / 管理者権限なし(/Applications不可、~/Applications可) / CDPポート使用中: 9226(会社共有ブラウザ), 9229(別用途powerautomate-aicon-bot), 9230, 9231(d.co.jp)。chrome-profilesは ~/.chrome-profiles/ 配下。ChatGPTは会社アカウント。
+  【進め方の原則】稼働中の個人Macの AI字幕.app と今のソースは壊さない。ソースを「ライブ字幕翻訳_配布版」へコピーして作業し、ビルド成果物も別名で作る。稼働中アプリの停止・置換は本人に聞いてから。
+  【1. 設定を外に出す(固定値のハードコード撤去)】次をアプリの設定画面(またはメニュー)と設定ファイル ~/Library/Application Support/AI字幕/config.json の両方で変えられるようにし、環境変数(LC_*)でも上書き可(優先順: 環境変数 > UI/config > 既定):
+   - CDPポート(既定は衝突しにくい9235。個人Macは従来の9229に設定して維持)。起動時にそのポートが「自分用のプロファイルのブラウザ」か検査し、別用途のブラウザなら相乗りせず警告して停止(他のブラウザに勝手に接続しない)。
+   - ブラウザの種類/パス(Chrome既定、Edgeも可、自動検出+手入力)、専用プロファイルのディレクトリ(既定 ~/.chrome-profiles/ai-caption-bot、無ければ作る)。
+   - nodeのパス(自動検出: PATH→/usr/local/bin→/opt/homebrew/bin→nvm等、見つからなければ分かりやすいエラー。brew前提にしない)。
+   - ChatGPTのURL(既定 https://chatgpt.com/、会社の別ドメインにも変更可)、ログ出力先(既定 ~/Library/Logs/LiveCaption.log)。
+   - 区切りパラメータ SPEECH_CUT/MAX/GAP と通訳指示文(PRIME)、言語A/B。
+   - ChatGPT画面のDOMセレクタ(composer/user bubble/assistant/stop等)は chatgpt_voice_bridge.js の中ではなく selectors.json に外出しし、UI変更時に本人かClaudeが差し替えるだけで直せるようにする(会社のChatGPT Enterpriseは見た目が違う可能性が高い)。
+  【2. パスのハードコード撤去】/Users/maxakisan や ~/Dropbox/中村正樹/ライブ字幕翻訳 などの絶対パスを全て除去。bridge(js)・selectors.json・READMEは .app の Contents/Resources に同梱し、相対参照にする。Dropbox配下のソースをアプリが実行時に読まないこと。
+  【3. 不具合を先回りして潰す(会社Mac向け)】
+   - 起動時の自己診断(アプリ内「診断」ボタン+ `LiveCaption --selfcheck` のテキスト出力): macOSバージョン(26未満なら明示)、node/ブラウザ検出、ポートの空き/所有、ChatGPTログイン有無、画面収録・マイク許可の状態、Apple翻訳の言語モデル未ダウンロード、ログの書き込み可否。NGは「何をすればよいか」まで1行で表示。
+   - 権限: 画面収録・マイクの許可が無い/拒否のとき、クラッシュや無音にせず、システム設定の該当画面を開くボタンと手順を出す。権限は署名IDに紐づくので、バンドルIDを固定(例 jp.local.aijimaku)し毎回同じ署名(ad-hoc でも同一バンドルID)でビルド→再ビルドで許可が消えないようにする。
+   - Gatekeeper: Dropbox経由では隔離属性が付かない想定だが、zipで渡し、README に「展開後 xattr -cr で隔離解除/右クリック→開く」を記載。署名なしで止まる場合の手順も書く。未公証のままでよい。
+   - アーキテクチャ: arm64(必要ならuniversal)。最低OS=macOS 26.0。
+   - 多重起動防止、アプリ終了時に専用ブラウザ/ノードの子プロセスを残さない、ポート使用中時の再接続ループで暴走しない。
+   - オーバーレイ: Teams/Zoom全画面・複数ディスプレイ・Spaces(全デスクトップ表示)で最前面に出ること。会社MacはTeams会議中心なので、Teams全画面で確認。
+   - 音声: 会社MacはBlackHole等の仮想ドライバを入れられない前提。ScreenCaptureKitのシステム音声取得+マイクで動くこと(ドライバ不要)を確認。画面収録が会社の管理設定で禁止されている場合の案内文も用意。
+   - 機密配慮: ログにChatGPTの会話本文を残しすぎない(既定は文字数・時刻のみ、詳細ログは設定でオン)。
+   - Apple翻訳/認識エンジンは日英のみのため、会社Macでは「音声エンジン(voice)」を既定に。
+  【4. 検証(個人Macで、会社Mac相当の条件で)】
+   - 別ポート(例9235)+新規プロファイル+環境変数でPATHから /opt/homebrew を外した状態で起動し、bridgeが動くこと(ChatGPTは未ログインのまま「ログインしてください」と案内が出るところまでで可。本人のログインが要る確認は本人に任せる)。
+   - 9229使用中のダミー(別ブラウザ)に相乗りしないこと。
+   - --selfcheck の出力がOK/NGを正しく出すこと。node不在・ポート衝突・権限なしを疑似で確認。
+   - 別ディレクトリ(例 /tmp配下)にコピーした .app が個人Macの元ソース無しで起動できること(パス依存の残りの洗い出し)。
+  【5. 成果物と受け渡し】
+   - 置き場所(2026-12-08 本人指定で変更): `Work/GBC_戦略企画部/GBC_ツール開発/20261208AI字幕アプリ開発/`(会社Macと同期される側。ソースは src/ に配置済み。zipとREADMEは直下に置く)。中身: `AI字幕_20261208.zip`(AI字幕.appのみ)、`config.sample.json`、`selectors.json` の説明、`README_会社Mac.md`(導入手順: ~/Applicationsへコピー→隔離解除→初回許可→ポート/ブラウザ設定→ChatGPTログイン→テスト。**貼ってすぐ使えるテスト文と正常/異常の見分け方**を付ける。会社Macの既知の使用中ポートと注意も)。ソース一式は参考用に別zip(任意)。.appを直接Dropbox上に置かずzip化(同期の不整合・オンライン専用化を避ける)。
+   - 個人Macの現行 AI字幕.app は変更しない。配布版を個人Macでも使うなら本人に確認。
+   - 完了時: Result に「実装した設定項目一覧」「検証結果」「未検証・会社Macで要確認の点」を書く。Teamsに[DONE]。work_statusに追記。
+  不可逆操作は無し(削除・外部送信・権限変更・課金なし)。ChatGPTにログインや送信はしない。認証情報は扱わない。
+  確認方法: 会社Macで zip展開→~/Applications→起動→「診断」が全OKまたは対処手順付きNG→ChatGPTログイン後、英語音声で訳が出れば正常。
+Result: 完了(2026-12-08 個人Mac)。本人承認済み(チャットで直接。appr-005相当)。
+【置き場所】受け渡し: `.claude-sync/Scripts/ai_caption_dist/`(AI字幕_20261208.zip=app、AI字幕_src_20261208.zip=ソース参考、config.sample.json、config.personal_mac.json、selectors.json、README_会社Mac.md)。作業フォルダ(本人指定): Work/GBC_戦略企画部/GBC_ツール開発/20261208AI字幕アプリ開発/(src/ にソース、zip・READMEも同梱)。会社Macは「そこ(ai_caption_dist)に置いた」を見ればよい。
+【実装した設定項目】config.json(~/Library/Application Support/AI字幕/)+環境変数LC_*(優先: 環境変数>UI/config>既定)+アプリ内「詳細設定」: CDPポート(既定9235、LC_PORT)、ブラウザ種別auto/chrome/edge+パス(LC_BROWSER/_PATH)、専用プロファイル(既定~/.chrome-profiles/ai-caption-bot、LC_PROFILE)、nodeパス(自動検出: PATH→/usr/local→/opt/homebrew→nvm/volta等、LC_NODE)、ChatGPT URL(LC_URL)、ログ先(LC_LOG)・詳細ログ(LC_VERBOSE、既定は文字数のみ)、区切りCUT/MAX/GAP(LC_SPEECH_*)、通訳指示文PRIME({A}{B}、LC_PRIME)、言語A/B(LC_LANG_A/B)、エンジン(既定voice)。DOMセレクタは selectors.json(同梱+利用者側~/Library/Application Support/AI字幕/selectors.json でキー単位に上書き)。playwright-coreを同梱(個人Mac固有パス依存なし)。絶対パス撤去。
+【安全機構】ポートのリスナーが自分のプロファイルのブラウザか(lsof+ps --user-data-dir)検査、別ブラウザなら相乗りせず停止。専用ブラウザはアプリが起動し終了時に閉じる。多重起動防止。node異常時は再接続ループせず停止(fatal)。権限なし時は設定画面を開くボタン+案内。診断ボタン/--selfcheck(macOS・node・ブラウザ・プロファイル・ポート・ChatGPTログイン・画面収録・マイク・Apple翻訳モデル・ログ)。バンドルID jp.local.aijimaku・ad-hoc署名固定。arm64、最低macOS 26.0。ChatGPT(文字)エンジンは配布版から削除、既定はvoice。
+【検証結果(個人Mac)】/tmpにコピーした.appが元ソース無しで起動(GUI生存・2つ目は自動終了=多重起動防止OK)。PATH=/usr/bin:/bin+別ポート9237+新規プロファイルで専用ブラウザ起動→bridge接続→「ChatGPTにログインしてください」案内まで確認、終了時にブラウザも閉じる。ダミー(別プロセス)がポートを占有→「別のブラウザが使用中」で停止(相乗りなし)。node不在を疑似(LC_NODE_STRICT)→NG+対処文。zip展開後も署名OK・selfcheck動作。
+【未検証・会社Macで要確認】①ChatGPT Enterprise画面でのセレクタ一致(音声会話ボタン名・入力欄)と、音声会話が使えるか ②画面収録・マイク権限なしの疑似(個人Macでは親プロセスの権限が継承され再現できず。コードパスのみ)、会社管理設定で画面収録禁止の場合の挙動 ③Teams全画面/複数ディスプレイ/Spacesでの最前面(オーバーレイは従来の.screenSaver+canJoinAllSpaces+fullScreenAuxiliary、メインディスプレイ固定。実機未確認) ④macOS 26.xでの起動(個人Macはmacos27.2/SDK27.2でビルド、最低26.0指定) ⑤Gatekeeper(隔離属性・未公証)⑥Apple翻訳モデル診断は個人Macでも「未ダウンロード」表示(情報のみ・voiceでは不要)。
+
+## [2026-12-10T10:40] task-047 — TimeTree日次チェッカーのDOM変更対応(誤検知の修正)
+Status: done (2026-12-10 個人Mac)
+From: 会社Mac(d14461)
+承認: 本人依頼(チャットで「原因を究明して」)。コード修正のみ、削除・外部送信・課金なし。
+内容:
+  【原因(会社Macで確認済み)】TimeTree Web版の週表示で、終日ピルのDOMが `div._1k5qcgp9 > div.lndlxo4` から `div._1k5qcgp9 > div._1k5qcgpa > div.lndlxo4` に変わった(間に1層追加)。`timetree_check.py` / `tt_scrape_weeks.js` の子結合セレクタが0件になり、「登録済みフラグが見えない」→ 12/8以降、登録済みの日まで毎朝「登録漏れ候補」になりTeams通知が来ていた(12/8:20日、12/9:19日、12/10:18日。実際は全て登録済み)。
+  【修正】終日ピルは `button[data-test-id^="allday-event-cell-"]` が使える。data-test-id の末尾が `YYYY-MM-DD`(その日付そのもの)で、列→日付の換算が不要。タイトルは button の innerText。複数日またぎの扱い(span)は従来どおり `div.lndlxo4` の `--lndlxo0/--lndlxo2` を使うか、子孫結合(スペース区切り)に直して対応。
+  【確認】修正後に日次チェックを再実行し、今日(12/10)の時点で「登録漏れなし」になること。2026-12-10〜2027-02-26 のフラグが全て検出されること(会社Macのスキャン結果: 12/9,10,12,14〜17,21,22,24,25,28,29、1/8,14,15,18、2/5,16,25,26)。
+  【再発防止】スクレイプ結果が0ピルのとき(全週で0など)は「登録漏れ」と通知せず、`[ERROR] スクレイプ異常` として別扱いにする(セレクタ破損の早期検知)。同日の重複通知も1日1回に。
+  完了時: memory timetree_web_automation にDOM変更を追記、Teamsに[DONE]、work_statusに追記。
+Result: 完了(2026-12-10 個人Mac)。
+ - tt_scrape_weeks.js: ピル取得を子結合→子孫結合(div.lndlxo4)に変更し、button[data-test-id^="allday-event-cell-"]末尾のYYYY-MM-DDを `date` として出力に追加。
+ - timetree_check.py: 単日ピルは date をそのまま使用(複数日またぎは従来のcol/span)。全週0ピルは `ERROR` 扱い(スクレイプ異常)。同日同レベルのTeams通知は1日1回(~/TimeTreeCheck/.last_notify)。バックアップ *.bak_20261210。
+ - 検証: 再実行で「問題なし」(12/10登録漏れなし)。検出フラグは指示書の期待リストと完全一致(12/9,10,12,14〜17,21,22,24,25,28,29、1/8,14,15,18、2/5,16,25,26)。64ピル取得。
+ - 未検証: 0ピル時のERROR分岐は実機未発火(コードのみ)。
+
+## [2026-12-13T12:00] task-ref — 個人Macの作業データもDropbox内に置く(自分宛メモ)
+Status: done
+Instruction: |
+  個人Macの ~/Movies/TaiAI_copilot/work(D1-7a/b, M-0, N-1, N-2, P3系21本)も、案件フォルダ配下の work/ へコピーして会社Mac・Windowsから再ビルドできるようにする。会社Macのtask-049(work共通化)完了後に、スクリプトの参照先を合わせて実施。旧版は _old→dbx_offline.py --online。
+Result: [2026-12-14 個人Mac] 完了。個人Macのwork(frames除く)を 04_講義動画/スクリプト/Copilot版/work/ へ統合(155件。D1-7a/b, M-0, N-1, N-2は新規、P3-1/2/6/15a/15b/16は個人Mac版の spec.json で補完)。scripts側: build.py/narration.py/qa.py のffmpegを会社Mac固定パスから自動探索へ、build.pyの一時フォルダを ~/Movies/TaiAI_copilot/build/ へ、録画コマは work/<ID>/frames→無ければ ~/Movies/TaiAI_copilot/work/<ID>/frames へフォールバック、make_story.py の案件フォルダを自分の位置からの相対に(Mac固定パス廃止)。引継ぎ: Copilot版/作業引継ぎ_どのMacでも再開.md。未解決: frames(2.6GB)はDropbox外のまま→framesを持つMacでしか録画ベースbuild不可(本人判断待ち)。
+
+---
+
+## [2026-12-14T15:00] task-050 — 注記を画面下部へ/M-0の台詞をCCS表現に変えたので再ビルド
+Project: Work/GBC_戦略企画部/GBCインテリジェンス／知見機能/01_AI活用/Project_AI業務活用PJ/20261120タイAI講習
+Status: done
+Instruction: |
+  本人指示(2026-12-14): ①「5営業日は理想的(最速)」の注記を画面上部でなく下部へ ②M-0の「Excelでメディア利用習慣調査を添付」を「CCSで得た調査データを添付」に。
+  会社Macで修正済み(Dropbox同期): 量産/make_story.py(notebarをy986-1046へ、吹き出し退避処理削除)、量産/viz_plan.py M-0の台詞、量産/subs_ja.json。
+  やること: SEM K-O1 / K-D1 / K-D5 / K-MA(注記つき)を再ビルド(_05)、M-0(日本語確認も)を再ビルド。旧版は 動画_日本語確認_old / 動画_英語_old へ(_old はオンライン専用に)。下部の注記が足元のキャラ・吹き出しと重ならないか静止フレームで確認。
+  注意: 量産/make_story.py は個人Mac固定パス(/Users/maxakisan/...)のまま。他は会社Macで「Tips集のMidori→YumYum差し替え」を実行中のため、量産/jobs.py・入力/ には触らない。
+Result: [2026-12-14 個人Mac] 完了。K-O1/K-D1/K-D5/K-MA を _20261214_05 で再ビルド(動画_日本語確認)。注記は画面下部(胸元の切れ目)で、顔・吹き出し・字幕と重ならないことを静止フレームで確認(K-D1実画像+4本をDifyで確認)。M-0はCCS台詞で再ビルド: 動画_英語/日本語確認 とも _20261214_01。旧版は 動画_日本語確認_old/20261214_注記上部・M-0旧台詞版 と 動画_英語_old/20261214_M-0旧台詞版 へ退避しオンライン専用化済み。K-D2/K-D34は注記なしのため未再ビルド。
+
+---
+
+## [2026-12-16T17:30] task-051 — DentsuCRM_GBCマニュアル動画の読み上げを個人WindowsのTTS(Qwen3+本人声v1)へ差し替え
+Project: Work/GBC_戦略企画部/GBC_業管&経理関連/DentsuCRM_GBC
+Status: done
+Instruction: |
+  背景: 会社MacからWindowsへ届かないため個人Macで実施。動画の台本は scripts/manual_video/scenes.py(83セグメント)。macOS say(Kyoko)が不自然とのことで、home_tts(Qwen3-TTS+voice v1、memory feedback_voice_tts_default_home_windows)の音声に差し替える。build.py は会社Mac側で修正済み(<素材>/_tts/segNNN.wav があれば優先、ffmpegは自動探索)。Kyoko版は変更しない。
+  手順:
+  1. 作業はDropbox直下のままでよい。`cd Work/GBC_戦略企画部/GBC_業管&経理関連/DentsuCRM_GBC/scripts/manual_video`。
+  2. まず先頭数本で試す: `python3 -I tts_gen.py ../../マニュアル/_素材_20261216 --keep` を実行(Windowsが止まっていれば自動で起こす。D:\tts\qwen_batch.py が無ければ先に `.claude-sync/Scripts/home_tts/tts.py --setup`)。tts_gen.py は未検証なので、失敗したらログ(_素材_20261216/_tts/gen.log)を見て直す。生成済みは再実行でスキップされる。
+  3. 全83本が揃ったら、短い文・長い文を数本聴いて異常(欠落・暴走・極端な速さ)がないか確認。異常な本は該当 segNNN.wav を消して再実行(seedを変えたいときは tts_gen.py の seed を変更)。
+  4. ビルド: `python3 -I build.py ../../マニュアル/_素材_20261216 ../../マニュアル/DentsuCRM_GBC_案件登録・更新マニュアル動画_20261216_03.mp4`(Pillow/numpy が必要。無ければ ~/.venvs 等のvenvのpythonで)。_02 は上書きせず、_02 は マニュアル_old/20261216_02/ へ移してオンライン専用化(dbx_offline.py --online)。
+  5. ffprobeで尺を確認(Qwenは速めなので5分36秒より短くなるはず)。数カ所のフレームで赤枠と音声のタイミングがずれていないか確認。
+  6. 終わったらWindowsを win_power.sh shutdown で落とす。Teams `[DONE]`、work_status(dentsucrm_manual_video_20261215.md)に追記。
+  注意: アクセントはQwen任せ。聴いて気になる箇所があれば本人に伝える。Resultに所要時間・本数・尺を書く。
+Result: 2026-12-16 個人Macで完了。83本生成(約10分)、尺6分40秒、_03.mp4作成、_02は_old/20261216_02へ。Windows shutdown済み。アクセントは未確認(本人が聴いて確認)。

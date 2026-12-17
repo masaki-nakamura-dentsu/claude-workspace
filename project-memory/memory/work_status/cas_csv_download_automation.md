@@ -106,3 +106,112 @@ Next: PowerBIは17:00のService定時更新で反映。
 Status: done
 What: ユーザー「ok, task end」で資生堂Q3事後スプリット反映セッション終了。
 Next: 17:00 PowerBI定時更新でAP3 9,244,976を確認(任意)。
+
+## 2026-11-04T09:07:50
+Status: done
+What: 自動パイプラインが2026-10分のCAS実績を確定日を迎えて自動取得。75行、振替利益合計0円、利益スプリット4行反映。file1/file2へ追記完了。クライアント名マッピング: 要確認(自動登録せず、新規クライアントの可能性):
+  ・(株)ﾃﾚﾋﾞ東京 (ﾅﾙﾄ作業)（SP1 202610月 【NARUTO｢RASENGAN｣】NYCC_配布物制作 利益504,900円）
+  ・(株)ﾊﾞﾝﾀﾞｲﾅﾑｺｴﾝﾀｰﾃｲﾝﾒﾝﾄ（SP1 202610月 【NARUTO】IP PJT企画検討･制作進行 利益1,000,000円）
+  ・(株)ﾌﾗｯｸﾞ（SP1 202610月 【NARUTO｢RASENGAN PJ｣】NYCC_PM費 利益352,500円）
+  ・MINISO LAND JAPAN(株)（SP2 202610月 MINISO_制作管理費_会場 利益1,222,500円）
+【Crosstable】[2026-11-04T09:07:50] 2026-10分の受発注設定リストはまだ届いていません(ローカルOutlookエクスポートで確認)。
+Next: —
+
+## 2026-11-04T09:40
+Status: done
+What: 10月分CAS確定(11/4)。9:00稼働時間前でlaunchd待ちだったため9:06に手動実行→75行+スプリット4行(78行)をfile1/final20261104_01.xlsxに追記。10月 売上318,583,371/原価283,684,347/売総34,899,024(AP1 2.12M,AP2 10.72M,AP3 3.08M,BD 1.28M,SP1 6.18M,SP2 11.52M)。1-9月は前回ピボットと一致。final20261104_01のピボットはExcelが「すべて更新」「pivot cache refresh」で毎回クラッシュ(-609)し未更新(10月列なし)→GM送付用は値ベースの別ファイル「GBC各部GM送付用_CAS実績_26年10月_20261104.xlsx」(CAS集計/、サマリー+AP1〜SP2各部シート)を新規作成。要確認クライアント4件(テレ東ナルト作業/バンダイナムコ/フラッグ/MINISO LAND)は自動登録せず。中牧さんの公式確定メールは未着のため突合は未実施。
+Next: 公式確定メール着後に34,899,024と突合。final20261104_01のピボット更新不能の原因調査(任意)。
+
+## 2026-11-04T09:25
+Status: done
+What: ①新規クライアント4件をClient Name_CAS_SF List(1186-1189行)に登録(ﾃﾚﾋﾞ東京(ﾅﾙﾄ作業)→ﾃﾚﾋﾞ東京、ﾊﾞﾝﾀﾞｲﾅﾑｺｴﾝﾀｰﾃｲﾝﾒﾝﾄ→ﾊﾞﾝﾀﾞｲﾅﾑｺﾎｰﾙﾃﾞｨﾝｸﾞｽ(既存慣例)、ﾌﾗｯｸﾞ、MINISO LAND JAPAN)。fix_and_recalcが失敗しE列キャッシュ986件消失→`open -a`でExcelに開かせcalculate full+saveで復旧(未計算0)。バックアップ Archive/20261104/..._before_1104.xlsx。②final20261104_01→final20261104にリネーム、cas_pipeline_lib.make_dated_filenameが前版の_NNを引き継ぐ不具合を修正(bak_20261104)。③file1(GBC CAS実績_FY22 TO DATE)に10月78行・売総34,899,024あり。PowerBIはService定時更新(11:30/17:00)待ち。④final20261104のピボット(Rev YTD_Pivot等)は10月未反映: Excel 16.114.3がpivot cache refreshで毎回クラッシュ(-609)、10/5版コピーでも再現=ファイルでなくExcel側の問題。refreshOnLoad=1のファイルは開くだけで落ちる。
+Next: 11:30以降PBI反映確認。ピボット更新はExcel復旧(再インストール/更新)かLibreOffice経由を要検討。
+- 2026-11-04 Excel起動時クラッシュ対応: final20261104/final20261005_01のrefreshOnLoadをXMLから除去(バックアップ=Archive/20261104/*_before_refreshfix)、AutoRecovery/SavedState削除。起動・ファイルを開く動作は正常、ピボット更新(cache refresh)だけ依然クラッシュ(-609)。
+
+## 2026-11-04T10:00
+Status: done
+What: ユーザーが個人Macでピボット更新したfinal20261104.xlsxをAirDrop→内容確認(Raw YTD1406行一致、Rev/Sales/Cost pivotに10月あり、売総34,899,024一致、refreshOnLoadなし)→CAS集計/の現行ファイルに上書き。上書き前はArchive/20261104/*_before_pivotrefresh.xlsx。PowerBIはユーザーが手動更新済み。
+Next: PowerBIの10月表示確認(任意)。
+
+## 2026-11-04T10:30
+Status: done
+What: 山本高之さん(10/29 Teams「月曜に いつもの各部利益エクセル」)分を、ユーザーが10月分GM送付Excelとして送付済み。ユーザー『task end』で10月CAS取込・GM Excel・新規クライアント登録・ピボット更新の一連を終了。
+Next: PowerBI 10月表示確認(任意)、Excel 16.114.3のピボット更新クラッシュ(会社Mac)は未解決(個人Macで更新する運用)。
+
+## 2026-11-04T09:50
+Status: done
+What: PowerBI更新エラー(DataFormat.Error 10942, Raw YTD参照のGBC CAS実績_FY22 TO DATE.xlsx)の原因=9:06のfile1追記後のExcel再計算・保存が未完了で、生のopenpyxl形式(空inlineStrセル78+空nセル518、P列キャッシュ値なし)のまま共有されていた。空セルのXML属性を除去→Excelで開いて全再計算・保存で修復(10月78行・売総34,899,024、P列空0、sharedStrings復活)。バックアップ: Archive/20261104/GBC CAS実績_FY22 TO DATE_before_pqfix.xlsx。再発防止: _xlsx_recalc_fixでExcel起動待ちを最大60秒に延長(bak_20261104)、cas_monthly_pipelineで再計算失敗時にTeams WARN通知を追加。
+Next: OneDrive同期後にPowerBIを手動更新して成功確認。
+
+## 2026-11-04 (PBI更新エラー再報告 10942 / 10:06JST実行分)
+Status: done
+What: ユーザーが10:06JSTのService更新失敗ログを再提示。ローカルのfile1(GBC CAS実績_FY22 TO DATE.xlsx, 09:48 Excel保存)を再検査: zip正常、inlineStr 0、`<v/>`はt="str"の空文字結果のみ(正常)、9シート読込可。→ローカルは健全。失敗は修復前(openpyxl形式)の版をService側が読んだ(OneDrive→SharePoint同期遅れ)と判断。
+Next: ユーザーにPowerBI手動更新を依頼。再度失敗ならSharePoint上のファイルをDLして検査。
+
+## 2026-11-04 (SharePoint側が壊れた版のまま→手動アップロード)
+Status: done
+What: SharePoint上のfile1がv73(9:06, 10KB)の壊れた版のままで、OneDrive同期が詰まっていた(これが10:06の失敗原因)。ブラウザからの上書きは同期自身のロックで不可。ユーザーが手動アップロードし、セマンティックモデルを手動更新中。教訓: PBI更新エラー時はSharePoint側のサイズ/更新日時(REST _api/web/GetFileByServerRelativePath、9226のbrowser経由)を先に確認する。
+Next: 更新成功の確認。
+
+## 2026-11-04 (再発防止の実装)
+Status: done
+What: PBI更新成功を確認。~/CASExport/pbi_source_check.py + sp_verify.js を新設し、cas_monthly_pipeline.pyの最後(Crosstable後)に組込み(バックアップ .bak_20261104b)。ローカル形式検査+SharePointサイズ一致(最大15分待ち)、NGならTeams WARN。手動実行も可。memory feedback_pbi_source_check_before_refresh。
+
+## 2026-12-02T09:06:55
+Status: done
+What: 自動パイプラインが2026-11分のCAS実績を確定日を迎えて自動取得。80行、振替利益合計0円、利益スプリット0行反映。file1/file2へ追記完了。クライアント名マッピング: 自動登録したクライアント名変換:
+  ・伊藤忠商事(株) → 伊藤忠商事
+  ・全日本空輸(株) → 全日本空輸
+  ・第一三共ﾍﾙｽｹｱ(株) → 第一三共ﾍﾙｽｹｱ
+要確認(自動登録せず、新規クライアントの可能性):
+  ・(株)ﾊﾟﾝ･ﾊﾟｼﾌｨｯｸ･ｲﾝﾀｰﾅｼｮﾅﾙﾎｰﾙﾃﾞｨﾝｸﾞｽ (ﾏｰｹﾃｨﾝｸﾞ作業)（AP1 202611月 Crimtan 11月 利益78,720円）
+  ・DENTSU IMAGINATION SHANGHAI CO.,LTD.（AP2 202611月 CLAMP展 中国開催  MG 利益3,800,000円）
+  ・Dentsu UK Limited（BD 202611月 AI seed funding – AIQQQ/BX Planner 利益10,436,000円）
+  ・Dream Express Co.,Ltd. (ｺﾝﾃﾝﾂ投資案件)（AP2 202611月 CLAMP展ﾀｲ 開催準備費用精算 利益750,000円）
+  ・TIKTOK PTE.LTD.（AP2 202611月 TikTok LIVE FEST|ｱﾜｰﾄﾞﾌﾟﾛﾃﾞｭｰｽ(11月) 利益216,750円）
+  ・ｿﾌﾄﾊﾞﾝｸ(株)（AP2 202611月 ﾊﾞｽｹｯﾄﾗｲﾌﾞ 海外PoC ﾌｨﾘﾋﾟﾝKOL 利益90,000円）
+【Crosstable】[2026-12-02T09:06:55] 2026-11分の受発注設定リストはまだ届いていません(ローカルOutlookエクスポートで確認)。
+【Power BIソース】NG: Power BI更新は待ってください
+GBC CAS実績_FY22 TO DATE.xlsx: 最終保存がExcelではない(openpyxl形式のまま)
+GBC CAS実績_FY22 TO DATE.xlsx: inlineStrセル66193件(openpyxl形式)
+GBC CAS実績_FY22 TO DATE.xlsx: 数式キャッシュ値なし94156件
+Next: —
+
+## 2026-12-02 11月分取り込み (Status: done)
+- 9:04に手動実行(9:00直後はCAS 503→数分で復旧)。80行、スプリット0件、file1/file2追記完了。file1再計算は初回失敗→`fix_and_recalc(wait=180)`で再実行しPBIソース確認OK(SharePoint同期済み)。
+- 要確認クライアント6件(自動登録せず): Pan Pacific Intl Holdings/DENTSU IMAGINATION SHANGHAI/Dentsu UK/Dream Express/TIKTOK/ソフトバンク。
+- Crosstable: 11月分の受発注設定リスト未着のため未更新。
+- 12/2 追記: クライアント名寄せ(ユーザー指示)。ｿﾌﾄﾊﾞﾝｸ(株)→ｿﾌﾄﾊﾞﾝｸｸﾞﾙｰﾌﾟ / TIKTOK PTE.LTD.→Bytedance / ドン・キホーテ表記を廃止しﾊﾟﾝ･ﾊﾟｼﾌｨｯｸ･ｲﾝﾀｰﾅｼｮﾅﾙﾎｰﾙﾃﾞｨﾝｸﾞｽに統一(List E640, E1195)。残り未登録: DENTSU IMAGINATION SHANGHAI, Dentsu UK, Dream Express。SF側(Prep_SalesforceAllRecord等)にはドン・キホーテ表記が残る。
+- 12/2 追記: 残り3件(DENTSU IMAGINATION SHANGHAI/Dentsu UK/Dream Express)を独立クライアントとして登録。未登録0。
+- 12/2 追記: SF側「株式会社ﾊﾟﾝ･ﾊﾟｼﾌｨｯｸ…ﾎｰﾙﾃﾞｨﾝｸﾞｽ」(Prep_SalesforceAllRecord 4件)がList未登録だったので追加。SF側「株式会社ﾄﾞﾝ･ｷﾎｰﾃ」(SF案件3/貢献実績1/貢献見込1/COMBINED Forecast)はList行640経由でパンパシに変換される。
+- 12/2 PBI更新+確認: セマンティックモデル「GBC数字管理レポート」を9:33更新完了(ブラウザ9226、一覧の「今すぐ更新」)。レポート「CASデータ更新日」=9:06反映。CAS実績_案件別内訳ページで案件名(空白)=35.8M(11月Crosstable未更新が原因とみられる)。クライアント名スライサーにBytedance・DENTSU IMAGINATION SHANGHAI反映を確認。ﾊﾟﾝ･ﾊﾟｼﾌｨｯｸ/ﾄﾞﾝ･ｷﾎｰﾃの有無は未確認(スライサー検索が絞り込まれず)。認証トークンをストレージから取る方法は拒否された(使わない)。次: 受発注設定リスト着信でCrosstable更新→PBI再更新→(空白)解消確認。Status: open
+- 12/2 UKスプリット確認: 二重計上ではなく未反映。11月CAS Dentsu UK(H10-2610051488)はBD 10,436,000円が全額残り。申請(11/17メール: 元BD 10.5M→BD 5.25M+SP1 5.25M)が管理表Requestsに無い(管理表xlsxは11/5 9:38から更新なし。集英社H10-2611009101(11/9)も未反映)。→ユーザーに「Requests追記+11月を事後訂正(元行ゼロ化青字+移動先行追加、2ファイル)」の可否を確認中。Status: open
+
+## 2026-12-02T09:49:04
+Status: done
+What: 自動パイプラインが2026-11分のCAS実績を確定日を迎えて自動取得。80行、振替利益合計0円、利益スプリット3行反映。file1/file2へ追記完了。クライアント名マッピング: 未登録クライアント名なし。
+【Crosstable】[2026-12-02T09:49:04] 2026-11分の受発注設定リストはまだ届いていません(ローカルOutlookエクスポートで確認)。
+【Power BIソース】NG: Power BI更新は待ってください
+GBC CAS実績_FY22 TO DATE.xlsx: 最終保存がExcelではない(openpyxl形式のまま)
+GBC CAS実績_FY22 TO DATE.xlsx: inlineStrセル66222件(openpyxl形式)
+GBC CAS実績_FY22 TO DATE.xlsx: 数式キャッシュ値なし94158件
+Next: —
+- 12/2 スプリット反映完了(Status: done、残: 集英社): 管理表に集英社(H10-2611009101)とUK申請を追記→11月を再取り込み。UKは反映(BD -64,000+5,250,000/SP1 5,250,000)。集英社は11月CASデータに該当ヘッダNoが無く未マッチ(CAS計上待ち)。再発防止: split_mail_sync.pyをprocess_month冒頭に組込(bak: cas_monthly_pipeline.py.bak_20261202)。PBI再更新実施。旧file2は CAS集計_old/20261202_スプリット反映前/ へ退避。
+
+## 2026-12-02 中牧さん実績との突合 (Status: done)
+- 中牧さん12/2 10:10「【原価】26年11月実績送付」(添付xlsx、outlook_cli `download_xlsx_attachment.js "中牧" 0 <path>` で取得)と取り込み済み11月をヘッダNo単位で突合: 売上201,573,249/原価164,222,629/売総37,350,620で完全一致、案件差異0(中牧80行、当方82行=UKスプリットで+2)。部別はBD/SP1のみ差(UK 5.25M移動、スプリット前後の違い)。
+- 集英社: 11月はSP1のH10-2611016128(250,000)のみ。中牧ファイルにもスプリット申請のH10-2611009101は無く、11月CAS未計上。AP2には無い(集英社7〜11月は全てSP1)。
+- 次: 山本高さんへ更新完了連絡(下書き)→「いつものExcel」(各部GM送付用/KGIKPI系)を前回作成物から特定して作成。Status: open
+- 12/2 「いつもの各部利益エクセル」=山本高さん10/29 Teams依頼、前回は `GBC各部GM送付用_CAS実績_26年10月_20261104.xlsx`(サマリー+AP1〜SP2各部シート、値ベース)と特定。11月版を `CAS集計/GBC各部GM送付用_CAS実績_26年11月_20261202.xlsx` として作成(生成スクリプト: scratchpad make_gm.py、元データ=final20261202のRaw YTD 2026年)。売上201,573,249/原価164,222,629/売総37,350,620(中牧さん実績と一致)、YTD売総375,026,855。10月分はH10-2511043776(資生堂Q2残)19,255がAP2→AP3に移っており前回版と差(AP2 10,719,742→10,738,997、AP3 3,075,000→3,055,745)。山本高さんへの更新完了連絡は下書き提示済み(送信は本人)。Status: done(KGIKPI系は別物と判断、未作成)
+- 12/2 追記: GM送付用11月版をDropboxにもコピー(Work/GBC_戦略企画部/GBC_数字管理・業務管理(QBR)/GM会毎月レポート/、元はOneDrive-電通のCAS集計=本人は入れない)。「いつもの」の候補は2つ: ①GM送付用(値ベース、11/4にTeams返信で送付、添付名はexport不可で未確定) ②final<日付>.xlsx(ピボット版、7/3・9/2・10/5はメール返信で「集計済み/GM展開用Excel」として添付)。final20261202のRev/Sales/Cost pivotは10月までで11月未反映(Excelでピボット更新が必要、10月分表示も旧値)。集英社(H10-2611009101)未反映の注意書きを山本さん連絡に入れる方針。Status: open
+- 12/2 「いつもの」=②final(ピボット版)と確定(ユーザーが11/4送付=Downloads/final20261104 (1).xlsx と特定)。final20261202のピボット更新に成功: 会社MacでもpivotCacheDefinitionのrefreshOnLoad="1"を除去したコピーをExcel(AppleScript open→refresh all→save)で開けば-609クラッシュせず更新できた。→`CAS集計/CAS集計 FY26_GBC_クライアント_件名別_final20261202_01.xlsx`(11月列入り、売上201,573,249/原価164,222,629/売総37,350,620、YTD売総375,026,855、10月はAP2 10,738,997/AP3 3,055,745に更新)。旧finalは CAS集計_old/20261202_ピボット更新前/ へ。Dropbox GM会毎月レポート/ にもコピー。山本さんへ送るのは本人(Teams)。Status: done
+
+## 2026-12-15 CAS売総12月 現時点スナップショット
+- cas_download経由でCSV取得(計上済のみ29件, スプリット未適用)。売上3,776.6万/原価3,958.8万/売総 -182.2万。AP1 -361.3万, AP2 95.2万, AP3 2.1万, BD 17.8万, SP2 64.0万。
+- 保存先: scratchpad/cas/CAS_2026-12_snapshot.csv。本番ファイル・state未更新。Status: done
+
+## 2026-12-16 KATE H10-2611014914 調査
+- 11月 売総4,164,527(原価1,237,604のみ)がRaw YTDに反映済。12/07に原価を9,288,018へ再計上→12月 -4,025,207。2か月計139,320。Status: done
+
+## 2026-12-16 KATE SF見込の確認
+- SF親案件 a1hGA00000A0GZT「2025【Kanebo】KATEアジア展開」(AP1, C)。11月 設定売総10万/12月20万(月別ID a1hfP000009wLyK / a1hfP000009wLyL)。CAS H10-2611014914との対応は推定。URL提示済。Status: done

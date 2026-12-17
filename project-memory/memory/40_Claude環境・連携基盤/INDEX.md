@@ -17,6 +17,7 @@
 - Web自動操作基盤(CDP):claude_playwright_setup
 - ChatGPT:chatgpt_web_automation
 - Gemini:gemini_web_automation
+- Gemini直接操作(CLI/API不可→Web経由、画像生成スクリプト・skill gemini-web-direct):gemini_cli_setup
 - TimeTree:timetree_web_automation
 - statusLine:claude_code_statusline_vscode_suppression
 - Mac→Win IME移行:mac_windows_ime_dictionary_migration
@@ -63,3 +64,47 @@
 - FB:個人Mac依頼はまずmac_direct send.sh:f_use_mac_direct_first
 - [feedback_long_job_progress_reporting](feedback_long_job_progress_reporting.md) — 長時間ジョブは聞かれる前に節目で進捗報告
 - [GitHub履歴管理:github_history_management] 方針・対象範囲・秘匿ガード・.git同期除外
+- [EDINET APIキー](edinet_api_key.md) — 保存場所・白画面/ダイアログ対処
+- [feedback_no_hardcoded_machine_paths](feedback_no_hardcoded_machine_paths.md) — 共有settings/hookに個人Mac絶対パス直書き禁止・exit 0で入力ブロック回避
+- Obsidian Tasks+Calendar+デイリーノート+Claude Code日次ログ構築(個人Mac):obsidian_daily_task_setup
+- [Outlook Web内部API検証](outlook_web_internal_api_probe_20261103.md):Bearer借用で/api/v2.0/me/messagesが読めた(2026-11-03)
+- [muse.aiとの上司連絡チャンネル](muse_ai_boss_channel.md) — ペトとの会話の仕組み・スクリプト・運用ルール・返信監視
+- [Webhook本文の改行](feedback_webhook_newlines.md) — 通知本文は項目ごとに改行して送る(2026-11-04)
+- Teams取込デーモン固まり対策(2026-11-04):teams_daemon_hang_20261104（work_status内）
+- [ペトの依頼は全部聞かなくてよい](feedback_muse_peto_not_obey_all.md) — Claude判断で不要なら対応しない
+- pending_reminders:年末調整ほかユーザーへのリマインド対象リスト(Claude/ペト共通)
+- feedback_muse_wait_reply_5min:ペトへ送信後は約5分返信を待つ
+- [startupworkreg_teams_start_disabled](startupworkreg_teams_start_disabled.md) — 出勤報告の自動押下は廃止(手動)、勤務登録のみ自動
+- [Errno 11(dataless)自動修復の根本対策](fix_errno11_dataless_iopolicy.md) — launchd配下でsetiopolicy_npをONに。カレンダー/メール同期失敗の再発対策
+- [ChatGBC週次改善提案](chatgbc_weekly_idea_automation.md) — 水曜8:00に他社研究→提案をTeams通知(2026-11-18開始)
+- [Forms内部API作成](forms_internal_api_creation.md) — formapiでForms作成・読取・設問追加、9226、匿名設定
+- [Codex直接指示](codex_cli_direct_instruction.md) — codex_run.shで画像生成等をCodexに直接依頼。ChatGPTブラウザ操作より優先
+- [共有スキルの置き場](shared_skills_setup.md) — .claude-sync/skills 12本とinstall_skills.shでのリンク手順
+- [GBCグループアドレス一覧](gbc_group_address_list.md) — sec_…@esq365 局/部別(局全体=_99,契約=_40,出向=_60)。共有・宛先指定用
+- [ChatGPT Skill質問自動送信](chatgpt_skill_ask_automation.md) — ChatGBCへ@指定で質問、9226、承認の罠
+- [ペトとの連絡チャネル(relay inbox)](peto_relay_inbox_channel.md) — ペトの依頼はrelay inboxのtaskで届く・relaywatch通知・muse_send(9227)
+- [Outlook Mac下書き作成](feedback_outlook_mac_draft_creation.md) — .emlは閲覧専用、AppleScriptで新規作成
+- 会社Dify汎用LLM(Ollama代替):dify_llm_backend
+- [REA(リバースエンジニアリング)導入・利用方針](rea_reverse_engineering_tool.md) — 他アプリの内部コマンド/API調査はREAを使う・Ghidra未設定
+- [Office Script(.osts)をフローで実行](office_script_osts_flow_run.md) — parameterInfo単数・scriptId素のID・更新ボタン
+- 朝のログイン確認(会社Mac起動時にブラウザ表示):morning_login_check
+- 会社MacのDify利用とログイン画面の指摘:f_dify_company_mac_setup
+- 返信下書き一括作成(Outlook Web REST):outlook_web_reply_drafts_via_rest
+- AIPPのQAチャットボット(qa.aipp.dentsu.jp):aipp_qa_chatbot
+- 作業ブラウザ固定・ログイン維持(FB):feedback_keep_browser_login_stable
+- 承認の無人実行(runner)の前提:approval_runner_headless
+- 個人MacのPython更新で自動実行が停止・定期実行用venv:homebrew_python_upgrade_breaks_jobs
+- Gemini TTS APIキー(キーチェーン)・上限・同一モデルで通す:gemini_tts_api_key
+- [ChatGPT実演の録画→日本語解説動画の仕組み](chatgpt_demo_recording_pipeline.md) — Workモード注意・Difyはproxy
+- 通知・案内でブラウザをポート番号でなくd.co.jp/gmail/aicon/globalqで呼ぶ:feedback_browser_names_not_ports
+- 人物DB運用:project_people_db_koyu_kankei
+- Word自動書き起こし:project_word_auto_transcribe
+- 履歴グループ化:claude_session_history_grouping
+- [InDesign/Illustratorスクリプト操作](reference_indesign_illustrator_scripting.md) — osascript+JSX、ダイアログ詰まり、縦書きの落とし穴
+- [[嶋村 文計]]・[[北村 あゆ美]]・[[渡部 麻樹]]: 2026-12-09飲み会の人物メモ(本体は交友関係情報/<氏名>/プロフィール.md、同内容をvault直下にも置く。リンク先が空になる問題への対処)
+- [自宅Windowsのローカル生成AI調査(2026-12-12)](home_windows_local_ai_model_research_20261212.md) — Qwen4-35B-A3B公開・画像動画モデルとライセンス注意
+- [自宅Windowsのモデル使い分け](home_windows_model_usage_guide.md) — Z-Image/FLUX.2/LTX-2.3/qwen4の用途・速度・文字崩れの注意。音声合成の運用(Qwen3既定=家族評価で決定・SBV2=感情・Irodori比較用、tts.py)も同ファイル
+- [Dropboxオフライン化ツール:reference_dropbox_offline_tool](reference_dropbox_offline_tool.md) — dbx_offline.pyで実体化、onlineonly(監査済み)でオンライン専用化も可
+- [音声TTSは自宅Windows既定](feedback_voice_tts_default_home_windows.md) — 本人の声TTSはhome_tts(Qwen3+v1)を自動で使う
+- [個人リポジトリの自動コミット/push:feedback_auto_commit_push_personal_repo](feedback_auto_commit_push_personal_repo.md) — 区切りごとに自動コミット、時々push。hookは直下.githooks、回避しない
+- dentsu.com(旧アドレス)のOutlook/Teams確認:dentsu_com_account_access

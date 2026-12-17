@@ -23,3 +23,11 @@
 - FB:Agency OSは文字数制限しない:f_agency_os_no_length_cap
 - FB:AgencyOS読みやすさはHTMLでなく構成で:f_agency_os_readability_via_structure_not_html
 - FB:PureRAWはLRメニュー経由・画面キャプチャNG:feedback_pureraw_via_lightroom_menu_no_screencapture
+- 4コマのネタはグローバルビジネス起点必須:f_manga_theme_global_business
+- Gem生成の効く指示(title_area/人数固定/台詞1回/腹progression):f_gem_manga_prompt_lessons_ep16
+- 操作動画に自動操作の表示:f_label_auto_operation_in_screen_video
+- 動画手法は特性で選ぶ(Remotion/AE/Premiere/PPT書出/静止画合成):feedback_video_method_choose_by_strength
+- 研修動画は図解解説付き構成+ロゴ・Confidential:feedback-training-video-diagram-structure
+- キャラ動画は固定クロップ+連続時間軸で補間(大きさ/位置を跳ばさない):feedback_character_video_continuity
+- 研修動画の末尾Tipsは必須のみ1〜3個(数合わせしない):feedback_video_tips_only_essential
+- 研修動画のゴール画面は全スライド一覧・納品前に全本目視:feedback_tutorial_video_goal_screen_check

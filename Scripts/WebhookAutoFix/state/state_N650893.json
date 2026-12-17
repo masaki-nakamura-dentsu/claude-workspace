@@ -1,7 +1,9 @@
 {
- "runs_date": "2026-10-28",
- "runs_today": 0,
- "last_seen": "2026-10-27T01:16:30.058000+00:00",
- "recent_titles": {},
- "stale_alerted_mtime": 1792557069.0134497
+ "runs_date": "2026-12-17",
+ "runs_today": 1,
+ "last_seen": "2026-12-16T23:35:22.357000+00:00",
+ "recent_titles": {
+  "外務省危険Lv: 取得失敗": 1797460354.884359
+ },
+ "stale_alerted_mtime": 1796891922.9558446
 }

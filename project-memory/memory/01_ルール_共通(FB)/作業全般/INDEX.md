@@ -44,3 +44,38 @@
 - FB:Windowsは使い終わったら落とす:f_shutdown_windows_after_use
 - FB:Work以下は両Macで共有済み:f_work_folder_already_shared
 - FB:単発PJフォルダは先頭に日付:f_oneoff_project_folder_date_prefix
+- フィードバック:/clear推奨は回答の最後に置き、再開文はコードブロックで:feedback_clear_request_at_end_codeblock
+- [個人Mac作業はrelayのタスクで依頼](feedback_personal_mac_work_via_relay.md) — コマンドを渡さずpersonal_mac_inbox.mdへ
+- [feedback_gmail_for_personal_clients](feedback_gmail_for_personal_clients.md) — 個人案件FBは個人Gmailに来る・9227での見方
+- [途中成果物を/tmpに置かない](feedback_no_tmp_for_multisession_outputs.md):Mac閉じ/再起動で消える。Dropbox内に置く
+- [依頼でなくご相談メール](feedback_consult_not_request_email_tone.md) — 相手の手間最小・私がやる姿勢(2026-11-11)
+- [FB:作成ファイルはクリックで開けるリンクで提示](feedback_file_links_clickable.md):feedback_file_links_clickable
+- [平岡さん宛メールの文体](feedback_hiraoka_email_style_short_warm.md) — 短く温かく・相手の話に一言・金額と振込依頼は書かない(2026-11-12)
+- 本人に聞く前に関連確認(メール/請求書/過去記帳)を自分で済ませる:feedback_verify_everything_before_asking
+- [Viva Engage告知は表紙画像を直接添付:f_vivaengage_attach_cover_image](f_vivaengage_attach_cover_image.md)
+- 週次AI Tipsリマインドの通知漏れ防止:pending_reminders(毎週項目)
+- [FB:社内相手への説明文は短く・共有URLで実物を見せる](feedback_message_to_colleague_style.md):feedback_message_to_colleague_style
+- ファイル名はクリック可能リンクで:feedback_file_names_as_clickable_links
+- メール下書きはプレーンテキスト:feedback_email_drafts_plain_text
+- [SharePointの画像は必ず画像Webパーツ:f_sharepoint_images_use_image_webpart](f_sharepoint_images_use_image_webpart.md) — RTEの<img>/base64は不可
+- [SharePoint画像の差し替え時はプロパティ・リンクを維持:f_sharepoint_image_replace_keep_properties](f_sharepoint_image_replace_keep_properties.md) — 画像Webパーツ+元ライブラリ参照、linkUrl3点セット、変更前後で検証
+- [外部サーバーへのリンクは新しいタブで開く:f_external_links_open_new_tab](f_external_links_open_new_tab.md) — 画像Webパーツは openLinkInNewTab:true、HTMLは target=_blank
+- [録音の文字起こし・まとめ保存ルール](f_recording_transcript_summary_rule.md) — Outlook予定特定→Photographer/2026/日付予定名/に文字起こし+まとめ
+- [クライアント作業はクライアント別フォルダへ:f_client_work_in_client_folder](f_client_work_in_client_folder.md) — Work/Client/<名前>/<日付案件>/ に最初から保存(部署フォルダに作らない)
+- [タスクフォルダは冒頭に日付](feedback_oneoff_project_folder_date_prefix.md) — タスク=YYYYMMDD付き、一般情報は無し(旧task_folder_date_prefixを統合)
+- 画面キャプチャ最小化・ログで確認:feedback_minimize_screen_capture
+- [最新1つ+_old(版別)+オンライン専用](feedback_latest_single_file_old_folder_online_only.md):過去版・中間は<フォルダ>_old/版別へ、Dropboxオンライン専用でMac容量節約
+- 文章はDify Sonnetへ:f_prefer_dify_sonnet_for_text
+- feedback: オンライン専用ファイルのDLにTextEditを使わない:feedback_no_textedit_to_hydrate_dropbox
+- _oldはフォルダ内・同レベルの分類:feedback_project_folder_structure_old_inside
+- 動画は音声も点検:feedback_video_qa_must_check_audio
+- 皆様は必ずメンションにする(Teams投稿):f-teams-post-minasama-mention
+- [Outlook未収録メールはWebで確認:feedback_outlook_check_web_when_not_in_export](feedback_outlook_check_web_when_not_in_export.md) — exportに無ければoutlook CLI(Web)で直接読む／下書きに余計な約束文を足さない
+- [チャット返答は丁寧語](feedback_chat_reply_polite_style.md) — です・ます調。言い切り型はスライド本文だけ
+- [新版を出したら旧版を即 _old へ:feedback_old_move_on_every_new_version](feedback_old_move_on_every_new_version.md) — 同じ話数の版違いを出力フォルダに溜めない
+- ChatGBCはInstantでも可:chatgbc_instant_ok(思考レベル指定を案内しない)
+- [Obsidianルートに置かない・人物メモ/へ](feedback_obsidian_no_root_files_people_folder.md) — 人物メモ運用、氏名はOutlook招待で確定
+- [SF開発チーム(奥野さん)への依頼文体:feedback_sf_vendor_message_tone](feedback_sf_vendor_message_tone.md) — 対等・「可能でしょうか?」・事実共有で確認依頼止め。関連 [[feedback_message_to_colleague_style]]
+- [作業はDropbox内のみ:feedback_work_inside_dropbox_only](feedback_work_inside_dropbox_only.md) — ~/Movies等ローカル作業禁止、他Macで引き継げるように
+- [長時間処理は再開可能に:feedback_long_jobs_resumable](feedback_long_jobs_resumable.md) — 段階ごとの完成印/.partで書く/launchdで自動再開/caffeinate
+- 並列処理の前にメモリ実測(PyObjCはautorelease_pool):f_parallel_jobs_memory_check

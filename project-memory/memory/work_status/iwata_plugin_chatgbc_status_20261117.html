@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岩田さんプラグイン×ChatGBC 状況まとめ</title>
+<style>
+:root{
+  --main:#0078D4; --main-soft:#EAF3FC; --main-dark:#004E8C;
+  --ink:#201F1E; --sub:#605E5C; --line:#E1DFDD; --bg:#F7F8FA; --card:#fff;
+  --warn-bg:#FFF4CE; --warn-ink:#6B4A00; --warn:#C47F00;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+header{margin-bottom:28px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--main)}
+h1{font-size:38px;line-height:1.3;margin:6px 0 10px;font-weight:800}
+.lead{font-size:19px;color:var(--ink);margin:0;max-width:44em}
+.lead b{color:var(--main-dark)}
+.date{font-size:13px;color:var(--sub);margin-top:8px}
+h2{font-size:25px;margin:44px 0 6px;font-weight:800;display:flex;align-items:center;gap:10px}
+h2 .n{background:var(--main);color:#fff;border-radius:8px;font-size:15px;padding:2px 10px;font-weight:700}
+.h2sub{font-size:16px;color:var(--sub);margin:0 0 16px}
+.grid{display:grid;gap:14px}.grid>*,.flow>*,.act>*{min-width:0}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.kpi .big{font-size:52px;font-weight:800;line-height:1.1;color:var(--main)}
+.kpi .big small{font-size:20px;font-weight:700;color:var(--sub);margin-left:2px}
+.kpi .lab{font-size:15px;font-weight:700;margin-top:6px}
+.kpi .note{font-size:13px;color:var(--sub);margin-top:2px}
+.kpi.warn{background:var(--warn-bg);border-color:#F0D98A}
+.kpi.warn .big{color:var(--warn)}
+.kpi.warn .note{color:var(--warn-ink)}
+/* NEW banner */
+.new{background:var(--main);color:#fff;border-radius:14px;padding:20px 24px;display:flex;gap:18px;align-items:center;margin-bottom:8px}
+.new .tag{background:#fff;color:var(--main);font-weight:800;font-size:13px;border-radius:6px;padding:3px 10px;white-space:nowrap}
+.new .t{font-size:19px;font-weight:700;line-height:1.5}
+.new .s{font-size:14px;opacity:.92;margin-top:2px;font-weight:400}
+/* timeline */
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:92px 22px 1fr;gap:0 10px;padding-bottom:16px;position:relative}
+.tl .tm{font-size:13px;color:var(--sub);text-align:right;padding-top:3px;font-weight:700}
+.tl .dot{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--main);margin-top:6px;z-index:1}
+.tl li::before{content:"";position:absolute;left:104px;top:20px;bottom:-6px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .tx b{font-size:16px}
+.tl .tx span{display:block;font-size:14px;color:var(--sub)}
+.tl li.now .dot{background:var(--main)}
+.tl li.wait .dot{border-color:var(--warn);background:var(--warn-bg)}
+/* bars */
+.bar-row{display:grid;grid-template-columns:200px 1fr 70px;gap:12px;align-items:center;margin:10px 0}
+.bar-row .nm{font-size:15px;font-weight:700}
+.bar-row .nm span{display:block;font-size:12.5px;font-weight:400;color:var(--sub)}
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.cells i{height:26px;border-radius:4px;background:#EDEBE9;font-style:normal;font-size:11px;color:var(--sub);display:flex;align-items:center;justify-content:center}
+.cells i.ok{background:var(--main);color:#fff}
+.cells i.dup{background:var(--warn);color:#fff}
+.bar-row .sc{font-size:20px;font-weight:800;text-align:right}
+.legend{font-size:13px;color:var(--sub);display:flex;gap:16px;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* flow */
+.flowwrap{display:grid;gap:14px}
+.flow{display:flex;align-items:stretch;gap:0}
+.flow .st{flex:1;background:var(--card);border:1px solid var(--line);padding:14px 16px;position:relative;font-size:14.5px}
+.flow .st:first-child{border-radius:12px 0 0 12px}
+.flow .st:last-child{border-radius:0 12px 12px 0}
+.flow .st b{display:block;font-size:16px;margin-bottom:2px}
+.flow .st + .st::before{content:"";position:absolute;left:-1px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left:12px solid var(--line);border-right:0}
+.flow .st.main{background:var(--main-soft);border-color:#B5D5F2}
+.flow .st.main b{color:var(--main-dark)}
+.flow .st.bad{background:var(--warn-bg);border-color:#F0D98A}
+.flow .st.bad b{color:var(--warn-ink)}
+.flowlab{font-size:14px;font-weight:800;color:var(--sub);margin-bottom:6px}
+.flowlab.p{color:var(--main)}
+/* conflict table */
+table{display:block;overflow-x:auto;width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th{background:var(--main-soft);text-align:left;padding:10px 14px;font-size:14px;color:var(--main-dark)}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;width:30%}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;border-radius:20px;padding:1px 10px;margin-right:6px}
+.pill.fix{background:var(--main);color:#fff}
+.pill.main{background:var(--warn-bg);color:var(--warn-ink)}
+.small{font-size:13px;color:var(--sub)}
+/* actions */
+.act{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.act .no{font-size:28px;font-weight:800;color:var(--line);text-align:center}
+.act.p1{border:2px solid var(--main);background:var(--main-soft)}
+.act.p1 .no{color:var(--main)}
+.act .tt{font-size:17px;font-weight:700}
+.act .ds{font-size:14px;color:var(--sub)}
+.act .who{font-size:12.5px;font-weight:700;border-radius:6px;padding:3px 10px;white-space:nowrap;background:#fff;border:1px solid var(--main);color:var(--main)}
+.act .who.you{background:var(--main);color:#fff}
+.decide{background:var(--warn-bg);border:1px solid #F0D98A;border-radius:12px;padding:16px 20px;color:var(--warn-ink)}
+.decide b{font-size:17px}
+.decide ol{margin:8px 0 0 20px;padding:0}
+a{color:var(--main)}
+.links{font-size:14px;columns:2;column-gap:28px}
+.links li{margin-bottom:6px;break-inside:avoid}
+@media(max-width:760px){
+  h1{font-size:30px}.g4,.g3,.g2{grid-template-columns:1fr 1fr}
+  .flow{flex-direction:column}.flow .st:first-child,.flow .st:last-child{border-radius:0}
+  .flow .st + .st::before{display:none}
+  .bar-row{grid-template-columns:1fr}.bar-row .sc{text-align:left}
+  .act{grid-template-columns:40px 1fr}.act .who{grid-column:2}
+  .links{columns:1}
+}
+@media(max-width:480px){.new{flex-direction:column;align-items:flex-start}.kpi .big{font-size:44px}.tl li{grid-template-columns:70px 22px 1fr}.tl li::before{left:82px}.g4,.g3,.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="t">
+
+<header>
+  <div class="eyebrow">岩田さんプラグイン × ChatGBC 併用検討</div>
+  <h1>状況まとめ</h1>
+  <p class="lead"><b>併用は成立。</b>課題は「章の抜け」と<b>ChatGBCの分割モードとの衝突</b>。ChatGBC側に「プラグイン併用モード」を足せば、1回完結で解消できる見込み。</p>
+  <div class="date">2026-11-17 11:30時点 ／ 出典：Teams（岩田さん）・テスト出力・各Skill</div>
+</header>
+
+<div class="new">
+  <span class="tag">NEW</span>
+  <div>
+    <div class="t">岩田さんがCxO Meeting Prepの利用説明書を共有。GBCテナントにもインストール済み</div>
+    <div class="s">CxO_Meeting_Prep_利用説明書.docx ／ 併用テストは未実施（次段）</div>
+  </div>
+</div>
+
+<h2><span class="n">1</span>いまの数字</h2>
+<p class="h2sub">3回のテストと、岩田さん側の制約</p>
+<div class="grid g4">
+  <div class="card kpi"><div class="big">3<small>回</small></div><div class="lab">併用テスト</div><div class="note">超高／中程度／ピッチ支援</div></div>
+  <div class="card kpi"><div class="big">3<small>/3</small></div><div class="lab">併用は成立</div><div class="note">プラグイン改修なしで連携</div></div>
+  <div class="card kpi"><div class="big">9<small>/10章</small></div><div class="lab">岩田さん再出力(v2)</div><div class="note">v1は5章。第4章が欠落</div></div>
+  <div class="card kpi warn"><div class="big">5<small>%</small></div><div class="lab">岩田さんの今月残量</div><div class="note">Skill修正・再テストを抑える必要</div></div>
+</div>
+
+<h2><span class="n">2</span>ピッチ支援の章カバー</h2>
+<p class="h2sub">標準は第0〜9章の10章。青＝出力あり、橙＝重複、灰＝欠落</p>
+<div class="card">
+  <div class="bar-row"><div class="nm">岩田さん v1<span>叱って再出力（Standard）</span></div>
+    <div class="cells"><i class="ok">0</i><i class="ok">1</i><i class="ok">2</i><i>3</i><i>4</i><i>5</i><i class="ok">6</i><i class="ok">7</i><i>8</i><i>9</i></div><div class="sc">5/10</div></div>
+  <div class="bar-row"><div class="nm">岩田さん v2<span>Skill修正後・Instant</span></div>
+    <div class="cells"><i class="dup">0</i><i class="ok">1</i><i class="ok">2</i><i class="ok">3</i><i>4</i><i class="ok">5</i><i class="ok">6</i><i class="dup">7</i><i class="ok">8</i><i class="ok">9</i></div><div class="sc">9/10</div></div>
+  <div class="bar-row"><div class="nm">私たち Medium<span>@APAC＋/ChatGBC</span></div>
+    <div class="cells"><i class="ok">0</i><i class="ok">1</i><i class="ok">2</i><i class="ok">3</i><i class="ok">4</i><i class="ok">5</i><i class="ok">6</i><i class="ok">7</i><i class="ok">8</i><i class="ok">9</i></div><div class="sc">10/10</div></div>
+  <div class="legend"><span><i style="background:var(--main)"></i>出力あり</span><span><i style="background:var(--warn)"></i>重複</span><span><i style="background:#EDEBE9"></i>欠落</span></div>
+</div>
+<p class="small" style="margin-top:8px">v2の社内情報：駐在員・部署・クレデンは取得、社内類似案件（CASE 7068など）は未取得。ChatGBC自身が「部分成功」と判定。</p>
+
+<h2><span class="n">3</span>なぜぶつかるか</h2>
+<p class="h2sub">ChatGBCは「単独完結」で作られている。プラグインの流れと4か所で衝突</p>
+<table>
+  <thead><tr><th>ChatGBCの規則</th><th>プラグイン側</th><th>結果</th></tr></thead>
+  <tbody>
+    <tr><td><span class="pill main">主因</span>段階納品（#8）<br><span class="small">1回目はメニューのみ。「全部」は3分割</span></td><td>第0〜9章を1回で出す</td><td>「全6工程、第1回として①②」。章の重複・先送り・欠落</td></tr>
+    <tr><td>答えの骨子（#6）<br><span class="small">結論を先頭、末尾に社内リソース</span></td><td>第0章（要望事項）から始める</td><td>章立てが二重。第0章が2回出る</td></tr>
+    <tr><td>先に社内Pack検索（#1）</td><td>公開情報の独立仮説を先に記録</td><td>独立性が構造では守られない</td></tr>
+    <tr><td>出力の字数上限なし</td><td>章ごとに分量を配る</td><td>長くなり、使用量を押し上げる</td></tr>
+  </tbody>
+</table>
+<p class="small" style="margin-top:8px">プラグイン側の原因：staff-output.md の「目的・制約に応じて分量を調整」が、章を省いてよい許可に読まれていた（岩田さんのv0.4.4修正で一部解消）。</p>
+
+<h2><span class="n">4</span>目指す運用</h2>
+<p class="h2sub">駐在員も使える前提。1回で叩きを出し、社内知見は同じチャットでワンステップ足す</p>
+<div class="flowwrap">
+  <div>
+    <div class="flowlab">いま（衝突している形）</div>
+    <div class="flow">
+      <div class="st bad"><b>@プラグイン＋/ChatGBC</b>同時に指示</div>
+      <div class="st bad"><b>ChatGBCが分割</b>メニュー／第1回</div>
+      <div class="st bad"><b>章が崩れる</b>重複・欠落・先送り</div>
+    </div>
+  </div>
+  <div>
+    <div class="flowlab p">提案（2ステップ）</div>
+    <div class="flow">
+      <div class="st main"><b>① プラグイン単独</b>第0〜9章を1回で出す（Instantで可）</div>
+      <div class="st"><b>② ChatGBC 社内照合</b>併用モード。メニュー・分割なし</div>
+      <div class="st"><b>③ 固定スキーマで返す</b>案件・駐在員・部署・クレデン</div>
+      <div class="st main"><b>④ プラグインが差分更新</b>第5・8章へ取り込み</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid g2" style="margin-top:16px">
+  <div class="card">
+    <div style="font-weight:800;font-size:17px;color:var(--main-dark)">ChatGBCに足す「併用モード」</div>
+    <ul style="margin:8px 0 0 18px;padding:0;font-size:15px">
+      <li>発動：@プラグイン併用、または「社内照合」と指定</li>
+      <li>メニュー・分割・STANDARD表示を出さない</li>
+      <li>結論先頭と骨子（#6）を免除、章立てはプラグインに任せる</li>
+      <li>仮説が渡されたら「維持／強化／保留」を判定</li>
+      <li>検索は固定3系統（顧客名／国・業種／テーマ）</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div style="font-weight:800;font-size:17px;color:var(--main-dark)">プラグイン側の補強（岩田さんへ提案）</div>
+    <ul style="margin:8px 0 0 18px;padding:0;font-size:15px">
+      <li>全章必須・章番号は連番・「分量調整」を深さに限定</li>
+      <li>末尾に「章チェック」1行（重複・欠落を発見）</li>
+      <li>末尾の次の一手を3択（岩田さんのTipsと同型）</li>
+      <li>第5・8章に「ChatGBC照合の差し込み枠」を残す</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="n">5</span>これまでの経過</h2>
+<p class="h2sub">11/16〜17</p>
+<div class="card">
+<ul class="tl">
+  <li><div class="tm">11/16 17:39</div><div class="dot"></div><div class="tx"><b>岩田さんがプラグイン2種を共有</b><span>「ピッチ支援Skillを連携できないか」。矢野さん(JPN ICL CCO)とPOCも検討</span></div></li>
+  <li><div class="tm">11/17 午前</div><div class="dot"></div><div class="tx"><b>併用テスト（超高→中程度→ピッチ支援）</b><span>併用成立。評価メモ作成、共有URL2本つきで岩田さんへ返信</span></div></li>
+  <li><div class="tm">11/17</div><div class="dot"></div><div class="tx"><b>岩田さん：「アウトプットが緩い」</b><span>叱って再出力（第3〜5章が欠落）。「このくらいが初期で出るといい」</span></div></li>
+  <li><div class="tm">11/17</div><div class="dot"></div><div class="tx"><b>使用量5%・1回完結の要望</b><span>現地営業は辛抱強くないので、DeepSearch型で1回に出したい。ブリーフ実物の有無を質問</span></div></li>
+  <li><div class="tm">11/17</div><div class="dot"></div><div class="tx"><b>Skill修正→v2再出力（v0.4.4ガイド共有）</b><span>9/10章に改善。ChatGBCの分割モードが衝突と判明</span></div></li>
+  <li class="now"><div class="tm">11/17 いま</div><div class="dot"></div><div class="tx"><b>CxO Meeting Prep説明書の共有（GBCテナントにも導入）</b><span>併用テストは未実施</span></div></li>
+  <li class="wait"><div class="tm">未返信</div><div class="dot"></div><div class="tx"><b>岩田さんへの返信</b><span>実ブリーフの有無／v2の感想／衝突の説明。ユーザー送信待ち</span></div></li>
+</ul>
+</div>
+
+<h2><span class="n">6</span>次のアクション</h2>
+<p class="h2sub">優先順に並べています</p>
+<div class="act p1"><div class="no">1</div><div><div class="tt">ChatGBC「プラグイン併用モード」の改修案を作る</div><div class="ds">本番Skillは直さず別名保存。同じ模擬ブリーフを2ステップで回し、v2と比較</div></div><div class="who">Claude</div></div>
+<div class="act"><div class="no">2</div><div><div class="tt">岩田さんへ返信（要点3つ）</div><div class="ds">①v2は9/10章に改善 ②ChatGBCの分割モードが衝突、別ターンに分ける ③実ブリーフは矢野さん案件のPOCで試したい</div></div><div class="who you">あなた（文案はClaude）</div></div>
+<div class="act"><div class="no">3</div><div><div class="tt">インターフェース仕様（1枚）を共有</div><div class="ds">ChatGBCの出力ブロックの形と、プラグイン第5・8章の受け取り方を揃える</div></div><div class="who">Claude→あなた</div></div>
+<div class="act"><div class="no">4</div><div><div class="tt">CxO Meeting Prepの説明書を読み、併用テスト</div><div class="ds">今回のNEW。同じ型で社内照合が入るか確認</div></div><div class="who">Claude</div></div>
+
+<h2><span class="n">7</span>あなたに決めてほしいこと</h2>
+<div class="decide">
+  <b>3点</b>
+  <ol>
+    <li>改修案づくり（アクション1）を、いま進めてよいか</li>
+    <li>岩田さんへの返信を先に送るか、改修案ができてから送るか</li>
+    <li>岩田さんがSkillを自分で修正中。こちらから修正版を渡す前に「作ってよいか」を一言聞くか</li>
+  </ol>
+</div>
+
+<h2><span class="n">8</span>資料とリンク</h2>
+<div class="card">
+<ul class="links" style="margin:0 0 0 18px;padding:0">
+  <li>評価メモ：work_status/iwata_plugin_chatgbc_eval_memo_20261117.md</li>
+  <li>岩田さん向け説明文：iwata_plugin_chatgbc_message_20261117_01.md</li>
+  <li><a href="https://chatgpt.com/share/e/6afbac82-3f34-8339-be45-2c6d04c17279">岩田さんのv2再出力</a></li>
+  <li><a href="https://chatgpt.com/s/t_6afba05dabb481b8a757ab955403625e">岩田さんのv1再出力</a></li>
+  <li><a href="https://chatgpt.com/share/e/6afb9c66-c300-833b-b56c-26ed191a6601">ピッチ支援テスト（共有）</a></li>
+  <li><a href="https://chatgpt.com/share/e/6afb9c93-8878-833a-82b3-a5a6f0489aa3">営業先探索テスト（共有）</a></li>
+  <li>ChatGBC Skill：GBC-Knowledge/output/skill_backup_20261116_v258</li>
+  <li>プラグイン：Downloads/plugin.zip、plugin (1).zip</li>
+</ul>
+</div>
+
+</div>
+</body>
+</html>

@@ -24,3 +24,16 @@ metadata:
 - 口座の明細: `GET /api/p/wallet_txns/search?ignore_condition=with&start_date&end_date&limit=500&offset=…`（walletableの指定は効かないので、全件取得してwalletable_idで絞る）。口座の帳簿残高・同期残高: `GET /api/p/walletables/summary?from=home` の balance / last_balance。
 - 口座の構成(2026-10-12確認): 「PayPay銀行 役員口座」(2785644)は中村さん個人の口座(電通の給与が入る)。会社の経費をここから払った分は、本来は役員借入金。2026-06-01付けで補正済み。無視状態の明細は、取引を別に作っても無視のまま残る(登録残高は取引ベースなので影響はない)。
 - 同じ誤りが2年続いた: 法人税申告が未払法人税等の支払を自動で計上しているのに、納付時に手入力でも登録してしまい、二重になる(2025年7月・2026年6〜7月)。今後、税金の納付は手入力しない。
+
+## 追記 2026-11-15（未処理明細の消込・PDF証憑）
+- 未処理明細の確認: `GET /api/p/wallet_txns/search?ignore_condition=with&start_date&end_date&limit=500` で `status_str=='unreconciled'`。未登録証憑は `GET /api/p/receipts_v2?category=without_deal&limit=100`。
+- 証憑は page.evaluate 内で base64→Blob→FormData で upload→register（PDF可）。メールはPlaywright(別headless)でPDF化。
+- 消込 body の `tax_name` は「課対仕入10%」で通る(tax_entry_method:1=税込)。payment_walletable は口座名(全角)。
+- ムームードメイン(kataribe.art等)の更新は 仕入高/課対仕入10%、証憑=Gmailの「ご入金ありがとうございます」メールPDF。2026-11-12分 deal 3910052088。
+
+## 追記 2026-11-26（楽天カード）
+- freeeの「楽天カード」(1504291)は中村さん個人のカード(下4桁3502)。個人の買い物も混在し、カード代は全額個人のお金で支払っている(本人確認)。会社分の未払いは実質 役員借入金。引落しを記帳しないと帳簿残高が積み上がる。
+- 明細は楽天e-NAVI(9227、本人ログイン)。`statement/index.xhtml?tabNo=0..15`(0=未確定、1=直近確定)の innerText で読める。過去15か月分。
+- 役員貸付金は期末(5/31)に役員借入金と相殺する仕訳が入っている。
+- 楽天カードの引落し記帳(個人資金払い): POST /api/p/deals/standard `type:"income"`、details=役員借入金437478288(tax_code 2)、payments=`from_walletable_type:"credit_card"`, id 1504291。2026-11-26に過年度分929,347円を補正(deal 3932780605)。
+- general_ledgers/show は1ページ50件。残高は `page=2` 以降まで読んでから答える。

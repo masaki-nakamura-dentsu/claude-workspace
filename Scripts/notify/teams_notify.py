@@ -2,7 +2,7 @@
 """Teams Webhook通知の共通送信口(2026-10-12)。文言ルールは同じフォルダの NOTIFY_RULES.md。
 
 送信時点で次の3つを行う:
-  1. 件名を「[LEVEL] ジョブ名: 要約」の形に揃え、本文は1行に潰して送る(改行があるとPower Automateが無言で失敗する)
+  1. 件名を「[LEVEL] ジョブ名: 要約」の形に揃え、本文は項目ごとに改行して送る(2026-11-04: 改行はJSONエスケープ済みの\nで送れば表示される。件名は1行のまま)
   2. LEVEL=ERROR のときは、修復に必要な情報(スクリプト・ログ・ホスト・全文)を
      WebhookAutoFix/queue/pending/ に JSON で積む(Teams取込デーモンが止まっていても修復側に届く)
   3. このマシンの自動修復ジョブ(launchd com.nakamura.webhookautofix)を即時起動する(未登録なら何もしない)
@@ -39,6 +39,7 @@ SHORT_JOB = {
     "週次CLAUDE.mdレビュー": "週次CLAUDE",
     "Webhook自動修復": "自動修復",
     "アレココ要約(ローカルLLM)": "アレココ要約",
+    "ChatGBC月次(会社)": "ChatGBC月次会社",
 }
 
 def _webhook_url():
@@ -64,6 +65,12 @@ def host():
 
 def _flat(s):
     return re.sub(r"\s*\n\s*", " / ", str(s or "")).strip(" /")
+
+
+def _lines(s):
+    """本文用: 改行は残し、各行の前後空白と連続する空行だけ整える。"""
+    s = re.sub(r"[ \t]*\n[ \t]*", "\n", str(s or "").replace("\r", ""))
+    return re.sub(r"\n{3,}", "\n\n", s).strip()
 
 
 def _caller_script():
@@ -147,13 +154,16 @@ def notify(level, job, summary, detail="", log="", script=None, fixable=True):
         h = host()
         now = datetime.now(JST)
         title, full = make_title(level, job, summary)
-        parts = [f"件名全文: {full}" if full else "", _flat(detail)[:2500]]
+        parts = [f"件名全文: {full}" if full else "", _lines(detail)[:2500]]
         if log:
             parts.append(f"ログ: {log}")
         if script and level in ("ERROR", "WARN"):
             parts.append(f"スクリプト: {script}")
         parts.append(f"ホスト: {h} / {now:%m-%d %H:%M}")
-        message = " / ".join(p for p in parts if p)
+        message = "\n".join(p for p in parts if p)
+        # 不正なUTF-8(バイト切り等で混入するサロゲート)はWebhookが400で拒否するため除去する(2026-11-19)
+        title = title.encode("utf-8", "ignore").decode("utf-8")
+        message = message.encode("utf-8", "ignore").decode("utf-8")
         ok = _post(title, message)
         if level == "ERROR" and fixable:
             _enqueue({"level": level, "job": job, "summary": summary, "detail": str(detail or ""),

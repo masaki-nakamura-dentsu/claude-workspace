@@ -38,3 +38,14 @@
 - GBC予算予測可能性分析:gbc_budget_predictability_analysis
 - GEM局別クライアント取得:gem_bp_client_list_extraction
 - 2026-10-26 KGI/KPI PDF 0 bytes失敗と復旧・リトライ追加:kgikpi_export_20261026 (work_status)
+- GBC戦略資料の書き方ルール(時期なし・データ範囲・%と実数・用語):feedback_gbc_strategy_deck_2027_rules
+- 戦略1のChatGBC活用と役割分担:project_gbc_strategy1_chatgbc_roles
+- PBI更新前チェック(10942再発防止):feedback_pbi_source_check_before_refresh
+- [QBR COMBINED Forecast古さ検証(11/4)](qbr_combined_forecast_stale_20261104.md) — 389.5M誤/404.2M正、8ファイル更新の変換規則
+- [QBR2026Q3 B案件50%ルール](qbr_2026q3_b_half_rule.md) — Q3資料のみ着地=実績+A+B×0.5
+- HDY定点観測PowerBI全ページ再設計(要件15項目):2026-11-17_hdy_powerbi_full_redesign
+- JCI指定21社・D13とOut-Out/In-Out分析:project_jci_strategic_clients_outout_inout
+- [feedback_cas_split_mail_crosscheck](10_GBC_QBR・KPI・PowerBI/feedback_cas_split_mail_crosscheck.md) — CASスプリットは申請メールと突合(管理表は追従しない)
+- 【CAS売総と貢献売総は足さない】In-Out/Out-Outの定義、合算禁止:feedback_cas_contribution_never_add
+- [KGIKPI CAS見込クライアント空欄(SF側未登録)](kgikpi_cas_mikomi_client_blank_20261210.md) — 変換表に187件追記、M側フォールバック案
+- [QBR 2026Q3議事録](QBR 2026Q3議事録.md) — 2026Q3 QBRのメモ(2026-11-09)

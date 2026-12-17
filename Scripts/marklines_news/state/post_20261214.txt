@@ -1,0 +1,93 @@
+＜日本＞
+ホンダ四竈新体制にサプライヤーから期待の声 若返りで「ホンダらしさ」復活願う 三部氏の会長就任には疑問も
+・ホンダは次期社長に四竈真人執行役(49)を内定した。サプライヤーからは若返りによる「ホンダらしさ」復活への期待や、同氏のソフトウエア領域での知見を評価する声が上がった。一方でHV回帰の方向性を当然視する冷静な見方や、業績悪化の責任がありながら三部氏が会長に就任することへの疑問の声も聞かれた。
+
+CEV補助金、2027年1月以降の再開で最終調整 予算閣議決定に合わせ公表へ
+・政府は電気自動車(EV)などの購入を補助するCEV補助金について、2027年1月以降に新車登録する車両を対象に再開する方向で最終調整に入った。今月下旬の予算案閣議決定に合わせて公表する予定である。経済産業省は2025年度補正予算分の受け付けを11月20日到着分で終了しており、現在は支給の空白期間が生じている。補助上限額はEVやPHV、FCVなどで現行より引き下げられる見通しである。
+
+自民党の税制調査会、小委員会を開催 EV課税の方向性を引き続き議論
+・自民党税制調査会は12月10日に小委員会を開き、政策的問題とされる自動車関係諸税について議論した。電気自動車(EV)への課税の在り方はおおむね昨年の大綱に沿った議論となり、自動車重量税は走行時の重量に即した課税を今年度決定する方向性が確認された。自動車税・軽自動車税は重量基準に環境性能を加味する形への一本化を求める意見が出た。税制改正大綱は12月中にまとめられる見通しである。
+
+NTT西日本とマクニカ、石垣市で自動運転EVバスの実証 運転手不足や観光需要増に対応
+・NTT西日本沖縄支店とマクニカは12月9日、沖縄県石垣市で自動運転EVバスの実証実験を12月14~24日に実施すると発表した。運転手不足や観光需要増加に伴う地域交通課題の解決に向け、運用モデルの確立を目指す。総務省の事業採択を受けたもので、通信混雑時の自動運転の安定性やAIを活用した遠隔監視モデルを検証し、同時監視可能台数や通信要件、コストなどを検証する。
+
+ロボトラック、自動運転トラック関連事業を2028年度に本格化 物流企業の自社運行を支援
+・大型トラック向け自動運転システムを開発するロボトラックは、自動運転トラック関連事業を2028年度から本格化する。物流事業者が自社で自動運転トラックを運用するためのシステムや運用環境を提供し、車両とシステムの売り切りやライセンス販売、サブスクリプションなど複数の販売形態を検討する。安全性を最優先にレベル4の実用化に向け開発を進める方針である。
+
+
+＜中国＞
+BYD、深圳市で最高速度120km/hでのL3自動運転の大規模な公道テストを開始
+・BYDは12月2日、広東省深圳市で最高速度120km/hのレベル3(L3)自動運転の大規模な実車公道テストを開始したと発表した。同社は「璇璣」アーキテクチャを基盤に10重の冗長システムを構築し、高速走行時の安全性を確保している。2023年には中国初のL3自動運転テスト用ナンバープレートを取得しており、今後も同システムの成熟度と信頼性を検証していく見通しである。
+
+吉利銀河、PHVの新型SUV「銀河M8」をグローバル発売
+・吉利傘下の銀河ブランドは12月9日、プラグインハイブリッドの新型ミッドサイズSUV「銀河M8」をグローバル発売した。「銀河M9」の5人乗り仕様で、前輪駆動・四輪駆動の全4バージョンを設定し、価格は17.98万元から22.58万元である。CLTC総合航続距離は最大1,560kmに達し、6人乗り仕様の「銀河M9」は2026年1-10月に3万3,168台を販売した。
+
+中国の輸出台数、2026年は1,200万台に達する見込み
+・中国乗用車市場信息聯席分会は12月8日、2026年1-10月の自動車累計輸出台数が前年同期比49%増の974万台となったと発表した。10月単月も34%増の111万台と堅調に推移しており、同分会は2026年通年の累計輸出台数が1,200万台に達すると見込んでいる。中国製品の競争力向上とグローバルサウス市場の成長が輸出拡大の主因である。
+
+WeRide、自動運転の学習・検証向け世界モデル「WeRide GENESIS 2.0」を発表
+・中国の自動運転技術企業WeRideは、自社開発の世界モデル「WeRide GENESIS」を2.0版に更新したと発表した。道路環境や車両行動などを個別・組み合わせで調整し、複数の未来の走行場面を最長2分間シミュレーションできる。実道路試験と比べ経験獲得効率を1,000%向上させ、検証期間を90%短縮できるとしており、同モデルを基盤とする生成プラットフォーム「WeRide GENESIS World」も発表した。
+
+
+＜APAC (中国以外)＞
+ベトナム新車販売、11月は32.4%減もHV需要は堅調
+・ベトナム自動車工業会(VAMA)によると、2026年11月の新車総販売台数は前年同月比32.4%減の2万6,601台となった。VAMA加盟20社の販売台数は38.3%減の2万771台で、乗用車・商用車が落ち込む一方、ハイブリッド車(HV)は35.5%増の1,816台と堅調に推移した。1-11月累計は2.7%増の33万7,587台となった。年末商戦で各社が値引き等の販促を展開するも消費者の様子見姿勢が続き、市場全体は低調に推移する見通しである。
+
+Mobileye、Mahindra 「XEV 9e STILUXE」に運転支援技術を提供
+・Mobileyeは12月9日、Mahindraが発売した「XEV 9e STILUXE」のSixthSense Driveに運転支援技術を提供すると発表した。Mobileyeのビジョン技術とロードエクスペリエンスマネジメント(REM)により、カーブやスピードバンプの予測、速度調整、車線表示のない場所での車線維持支援が可能になる。Mahindraは2027年4月以降のOTAソフトウェア更新を通じて、既存のレベル2+運転支援システムに新たな知能レイヤーを追加する予定である。
+
+
+＜アメリカス、EMEA＞
+リビアン、技術イベントでウーバー向けロボタクシー「D2」とP2P運転支援システムを発表
+・リビアンは12月9日の技術イベントで、ポイントツーポイント型運転支援システムの提供開始を発表し、12月14日の週から「Autonomy+」加入者の一部に先行提供する。2027年半ばには2025年型以降の「R1」「R2」全車に対象を拡大する見通しである。同社はまた、ウーバー向けロボタクシー「D2」の試作車を披露し、2028年にサンフランシスコとマイアミを皮切りに25都市で展開する計画である。
+
+VWグループの監査役会、アウディの米ジョージア州新工場建設に関する決定をクリスマス前まで延期
+・フォルクスワーゲン(VW)グループは、アウディが米ジョージア州で計画する40億ドル規模の新工場建設に関する決定を延期した。監査役会は株主側と従業員側が各10人で構成され、重要決定には3分の2以上の賛成が必要であり、米国生産計画を巡り従業員代表との間で緊張が生じている。クリスマス前の最終決定に向け協議を継続する見通しである。あわせて、ドイツ・ネッカーズルム工場でのEV量産計画を巡り、ツヴィッカウ工場との生産配分でも対立が表面化している。
+
+――――――――――――――――――――――――――――――――――――――――
+
+＜Japan＞
+Honda Names Shisaka New President; Suppliers Hope for 'Honda-ness' Revival
+・Honda has named Executive Officer Masato Shisaka (49) as its next president. Suppliers expressed hope that the leadership change would restore 'Honda-ness,' and some praised his expertise in software areas. However, some took a cautious view of the shift back to HVs as a natural move, while others questioned Mibe's appointment as chairman despite responsibility for the company's poor performance.
+
+CEV Subsidy Set to Resume From January 2027
+・The Japanese government is making final arrangements to resume the Clean Energy Vehicle (CEV) subsidy for new vehicles registered from January 2027, with an announcement expected alongside the cabinet's budget decision later this month. The Ministry of Economy, Trade and Industry closed applications for the FY2025 supplementary budget subsidy on November 20 after funds were exhausted, leaving a gap in subsidy availability. The maximum subsidy amounts for EVs, PHVs, and FCVs are expected to be reduced from current levels.
+
+LDP Tax Panel Continues Discussions on EV Taxation
+・The Liberal Democratic Party's Tax Commission held a subcommittee meeting on December 10 to discuss automobile-related taxes designated as policy issues. Discussions on EV taxation largely followed last year's tax reform outline, while the subcommittee confirmed plans to decide this year on a weight-based taxation system for the automobile weight tax. Some members called for unifying the automobile tax and light vehicle tax based on weight with added consideration for environmental performance. The tax reform outline is expected to be finalized by the end of December.
+
+NTT West and Macnica to Trial Autonomous EV Bus in Ishigaki
+・NTT West's Okinawa branch and Macnica announced on December 9 that they will conduct an autonomous EV bus trial in Ishigaki City, Okinawa Prefecture, from December 14 to 24. The project, selected for a Ministry of Internal Affairs and Communications program, aims to address driver shortages and growing tourism-related transportation demand by establishing an operational model. The trial will verify the stability of autonomous driving under temporary network congestion and an AI-based remote monitoring model, assessing simultaneous monitoring capacity, communication requirements, and costs.
+
+RoboTruck to Launch Full-Scale Autonomous Truck Business in FY2028
+・RoboTruck, a developer of autonomous driving systems for large trucks, will launch its autonomous truck-related business in earnest from fiscal 2028. The company plans to offer logistics operators systems and operating environments to run autonomous trucks themselves, considering multiple sales models including hardware-software bundles, license sales, and subscription-based remote monitoring and operation management. CEO Haga stated that the company aims to balance development speed and practicality at a high level toward achieving Level 4 autonomy while prioritizing safety.
+
+
+＜China＞
+BYD Launches Large-Scale Public Road Testing of L3 Autonomous Driving at Up to 120 km/h in Shenzhen
+・BYD announced on December 2 that it has begun large-scale public road testing of Level 3 (L3) autonomous driving at speeds of up to 120 km/h in Shenzhen, Guangdong Province. The company has built a tenfold redundant system based on its "Xuanji" architecture to ensure safety at high speeds. Having obtained China's first L3 autonomous driving test license for expressways in 2023, BYD plans to further verify the maturity and reliability of the system.
+
+Geely Galaxy Launches New PHEV SUV "Galaxy M8" Globally
+・Geely's Galaxy brand launched the new plug-in hybrid (PHEV) midsize SUV "Galaxy M8" globally on December 9. Offered as a five-seat version of the "Galaxy M9" with four variants across front- and all-wheel drive, prices range from RMB 179,800 to 225,800. The CLTC total range reaches up to 1,560 km, while the six-seat "Galaxy M9" sold 33,168 units from January to October 2026.
+
+China's Vehicle Exports Expected to Reach 12 Million Units in 2026
+・The China Passenger Car Association (CPCA) announced on December 8 that China's cumulative vehicle exports from January to October 2026 rose 49% year-on-year to 9.74 million units. With October alone up 34% to 1.11 million units, the CPCA expects full-year 2026 exports to reach 12 million units. The growth is mainly driven by the improving competitiveness of Chinese products and expanding markets in the Global South.
+
+WeRide Unveils World Model "WeRide GENESIS 2.0" for Autonomous Driving Training and Validation
+・Chinese autonomous driving technology company WeRide announced an upgrade of its self-developed world model to "WeRide GENESIS 2.0." The model can adjust road conditions and vehicle behavior individually or in combination to simulate multiple future driving scenarios for up to two minutes each. Compared with real-world road testing, it reportedly boosts experience-gathering efficiency by 1,000% and shortens validation time by 90%; WeRide also unveiled a digital environment generation platform, "WeRide GENESIS World," built on this model.
+
+
+＜APAC (excluding China)＞
+Vietnam New Vehicle Sales Fall 32.4% In November; Hybrid Demand Stays Strong
+・According to the Vietnam Automobile Manufacturers' Association (VAMA), total new vehicle sales in November 2026 fell 32.4% year on year to 26,601 units. Sales by VAMA's 20 member companies dropped 38.3% to 20,771 units; while passenger and commercial vehicle sales declined, hybrid vehicle (HV) sales rose 35.5% to 1,816 units, remaining robust. Cumulative sales for January-November increased 2.7% year on year to 337,587 units. Although automakers are offering discounts and other year-end promotions, consumers remain cautious in anticipation of further price cuts, and overall market demand is expected to stay sluggish.
+
+Mobileye Provides Driver Assistance Technology For Mahindra XEV 9e STILUXE
+・Mobileye announced on December 9 that it will provide driver assistance technology for the SixthSense Drive system in Mahindra's newly launched XEV 9e STILUXE. By combining Mobileye's advanced vision technology with Road Experience Management (REM), SixthSense Drive enables the vehicle to anticipate curves and speed bumps, adjust speed, and maintain lane position even where lane markings are absent. Mahindra plans to add a new intelligence layer to its existing Level 2+ driver assistance system through an OTA software update scheduled for April 2027 onward.
+
+
+＜Americas, EMEA＞
+Rivian Unveils Uber Robotaxi 'D2' and Point-to-Point Driver Assistance at Tech Event
+・Rivian announced a point-to-point driver assistance system at its December 9 Autonomy & AI Day event, offering early access to select Autonomy+ subscribers from the week of December 14. The feature will expand to all 2025-and-later R1 and R2 models by mid-2027. The company also unveiled a prototype of its D2 robotaxi for Uber's ride-hailing platform, planned to launch in 2028 across 25 cities starting with San Francisco and Miami.
+
+VW Supervisory Board Delays Decision on Audi's New Georgia Plant Until Before Christmas
+・Volkswagen has postponed its decision on Audi's planned $4 billion new plant in Georgia, USA. The supervisory board, split equally between shareholder and labor representatives, requires a two-thirds majority for major decisions, and tensions have emerged with labor representatives over the US production plan, with talks set to continue ahead of a final decision before Christmas. Separately, a dispute has surfaced over EV production allocation between the Neckarsulm and Zwickau plants in Germany.

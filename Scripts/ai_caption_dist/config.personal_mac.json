@@ -1,0 +1,17 @@
+{
+  "port": 9229,
+  "browser": "auto",
+  "browserPath": "",
+  "profileDir": "~/.chrome-profiles/chatgpt-work-bot",
+  "nodePath": "",
+  "chatURL": "https://chatgpt.com/",
+  "logPath": "~/Library/Logs/LiveCaption.log",
+  "logVerbose": false,
+  "speechCut": 0.4,
+  "speechMax": 1.0,
+  "speechGap": 0.6,
+  "prime": "",
+  "langA": "英語",
+  "langB": "日本語",
+  "engine": "voice"
+}

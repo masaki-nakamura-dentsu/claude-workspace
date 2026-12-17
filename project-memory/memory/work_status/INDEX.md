@@ -1,0 +1,3 @@
+- [work_status/stylus_archive_feasibility_20261116](work_status/stylus_archive_feasibility_20261116.md) — Stylus格納の規約確認
+- [11/27部会向け洗い出し](bukai_update_draft_20261126.md)
+- [globalq_2026_11_report](work_status/globalq_2026_11_report.md) 11月分レポート作成(done)

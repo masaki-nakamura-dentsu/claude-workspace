@@ -10,4 +10,4 @@ metadata:
 - `Codex_Windows導入手順_20261022.md`: Windows手順書、`screenshots_Windows導入/`: 実画面14枚、`元資料/`: 元v5。
 
 **Why:** 別スタッフのWindowsで、Codexは「Signed in」まで成功したがVS Code側にチャット欄が出ず詰まった。プロキシが「Http: No Proxy」欄に誤入力されていた（正しくは「Http: Proxy」にproxy1.dentsu.co.jp:8080）。
-**How to apply:** 原因は未特定（フォルダ未オープン/プロキシ/WSL設定等の切り分けを掲載）。実機で効いた対処が分かれば付録P38に追記する。参照: [[ai_katsuyo_pj]]
+**How to apply:** 原因は未特定（フォルダ未オープン/プロキシ/WSL設定等の切り分けを掲載）。実機で効いた対処が分かれば付録P38に追記する。参照: [[ai_katsuyo_pj_weekly_tips]]

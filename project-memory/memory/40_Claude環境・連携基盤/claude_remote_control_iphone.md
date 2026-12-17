@@ -14,3 +14,8 @@ metadata:
 - ~/ClaudeRC/run_rc.sh(caffeinate -is ~/.npm-global/bin/claude remote-control、作業フォルダ=~/ICPTokyo2022 Dropbox/中村正樹)
 - launchd com.nakamura.claude-rc(RunAtLoad+KeepAlive, Throttle60, log ~/ClaudeRC/rc.log)。auto modeでは登録拒否→中村さんがターミナルで実行。iPhone接続確認OK。
 - 再起動: launchctl kickstart -k gui/$(id -u)/com.nakamura.claude-rc
+
+## 不慮の再起動からの復帰(2026-12-16 準備中)
+- 個人MacはFileVault有効のため、再起動後はパスワード解除+ログインするまで claude-rc が起動しない。
+- 経路: iPhone(Tailscale)→raspi→`~/mac-unlock.sh`(LAN 192.168.0.23/.18にパスワードSSHで解除, macOS26以降の機能)→画面共有でログイン→claude-rc自動起動。
+- 未完: 本人がシステム設定で「リモートログイン」「画面共有」をON → 実際に再起動して通し確認。

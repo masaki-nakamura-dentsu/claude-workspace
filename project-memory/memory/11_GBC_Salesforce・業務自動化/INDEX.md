@@ -22,3 +22,28 @@
 - FB:JCIコメント書式・エクスポート許可:f_jci_comment_style_and_export_permission
 - FB:JCIインポート運用ルール(削除依頼=競合中止/事業区分Python算出/クライアント補完/新規フェーズ反映):f_jci_import_rules_20261026
 - [Euromonitor注記依頼(中牧さん)・URL記録](../work_status/euromonitor_notice_request_nakamaki_20261026.md)
+- 業況見通しスクリーニング見落とし防止:feedback_gyokyo_screening_no_miss
+- 外出先始業の移動=勤務時間ルール(2026-11-04追記): smart-kinmu-personal-registration
+- FB:部会SF報告の範囲(重要ポイントのみ/他部サポート・保守・未公開は除外):feedback_bukai_report_scope
+- 出社率2026:attendance_rate_2026 — 出社日数/働いた日(休み除外)=67.2%(11/9)、取得手順
+- 海外拠点向けSalesforce相当をMS365で構築する設計方針(2026-11-11):overseas_office_ms365_crm_design
+- [Power Automate Flow API(aicon)低トークン作成](power_automate_flow_api_aicon.md) — Flow APIでフロー作成・承認・手動実行
+- [Power Apps canvas MCP調査](project_powerapps_canvas_mcp_research.md) — Canvas Authoring MCPで低トークン生成/会社Mac疎通メモ
+- アレココ全コンテンツ取込のギャップ調査(2026-11-13):arekoko_full_content_gap_20261113
+- feedback_arekoko_small_diff_claude_summarize:アレココ月次の要約待ち30件以下はClaudeが要約(Ollama不要)
+- [Euromonitor削除期限2027-02-13](euromonitor_deletion_deadline_20270213.md) — Passport解約後60日、DL済み全削除→ChatGBC/アレココ案内変更
+- [アレココ広告事情以外の格納フロー](arekoko_non_adjijo_register_flow.md) — クレデン等は3点のみ、Global Q告知不要、skillに手順
+- cas_expense_ui_and_chatgpt_work_sidepanel: CAS経費の画面構造/交通費セレクタとChatGPT拡張サイドパネルWork操作
+- 2026年度MG書き換え(6+2項目・KPI・AI削減時間試算・G5/G6対応):work_status/mg_2026_rewrite_20261119
+- スマート勤務の年間総労働時間の読み方:smart_kinmu_annual_hours_reading
+- [DentsuCRM 為替自動更新](dentsucrm_fx_auto_update.md): launchd平日8:05・Web取得・9228前提
+- [JCIコメント・勝因敗因ルール(11/25)](feedback_jci_comment_and_winloss_rules.md) — 勝因自動判定でも原文を自由記入欄へ/コメントの消し方/残式修正
+- 太田さん質問(Successful Input定義・DJ/DJN表記ずれ):smart-kinmu-ota-definition-question-20261127
+- ChatGBCクレデン週次更新の設定(9:00・無視ファイル・safety表示):chatgbc-weekly-credential-job-params(chatgbc_weekly_credential_job_params.md)
+- [AI Builderの権利(aicon)](power_platform_ai_builder_license_aicon.md) — Premiumなし・AI Builderはクレジット別
+- DentsuCRM通知はテスト配信中:dentsucrm_notify_test_mode
+- CAS経費の差戻し防止(JU・領収書):cas_expense_ju_and_receipt_rules
+- [ZUNO月次提出(GLOBAL ICE-BREAKING NEWS)手順書](zuno_icebreaking_monthly_submission_runbook.md) — 月初に佐藤文さん依頼→ZUNO提供フォーム入力・送信
+- Smart-KINMU月次Tableau自動更新・公開(PAT・Hyper API):smart_kinmu_tableau_automation_20261208
+- [パイプラインExcel自動保存:pipeline_excel_autosave] 山本高之さんのメール→DL→パイプラインフォルダ→Teams報告(会社Mac launchd30分)
+- [SF按分 開発環境確認と判断(2026-12-15)](sf_anbun_sandbox_review_20261215.md) — リリース2027/01/06、CAS売総按分は対応しない
